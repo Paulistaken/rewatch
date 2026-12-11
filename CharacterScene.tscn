@@ -1,36 +1,124 @@
 [gd_scene format=3 uid="uid://0nsdai2lwyli"]
 
 [ext_resource type="Script" uid="uid://b6anq41gj1gr1" path="res://move.gd" id="1_pcfqm"]
-[ext_resource type="Texture2D" uid="uid://dtxhyurrbt6h6" path="res://icon.svg" id="2_vsgbe"]
+[ext_resource type="Texture2D" uid="uid://bpnyomxi3gici" path="res://assets/tilesets/player.png" id="2_pcfqm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsgbe"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djihv"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brj6o"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxe4t"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(512, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qw2ju"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngyv4"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4np6"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5s2f7"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(512, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_to8es"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(0, 1024, 512, 512)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vsgbe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djihv")
+}],
+"loop": 1,
+"name": &"IDLE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brj6o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxe4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxe4t")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qw2ju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngyv4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4np6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngyv4")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5s2f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_to8es")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5s2f7")
+}],
+"loop": 1,
+"name": &"sealig",
+"speed": 3.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
-size = Vector2(64, 64)
+size = Vector2(64, 61)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER", "CELLING_TIMER")]
-collision_layer = 2
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER")]
 script = ExtResource("1_pcfqm")
 COYOTE_TIMER = NodePath("coyote_timer")
-CELLING_TIMER = NodePath("celling_timer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348721820]
+position = Vector2(-9.536743e-07, 1.500001)
+scale = Vector2(3.764706, 3.9375)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320621229]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_vsgbe")
-region_rect = Rect2(1216, 576, 64, 64)
+animation = &"run"
+frame_progress = 0.8077542
+speed_scale = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493928525]
+visible = false
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_76r6v")
 
 [node name="coyote_timer" type="Timer" parent="." unique_id=533980800]
 wait_time = 0.2
 
-[node name="celling_timer" type="Timer" parent="." unique_id=1640841284]
-wait_time = 0.5
-one_shot = true
-
 [connection signal="timeout" from="coyote_timer" to="." method="_on_coyote_timer_timeout"]
-[connection signal="timeout" from="celling_timer" to="." method="_on_celling_timer_timeout"]

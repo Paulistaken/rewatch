@@ -3,19 +3,7 @@
 [ext_resource type="Script" uid="uid://bldx3jxppdpmu" path="res://playerscript.gd" id="1_fdufl"]
 [ext_resource type="PackedScene" uid="uid://0nsdai2lwyli" path="res://CharacterScene.tscn" id="2_xub5c"]
 
-[node name="Character" type="Node2D" unique_id=2103541346 node_paths=PackedStringArray("Charscr")]
+[node name="Character" type="Node2D" unique_id=2103541346]
 script = ExtResource("1_fdufl")
-Charscr = NodePath("CharacterBody2D")
 
 [node name="CharacterBody2D" parent="." unique_id=789491938 instance=ExtResource("2_xub5c")]
-collision_layer = 1
-
-[connection signal="climb" from="." to="CharacterBody2D" method="_on_character_climb"]
-[connection signal="climb_end" from="." to="CharacterBody2D" method="_on_character_climb_end"]
-[connection signal="jump" from="." to="CharacterBody2D" method="_on_character_jump"]
-[connection signal="move_left" from="." to="CharacterBody2D" method="_on_character_move_left"]
-[connection signal="move_left_end" from="." to="CharacterBody2D" method="_on_character_move_left_end"]
-[connection signal="move_right" from="." to="CharacterBody2D" method="_on_character_move_right"]
-[connection signal="move_right_end" from="." to="CharacterBody2D" method="_on_character_move_right_end"]
-[connection signal="set_player_1" from="." to="CharacterBody2D" method="_on_set_player_1"]
-[connection signal="set_player_2" from="." to="CharacterBody2D" method="_on_set_player_2"]
