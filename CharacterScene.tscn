@@ -8,9 +8,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(64, 64)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER")]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER", "CELLING_TIMER")]
 script = ExtResource("1_pcfqm")
 COYOTE_TIMER = NodePath("coyote_timer")
+CELLING_TIMER = NodePath("celling_timer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348721820]
 sprite_frames = SubResource("SpriteFrames_yf5fn")
@@ -26,4 +27,9 @@ shape = SubResource("RectangleShape2D_76r6v")
 [node name="coyote_timer" type="Timer" parent="." unique_id=533980800]
 wait_time = 0.2
 
+[node name="celling_timer" type="Timer" parent="." unique_id=1640841284]
+wait_time = 0.5
+one_shot = true
+
 [connection signal="timeout" from="coyote_timer" to="." method="_on_coyote_timer_timeout"]
+[connection signal="timeout" from="celling_timer" to="." method="_on_celling_timer_timeout"]
