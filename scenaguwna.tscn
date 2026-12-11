@@ -1,18 +1,52 @@
 [gd_scene format=4 uid="uid://dupfyebo6633c"]
 
 [ext_resource type="TileSet" uid="uid://cofv35n3c467w" path="res://assets/tilesets/testset.tres" id="1_03uko"]
+[ext_resource type="Script" uid="uid://dfilwbd0n7xvn" path="res://MainCameraScript.gd" id="1_572j0"]
 [ext_resource type="PackedScene" uid="uid://c0rpn7n1cowf8" path="res://PlayerScene.tscn" id="2_ko5r0"]
+[ext_resource type="PackedScene" uid="uid://dijtu0b26he2v" path="res://GhostNode.tscn" id="4_h2a0v"]
+[ext_resource type="Script" uid="uid://dmqrihhavks3" path="res://resources/EventSignalType.gd" id="5_bx00u"]
+
+[sub_resource type="Resource" id="Resource_h2a0v"]
+script = ExtResource("5_bx00u")
+KeyCode = 1
+metadata/_custom_type_script = "uid://dmqrihhavks3"
+
+[sub_resource type="Resource" id="Resource_pptea"]
+script = ExtResource("5_bx00u")
+Type = 1
+KeyCode = 1
+EventTime = 600
+metadata/_custom_type_script = "uid://dmqrihhavks3"
+
+[sub_resource type="Resource" id="Resource_bx00u"]
+script = ExtResource("5_bx00u")
+EventTime = 1200
+metadata/_custom_type_script = "uid://dmqrihhavks3"
+
+[sub_resource type="Resource" id="Resource_xqd8a"]
+script = ExtResource("5_bx00u")
+Type = 1
+EventTime = 1800
+metadata/_custom_type_script = "uid://dmqrihhavks3"
 
 [node name="Node2D" type="Node2D" unique_id=1373845961]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1077194653]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1077194653 node_paths=PackedStringArray("Player1", "Player2")]
+script = ExtResource("1_572j0")
+Player1 = NodePath("../player1")
+Player2 = NodePath("../player2")
+screen_size = 500.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1974159433]
 tile_map_data = PackedByteArray("AAD9/wIAAAACAAAAAAD+/wIAAAACAAAAAAD//wIAAAACAAAAAAAAAAIAAAACAAAAAAABAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAD8/wIAAAACAAAAAAD7/wIAAAAAAAAAAAD7/wEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAAAAAABAAAAAAAFAAAAAAACAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAACAAAAAAD7/wAAAAADAAAAAAD6/wAAAAACAAAAAAD5/wAAAAACAAAAAAD4/wAAAAACAAAAAAD3/wAAAAACAAAAAAD///3/AAACAAAAAAAAAP3/AAACAAAAAAABAP3/AAACAAAAAAD+//3/AAACAAAAAAD9//3/AAABAAAAAAACAP3/AAADAAAAAAA=")
 tile_set = ExtResource("1_03uko")
 
-[node name="Character" parent="." unique_id=2103541346 instance=ExtResource("2_ko5r0")]
+[node name="player1" parent="." unique_id=2103541346 instance=ExtResource("2_ko5r0")]
 
-[node name="pyr2" parent="." unique_id=468807084 instance=ExtResource("2_ko5r0")]
+[node name="player2" parent="." unique_id=468807084 instance=ExtResource("2_ko5r0")]
 position = Vector2(171, 5)
 PlayerNumber = 1
+
+[node name="EnemyNode" parent="." unique_id=1088173307 instance=ExtResource("4_h2a0v")]
+position = Vector2(-375, -74)
+Events = Array[ExtResource("5_bx00u")]([SubResource("Resource_h2a0v"), SubResource("Resource_pptea"), SubResource("Resource_bx00u"), SubResource("Resource_xqd8a")])
