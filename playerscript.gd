@@ -14,20 +14,20 @@ var history_key: String
 var isreplay: bool
 
 func _physics_process(delta: float) -> void:
-	var jumped = (PlayerNumber == 0 and Input.is_action_just_pressed("p1climb")) or (PlayerNumber)
-	if Input.is_action_just_pressed("ui_accept"):
+	var player = "p1"
+	if PlayerNumber == 1:
+		player = "p2"
+	if Input.is_action_just_pressed(player + "jump"):
 		jump.emit()
-	if Input.is_action_just_pressed("ui_left"):
+	if Input.is_action_just_pressed(player + "left"):
 		move_left.emit()
-	if Input.is_action_just_released("ui_left"):
+	if Input.is_action_just_released(player + "left"):
 		move_left_end.emit()
-	if Input.is_action_just_pressed("ui_right"):
+	if Input.is_action_just_pressed(player + "right"):
 		move_right.emit()
-	if Input.is_action_just_released("ui_right"):
+	if Input.is_action_just_released(player + "right"):
 		move_right_end.emit()
-	if Input.is_action_just_pressed("ui_up"):
+	if Input.is_action_just_pressed(player + "climb"):
 		climb.emit()
-	if Input.is_action_just_released("ui_up"):
+	if Input.is_action_just_released(player + "climb"):
 		climb_end.emit()
-
-dfef _init()
