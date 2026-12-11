@@ -13,6 +13,6 @@ tile_set = ExtResource("1_03uko")
 
 [node name="Character" parent="." unique_id=2103541346 instance=ExtResource("2_ko5r0")]
 
-[node name="Character2" parent="." unique_id=468807084 instance=ExtResource("2_ko5r0")]
+[node name="pyr2" parent="." unique_id=468807084 instance=ExtResource("2_ko5r0")]
 position = Vector2(171, 5)
 PlayerNumber = 1
