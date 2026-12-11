@@ -1,0 +1,46 @@
+[gd_scene format=4 uid="uid://dupfyebo6633c"]
+
+[ext_resource type="TileSet" uid="uid://cofv35n3c467w" path="res://assets/tilesets/testset.tres" id="1_03uko"]
+[ext_resource type="Script" uid="uid://b6anq41gj1gr1" path="res://move.gd" id="2_572j0"]
+[ext_resource type="Script" uid="uid://bldx3jxppdpmu" path="res://playerscript.gd" id="2_h2a0v"]
+[ext_resource type="Texture2D" uid="uid://dtxhyurrbt6h6" path="res://icon.svg" id="2_ko5r0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
+size = Vector2(64, 64)
+
+[node name="Node2D" type="Node2D" unique_id=1373845961]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1077194653]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1974159433]
+tile_map_data = PackedByteArray("AAD9/wIAAAACAAAAAAD+/wIAAAACAAAAAAD//wIAAAACAAAAAAAAAAIAAAACAAAAAAABAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAD8/wIAAAACAAAAAAD7/wIAAAAAAAAAAAD7/wEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAAAAAABAAAAAAAFAAAAAAACAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAACAAAAAAD7/wAAAAADAAAAAAD6/wAAAAACAAAAAAD5/wAAAAACAAAAAAD4/wAAAAACAAAAAAD3/wAAAAACAAAAAAD///3/AAACAAAAAAAAAP3/AAACAAAAAAABAP3/AAACAAAAAAD+//3/AAACAAAAAAD9//3/AAABAAAAAAACAP3/AAADAAAAAAA=")
+tile_set = ExtResource("1_03uko")
+
+[node name="Character" type="Node2D" parent="." unique_id=91544008]
+script = ExtResource("2_h2a0v")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Character" unique_id=433979015 node_paths=PackedStringArray("COYOTE_TIMER")]
+script = ExtResource("2_572j0")
+COYOTE_TIMER = NodePath("coyote_timer")
+
+[node name="Sprite2D" type="Sprite2D" parent="Character/CharacterBody2D" unique_id=1680577575]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ko5r0")
+region_rect = Rect2(1216, 576, 64, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Character/CharacterBody2D" unique_id=1306804051]
+shape = SubResource("RectangleShape2D_76r6v")
+
+[node name="coyote_timer" type="Timer" parent="Character/CharacterBody2D" unique_id=593046775]
+wait_time = 0.2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Character/CharacterBody2D" unique_id=726264271]
+
+[connection signal="climb" from="Character" to="Character/CharacterBody2D" method="_on_character_climb"]
+[connection signal="climb_end" from="Character" to="Character/CharacterBody2D" method="_on_character_climb_end"]
+[connection signal="jump" from="Character" to="Character/CharacterBody2D" method="_on_character_jump"]
+[connection signal="move_left" from="Character" to="Character/CharacterBody2D" method="_on_character_move_left"]
+[connection signal="move_left_end" from="Character" to="Character/CharacterBody2D" method="_on_character_move_left_end"]
+[connection signal="move_right" from="Character" to="Character/CharacterBody2D" method="_on_character_move_right"]
+[connection signal="move_right_end" from="Character" to="Character/CharacterBody2D" method="_on_character_move_right_end"]
+[connection signal="timeout" from="Character/CharacterBody2D/coyote_timer" to="Character/CharacterBody2D" method="_on_coyote_timer_timeout"]
