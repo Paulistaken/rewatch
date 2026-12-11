@@ -106,15 +106,14 @@ script = ExtResource("1_pcfqm")
 COYOTE_TIMER = NodePath("coyote_timer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348721820]
-position = Vector2(-9.536743e-07, 1.500001)
-scale = Vector2(3.764706, 3.9375)
+position = Vector2(-0.9999962, 4)
+scale = Vector2(0.12390856, 0.12452413)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"run"
-frame_progress = 0.8077542
+frame_progress = 0.7523223
 speed_scale = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493928525]
-visible = false
 position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_76r6v")
 
