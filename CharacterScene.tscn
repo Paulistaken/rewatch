@@ -1,26 +1,69 @@
 [gd_scene format=3 uid="uid://0nsdai2lwyli"]
 
 [ext_resource type="Script" uid="uid://b6anq41gj1gr1" path="res://move.gd" id="1_pcfqm"]
-[ext_resource type="Texture2D" uid="uid://dtxhyurrbt6h6" path="res://icon.svg" id="2_vsgbe"]
+[ext_resource type="Texture2D" uid="uid://c64wtbg7agif5" path="res://assets/player_sprite.png" id="2_pcfqm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcfqm"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsgbe"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djihv"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brj6o"]
+atlas = ExtResource("2_pcfqm")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcfqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vsgbe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djihv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brj6o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
-size = Vector2(64, 64)
+size = Vector2(64, 61)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER")]
 script = ExtResource("1_pcfqm")
 COYOTE_TIMER = NodePath("coyote_timer")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320621229]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_vsgbe")
-region_rect = Rect2(1216, 576, 64, 64)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348721820]
+position = Vector2(-9.536743e-07, 1.500001)
+scale = Vector2(3.764706, 3.9375)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+frame_progress = 0.25547925
+speed_scale = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493928525]
+visible = false
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_76r6v")
 
 [node name="coyote_timer" type="Timer" parent="." unique_id=533980800]
 wait_time = 0.2
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348721820]
 
 [connection signal="timeout" from="coyote_timer" to="." method="_on_coyote_timer_timeout"]
