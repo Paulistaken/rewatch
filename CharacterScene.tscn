@@ -82,7 +82,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
-"speed": 5.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -110,7 +110,7 @@ one_shot = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348721820]
 scale = Vector2(0.125, 0.125)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
-animation = &"IDLE"
+animation = &"run"
 speed_scale = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493928525]

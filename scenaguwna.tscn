@@ -53,6 +53,10 @@ Charscr = NodePath("CharacterBody2D")
 position = Vector2(-375, -74)
 Events = Array[ExtResource("5_bx00u")]([SubResource("Resource_h2a0v"), SubResource("Resource_pptea"), SubResource("Resource_bx00u"), SubResource("Resource_xqd8a")])
 
+[node name="EnemyNode2" parent="." unique_id=185476627 instance=ExtResource("4_h2a0v")]
+position = Vector2(-8, -247)
+PlayerNumber = 1
+
 [connection signal="climb" from="player1" to="player1/CharacterBody2D" method="_on_character_climb"]
 [connection signal="climb_end" from="player1" to="player1/CharacterBody2D" method="_on_character_climb_end"]
 [connection signal="jump" from="player1" to="player1/CharacterBody2D" method="_on_character_jump"]

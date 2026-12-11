@@ -2,9 +2,47 @@
 
 [ext_resource type="Script" uid="uid://d338sam5o5l8k" path="res://GhostScript.gd" id="1_43nr1"]
 [ext_resource type="PackedScene" uid="uid://0nsdai2lwyli" path="res://CharacterScene.tscn" id="2_146gm"]
+[ext_resource type="Script" uid="uid://dmqrihhavks3" path="res://resources/EventSignalType.gd" id="2_m4cwt"]
+
+[sub_resource type="Resource" id="Resource_43nr1"]
+script = ExtResource("2_m4cwt")
+KeyCode = 1
+metadata/_custom_type_script = "uid://dmqrihhavks3"
+
+[sub_resource type="Resource" id="Resource_146gm"]
+script = ExtResource("2_m4cwt")
+Type = 1
+KeyCode = 1
+EventTime = 600
+metadata/_custom_type_script = "uid://dmqrihhavks3"
+
+[sub_resource type="Resource" id="Resource_m4cwt"]
+script = ExtResource("2_m4cwt")
+KeyCode = 2
+EventTime = 1100
+metadata/_custom_type_script = "uid://dmqrihhavks3"
+
+[sub_resource type="Resource" id="Resource_gv0kc"]
+script = ExtResource("2_m4cwt")
+Type = 1
+EventTime = 1200
+metadata/_custom_type_script = "uid://dmqrihhavks3"
+
+[sub_resource type="Resource" id="Resource_vug8f"]
+script = ExtResource("2_m4cwt")
+Type = 1
+EventTime = 1800
+metadata/_custom_type_script = "uid://dmqrihhavks3"
+
+[sub_resource type="Resource" id="Resource_wni6w"]
+script = ExtResource("2_m4cwt")
+KeyCode = 2
+EventTime = 2400
+metadata/_custom_type_script = "uid://dmqrihhavks3"
 
 [node name="EnemyNode" type="Node2D" unique_id=1088173307]
 script = ExtResource("1_43nr1")
+Events = Array[ExtResource("2_m4cwt")]([SubResource("Resource_43nr1"), SubResource("Resource_146gm"), SubResource("Resource_m4cwt"), SubResource("Resource_gv0kc"), SubResource("Resource_vug8f"), SubResource("Resource_wni6w")])
 
 [node name="CharacterBody2D" parent="." unique_id=789491938 instance=ExtResource("2_146gm")]
 

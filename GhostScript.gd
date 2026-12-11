@@ -12,6 +12,7 @@ signal set_player_1
 signal set_player_2
 
 @export var PlayerNumber = 0
+@export var notippped = 2
 @export var Events : Array[EventSignalType]
 
 var ticks_zero = 0

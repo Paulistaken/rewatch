@@ -32,7 +32,7 @@ func _process(delta:float) -> void:
 		SPRITE.flip_h = true
 	if DO_JUMP:
 		SPRITE.play("jump")
-	if not SPRITE.is_playing():
+	if true:
 		if is_on_floor():
 			if abs(velocity.x) < 0.001:
 				SPRITE.play("IDLE")
