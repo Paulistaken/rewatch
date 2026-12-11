@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://0nsdai2lwyli"]
+
+[ext_resource type="Script" uid="uid://b6anq41gj1gr1" path="res://move.gd" id="1_pcfqm"]
+[ext_resource type="Texture2D" uid="uid://dtxhyurrbt6h6" path="res://icon.svg" id="2_vsgbe"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
+size = Vector2(64, 64)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER")]
+script = ExtResource("1_pcfqm")
+COYOTE_TIMER = NodePath("coyote_timer")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348721820]
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320621229]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_vsgbe")
+region_rect = Rect2(1216, 576, 64, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493928525]
+shape = SubResource("RectangleShape2D_76r6v")
+
+[node name="coyote_timer" type="Timer" parent="." unique_id=533980800]
+wait_time = 0.2
+
+[connection signal="timeout" from="coyote_timer" to="." method="_on_coyote_timer_timeout"]
