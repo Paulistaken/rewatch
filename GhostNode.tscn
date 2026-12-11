@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dijtu0b26he2v"]
+
+[ext_resource type="Script" uid="uid://d338sam5o5l8k" path="res://GhostScript.gd" id="1_43nr1"]
+[ext_resource type="PackedScene" uid="uid://0nsdai2lwyli" path="res://CharacterScene.tscn" id="2_146gm"]
+
+[node name="EnemyNode" type="Node2D" unique_id=1088173307]
+script = ExtResource("1_43nr1")
+
+[node name="CharacterBody2D" parent="." unique_id=789491938 instance=ExtResource("2_146gm")]
+
+[connection signal="climb" from="." to="CharacterBody2D" method="_on_character_climb"]
+[connection signal="climb_end" from="." to="CharacterBody2D" method="_on_character_climb_end"]
+[connection signal="jump" from="." to="CharacterBody2D" method="_on_character_jump"]
+[connection signal="move_left" from="." to="CharacterBody2D" method="_on_character_move_left"]
+[connection signal="move_left_end" from="." to="CharacterBody2D" method="_on_character_move_left_end"]
+[connection signal="move_right" from="." to="CharacterBody2D" method="_on_character_move_right"]
+[connection signal="move_right_end" from="." to="CharacterBody2D" method="_on_character_move_right_end"]
+[connection signal="set_player_1" from="." to="CharacterBody2D" method="_on_set_player_1"]
+[connection signal="set_player_2" from="." to="CharacterBody2D" method="_on_set_player_2"]
