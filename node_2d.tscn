@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bbhv25y8u8xrs"]
+
+[ext_resource type="Script" uid="uid://b6anq41gj1gr1" path="res://move.gd" id="1_wtcfe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 117.239075
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wtcfe"]
+load_path = "res://.godot/imported/tools.svg-5ae5d11fdd14a177444c1ff01dc73643.ctex"
+
+[node name="Node2D" type="Node2D" unique_id=278826251]
+position = Vector2(521, 341)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1855882469]
+position = Vector2(5, -1)
+floor_constant_speed = true
+script = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2146332368]
+position = Vector2(2, 10)
+shape = SubResource("CircleShape2D_g4v7s")
+debug_color = Color(0, 0.54946077, 0.9273341, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=1702065652]
+position = Vector2(-4, -11)
+scale = Vector2(10.75, 8.8125)
+texture = SubResource("CompressedTexture2D_wtcfe")

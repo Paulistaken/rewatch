@@ -1,9 +1,25 @@
 [gd_scene format=4 uid="uid://dupfyebo6633c"]
 
 [ext_resource type="TileSet" uid="uid://cofv35n3c467w" path="res://assets/tilesets/testset.tres" id="1_03uko"]
+[ext_resource type="Texture2D" uid="uid://dtxhyurrbt6h6" path="res://icon.svg" id="2_ko5r0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
+size = Vector2(64, 64)
 
 [node name="Node2D" type="Node2D" unique_id=1373845961]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1974159433]
 tile_map_data = PackedByteArray("AAD9/wIAAAACAAAAAAD+/wIAAAACAAAAAAD//wIAAAACAAAAAAAAAAIAAAACAAAAAAABAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAD8/wIAAAACAAAAAAD7/wIAAAAAAAAAAAD7/wEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAAAAAABAAAAAAAFAAAAAAACAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAACAAAAAAD7/wAAAAADAAAAAAD6/wAAAAACAAAAAAD5/wAAAAACAAAAAAD4/wAAAAACAAAAAAD3/wAAAAACAAAAAAD///3/AAACAAAAAAAAAP3/AAACAAAAAAABAP3/AAACAAAAAAD+//3/AAACAAAAAAD9//3/AAABAAAAAAACAP3/AAADAAAAAAA=")
 tile_set = ExtResource("1_03uko")
+
+[node name="Character" type="Node2D" parent="." unique_id=91544008]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Character" unique_id=433979015]
+
+[node name="Sprite2D" type="Sprite2D" parent="Character/CharacterBody2D" unique_id=1680577575]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ko5r0")
+region_rect = Rect2(1216, 576, 64, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Character/CharacterBody2D" unique_id=1306804051]
+shape = SubResource("RectangleShape2D_76r6v")
