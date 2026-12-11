@@ -10,6 +10,8 @@ signal climb_end
 
 @export var PlayerNumber = 0
 
+@export var Charscr : CharacterBody2D
+
 var history_key: String
 var isreplay: bool
 
