@@ -4,10 +4,12 @@ extends CharacterBody2D
 const SPEED = 600.0
 const JUMP_VELOCITY = -450.0
 const CLIMBSPEED = -200
+const WALLSLIDESPEED = 100
 const ACCELERATION = SPEED / 5
 const DECELERATION = SPEED / 10
 
 @export var COYOTE_TIMER : Timer
+@export var CELLING_TIMER : Timer
 
 var DO_JUMP = false
 var MOVE_LEFT = false
@@ -17,24 +19,35 @@ var CLIMBING = false
 
 var FLOORED = false
 
+
+var IS_CLIMBING_CELLING = false
+var CAN_CLIMB_CELLING = true
+
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		COYOTE_TIMER.stop();
 		FLOORED = true
 	elif FLOORED and COYOTE_TIMER.is_stopped():
 		COYOTE_TIMER.start()
-		
-	if not FLOORED:
-		if is_on_wall() and velocity.y >= 0:
-			if CLIMBING:
-				pass
-			elif velocity.y >= 0:
-				velocity += get_gravity() / 50 * delta
+	
+	if is_on_ceiling_only() and CAN_CLIMB_CELLING and CLIMBING:
+		IS_CLIMBING_CELLING = true
+	else:
+		IS_CLIMBING_CELLING = false
+	
+	if is_on_floor():
+		CAN_DJUMP = true
+		CAN_CLIMB_CELLING = true
+		velocity.y = min(velocity.y,0)
+	else:
+		if IS_CLIMBING_CELLING:
+			if CELLING_TIMER.is_stopped():
+				CELLING_TIMER.start()
+			velocity.y = -100
 		else:
 			velocity += get_gravity() * delta
-	else:
-		CAN_DJUMP = true
-		velocity.y = max(velocity.y,0)
+			if is_on_wall():
+				velocity.y = min(velocity.y, WALLSLIDESPEED)
 		
 	if is_on_wall() and CLIMBING:
 		velocity.y = CLIMBSPEED
@@ -91,3 +104,26 @@ func _on_character_climb_end() -> void:
 
 func _on_coyote_timer_timeout() -> void:
 	FLOORED = is_on_floor()
+
+
+func _on_celling_timer_timeout() -> void:
+	CAN_CLIMB_CELLING = false
+	
+func _on_set_player_1() -> void:
+	set_collision_layer_value(1,false)
+	set_collision_layer_value(2,true)
+	set_collision_layer_value(3,false)
+	
+	set_collision_mask_value(1,true)
+	set_collision_mask_value(2,false)
+	set_collision_mask_value(3,true)
+	
+func _on_set_player_2() -> void:
+	set_collision_layer_value(1,false)
+	set_collision_layer_value(2,false)
+	set_collision_layer_value(3,true)
+	
+	set_collision_mask_value(1,true)
+	set_collision_mask_value(2,true)
+	set_collision_mask_value(3,false)
+	

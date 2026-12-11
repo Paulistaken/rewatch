@@ -8,10 +8,21 @@ signal move_right_end
 signal climb
 signal climb_end
 
+signal set_player_1
+signal set_player_2
+
 @export var PlayerNumber = 0
+
+@export var Charscr : CharacterBody2D
 
 var history_key: String
 var isreplay: bool
+
+func _ready() -> void:
+	if PlayerNumber == 0:
+		set_player_1.emit()
+	else:
+		set_player_2.emit()
 
 func _physics_process(delta: float) -> void:
 	var player = "p1"
