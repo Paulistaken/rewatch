@@ -48,5 +48,5 @@ func _process(delta: float) -> void:
 				move_right_end.emit()
 			if Events[event_index].KeyCode == EventSignalType.KeyType.climb:
 				climb_end.emit()
-		event_index = event_index + 1
+		event_index = event_index + 1;
 	pass

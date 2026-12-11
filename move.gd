@@ -11,6 +11,8 @@ const DECELERATION = SPEED / 10
 @export var COYOTE_TIMER : Timer
 @export var CELLING_TIMER : Timer
 
+@export var SPRITE : AnimatedSprite2D
+
 var DO_JUMP = false
 var MOVE_LEFT = false
 var MOVE_RIGHT = false
@@ -22,6 +24,24 @@ var FLOORED = false
 
 var IS_CLIMBING_CELLING = false
 var CAN_CLIMB_CELLING = true
+
+func _process(delta:float) -> void:
+	if velocity.x > 0:
+		SPRITE.flip_h = false
+	if velocity.x < 0:
+		SPRITE.flip_h = true
+	if DO_JUMP:
+		SPRITE.play("jump")
+	if not SPRITE.is_playing():
+		if is_on_floor():
+			if abs(velocity.x) < 0.001:
+				SPRITE.play("IDLE")
+			else:
+				SPRITE.play("run")
+		else:
+			SPRITE.play("jump_idle")
+		if IS_CLIMBING_CELLING:
+			SPRITE.play("sealig")
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
@@ -67,7 +87,6 @@ func _physics_process(delta: float) -> void:
 			CAN_DJUMP = false
 		if is_on_wall():
 			velocity -= JUMP_VELOCITY * get_wall_normal();
-			
 		DO_JUMP = false
 		
 	
