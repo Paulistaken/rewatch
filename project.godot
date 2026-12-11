@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="rewatch"
-run/main_scene="uid://dupfyebo6633c"
+run/main_scene="uid://d3p2ixorh0tpy"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

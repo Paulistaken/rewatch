@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d3p2ixorh0tpy"]
+
+[ext_resource type="Script" uid="uid://dt2wvj1tju1s2" path="res://main_menu.gd" id="1_i26rj"]
+
+[node name="main menu" type="Node2D" unique_id=1498243095]
+script = ExtResource("1_i26rj")
+
+[node name="Control" type="Control" parent="." unique_id=539848452]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="start" type="Button" parent="Control" unique_id=1470807389]
+layout_mode = 0
+offset_left = 445.0
+offset_top = 218.0
+offset_right = 645.0
+offset_bottom = 298.0
+theme_override_font_sizes/font_size = 30
+text = "Start"
+
+[node name="options" type="Button" parent="Control" unique_id=153557644]
+layout_mode = 0
+offset_left = 441.0
+offset_top = 324.0
+offset_right = 641.0
+offset_bottom = 404.0
+theme_override_font_sizes/font_size = 30
+text = "Options"
+
+[node name="exit" type="Button" parent="Control" unique_id=170716250]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 436.0
+offset_right = 640.0
+offset_bottom = 516.0
+theme_override_font_sizes/font_size = 30
+text = "Exit"
+
+[connection signal="pressed" from="Control/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Control/options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Control/exit" to="." method="_on_exit_pressed"]
