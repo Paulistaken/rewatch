@@ -13,7 +13,6 @@ func _process(delta):
 	var dist1 = global_position.distance_to(pyr1.global_position)
 	var dist2 = global_position.distance_to(pyr2.global_position)
 	var distmax = max(dist1,dist2)
-	print(distmax)
 	if distmax > screen_size:
 		target_zoom = screen_size / distmax
 	else:

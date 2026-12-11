@@ -3,6 +3,7 @@
 [ext_resource type="TileSet" uid="uid://cofv35n3c467w" path="res://assets/tilesets/testset.tres" id="1_03uko"]
 [ext_resource type="Script" uid="uid://dfilwbd0n7xvn" path="res://MainCameraScript.gd" id="1_572j0"]
 [ext_resource type="PackedScene" uid="uid://c0rpn7n1cowf8" path="res://PlayerScene.tscn" id="2_ko5r0"]
+[ext_resource type="PackedScene" uid="uid://0nsdai2lwyli" path="res://CharacterScene.tscn" id="4_h2a0v"]
 
 [node name="Node2D" type="Node2D" unique_id=1373845961]
 
@@ -21,3 +22,6 @@ tile_set = ExtResource("1_03uko")
 [node name="player2" parent="." unique_id=468807084 instance=ExtResource("2_ko5r0")]
 position = Vector2(171, 5)
 PlayerNumber = 1
+
+[node name="CharacterBody2D" parent="." unique_id=789491938 instance=ExtResource("4_h2a0v")]
+position = Vector2(-366, -51)

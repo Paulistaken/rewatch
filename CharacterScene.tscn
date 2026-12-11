@@ -9,6 +9,7 @@
 size = Vector2(64, 64)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER", "CELLING_TIMER")]
+collision_layer = 2
 script = ExtResource("1_pcfqm")
 COYOTE_TIMER = NodePath("coyote_timer")
 CELLING_TIMER = NodePath("celling_timer")
