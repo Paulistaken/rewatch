@@ -3,9 +3,11 @@ extends Node2D
 
 @onready var ShootFromHere : Node2D = $bullet_from_here
 @onready var FireRateTimer : Timer = $FireRateTimer
+@onready var fire_sound : AudioStreamPlayer2D = $shootSound
 
 @export var BulletToShott : PackedScene
 @export var FireRate : float
+@export var FireSound : AudioStream
 
 var can_shoot : bool = true
 
@@ -21,6 +23,7 @@ func _process(delta: float) -> void:
 
 func _on_shoot():
 	if can_shoot:
+		fire_sound.play()
 		var parent : CharacterScript = get_parent().get_parent()
 		var bullet : BulletScript = BulletToShott.instantiate()
 		bullet._do_init(parent.PlayerNumber)

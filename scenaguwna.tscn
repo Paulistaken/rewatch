@@ -3,7 +3,11 @@
 [ext_resource type="TileSet" uid="uid://cofv35n3c467w" path="res://assets/tilesets/testset.tres" id="1_03uko"]
 [ext_resource type="Script" uid="uid://c813toewd4sfp" path="res://scenaguwna.gd" id="1_h2a0v"]
 [ext_resource type="PackedScene" uid="uid://c0rpn7n1cowf8" path="res://PlayerScene.tscn" id="2_ko5r0"]
+[ext_resource type="Script" uid="uid://4v7smpkef16p" path="res://killyoubox.gd" id="5_bx00u"]
 [ext_resource type="PackedScene" uid="uid://co4a1fwk5rys6" path="res://score_menu.tscn" id="5_pptea"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
+size = Vector2(200000, 400)
 
 [node name="Node2D" type="Node2D" unique_id=1373845961 groups=["shaisss"]]
 script = ExtResource("1_h2a0v")
@@ -76,5 +80,17 @@ one_shot = true
 wait_time = 2.0
 one_shot = true
 
+[node name="deathbox" type="Node2D" parent="." unique_id=1617222676]
+position = Vector2(0, 1332)
+
+[node name="Area2D" type="Area2D" parent="deathbox" unique_id=1629671967]
+collision_layer = 15
+collision_mask = 15
+script = ExtResource("5_bx00u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="deathbox/Area2D" unique_id=102149783]
+shape = SubResource("RectangleShape2D_76r6v")
+
 [connection signal="timeout" from="ResetRoundTimer" to="." method="_on_reset_round_timer_timeout"]
 [connection signal="timeout" from="RoundGraceTimer" to="." method="_on_round_grace_timer_timeout"]
+[connection signal="body_entered" from="deathbox/Area2D" to="deathbox/Area2D" method="_on_body_entered"]

@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://uewpyux562x1" path="res://GunScript.gd" id="1_h2nvh"]
 [ext_resource type="PackedScene" uid="uid://b5cuqlpr8ljrp" path="res://BulletScene.tscn" id="2_pra08"]
 [ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="3_hts48"]
+[ext_resource type="AudioStream" uid="uid://0xcgnlo5rupv" path="res://assets/sounds/possiblegun.wav" id="4_pra08"]
 
 [node name="stupidrewolver" type="Node2D" unique_id=93429384]
 script = ExtResource("1_h2nvh")
 BulletToShott = ExtResource("2_pra08")
+FireSound = ExtResource("4_pra08")
 
 [node name="Stupidahhcube" type="Sprite2D" parent="." unique_id=392096733]
 modulate = Color(0.43134022, 0.43134025, 0.43134025, 1)
@@ -21,5 +23,8 @@ position = Vector2(31, -6)
 [node name="FireRateTimer" type="Timer" parent="." unique_id=919303522]
 wait_time = 0.35
 one_shot = true
+
+[node name="shootSound" type="AudioStreamPlayer2D" parent="." unique_id=1431083270]
+stream = ExtResource("4_pra08")
 
 [connection signal="timeout" from="FireRateTimer" to="." method="_on_fire_rate_timer_timeout"]
