@@ -1,4 +1,4 @@
 extends Node
 
-var AllGhosts = []
-var AllGhosts_limit = 5
+var AllGhosts : Array = []
+var AllGhosts_limit = 4
