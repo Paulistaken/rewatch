@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dqm8rgs2kpt87" path="res://guns/Shootgun.tscn" id="16_uvji7"]
 [ext_resource type="Script" uid="uid://i81sje2t6f06" path="res://weapon_pickup_spawner.gd" id="17_7lekm"]
 [ext_resource type="PackedScene" uid="uid://8pagjeiyeh1o" path="res://guns/ShaiseGun.tscn" id="17_uvji7"]
+[ext_resource type="PackedScene" uid="uid://cea5e7y2vfq3g" path="res://guns/Rifle.tscn" id="19_2sdhd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(200000, 400)
@@ -1164,7 +1165,7 @@ texture = ExtResource("11_c68mc")
 
 [node name="WeaponPickupSpawner" type="Node2D" parent="." unique_id=1244485994]
 script = ExtResource("17_7lekm")
-GunsToSpawn = Array[PackedScene]([ExtResource("15_7lekm"), ExtResource("16_uvji7"), ExtResource("17_uvji7")])
+GunsToSpawn = Array[PackedScene]([ExtResource("15_7lekm"), ExtResource("16_uvji7"), ExtResource("17_uvji7"), ExtResource("19_2sdhd")])
 
 [node name="SpawnTimer" type="Timer" parent="WeaponPickupSpawner" unique_id=666805736]
 wait_time = 5.0
