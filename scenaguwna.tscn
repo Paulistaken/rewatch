@@ -6,9 +6,63 @@
 [ext_resource type="Script" uid="uid://4v7smpkef16p" path="res://killyoubox.gd" id="5_bx00u"]
 [ext_resource type="PackedScene" uid="uid://co4a1fwk5rys6" path="res://score_menu.tscn" id="5_pptea"]
 [ext_resource type="AudioStream" uid="uid://cv6wvsp7w11i1" path="res://assets/theme.mp3" id="6_bx00u"]
+[ext_resource type="Texture2D" uid="uid://crx377s456xcd" path="res://assets/ideasthrowing/tilesetfloors.png" id="7_xqd8a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(200000, 400)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_scbxw"]
+texture = ExtResource("7_xqd8a")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_76r6v"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_scbxw")
 
 [node name="Node2D" type="Node2D" unique_id=1373845961 groups=["shaisss"]]
 script = ExtResource("1_h2a0v")
@@ -97,6 +151,11 @@ shape = SubResource("RectangleShape2D_76r6v")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="offer your life to music NOW!" unique_id=337707619]
 stream = ExtResource("6_bx00u")
 autoplay = true
+
+[node name="16b16tilemaplayer" type="TileMapLayer" parent="." unique_id=1451694421]
+texture_filter = 1
+scale = Vector2(4, 4)
+tile_set = SubResource("TileSet_76r6v")
 
 [connection signal="timeout" from="ResetRoundTimer" to="." method="_on_reset_round_timer_timeout"]
 [connection signal="timeout" from="RoundGraceTimer" to="." method="_on_round_grace_timer_timeout"]
