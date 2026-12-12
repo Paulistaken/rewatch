@@ -8,6 +8,232 @@
 [ext_resource type="Script" uid="uid://uewpyux562x1" path="res://GunScript.gd" id="5_brj6o"]
 [ext_resource type="PackedScene" uid="uid://b5cuqlpr8ljrp" path="res://BulletScene.tscn" id="6_hxe4t"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
+size = Vector2(27.5, 52)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hxe4t"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qw2ju"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ngyv4"]
+animation = &"jump_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x4np6"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hxe4t"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5s2f7"]
+priority = 3
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x4np6"]
+advance_mode = 2
+advance_condition = &"jump"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_to8es"]
+advance_mode = 2
+advance_condition = &"ground"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qw2ju"]
+advance_mode = 2
+advance_condition = &"run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ngyv4"]
+advance_mode = 2
+advance_condition = &"notrun"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hxe4t"]
+states/End/position = Vector2(1066, 100)
+states/idle/node = SubResource("AnimationNodeAnimation_hxe4t")
+states/idle/position = Vector2(390, 100)
+states/jump/node = SubResource("AnimationNodeAnimation_qw2ju")
+states/jump/position = Vector2(231, -44)
+states/jump_idle/node = SubResource("AnimationNodeAnimation_ngyv4")
+states/jump_idle/position = Vector2(624, -44)
+states/run/node = SubResource("AnimationNodeAnimation_x4np6")
+states/run/position = Vector2(508, 168)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_hxe4t"), "jump", "jump_idle", SubResource("AnimationNodeStateMachineTransition_5s2f7"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_x4np6"), "jump_idle", "idle", SubResource("AnimationNodeStateMachineTransition_to8es"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_qw2ju"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_ngyv4")]
+graph_offset = Vector2(41, -63)
+
+[sub_resource type="Animation" id="Animation_hxe4t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D/AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.125, 0.125)]
+}
+
+[sub_resource type="Animation" id="Animation_qw2ju"]
+resource_name = "idle"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"IDLE", &"IDLE"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_ngyv4"]
+resource_name = "jump"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10090011),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"jump", &"jump"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10090011, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 0, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D/AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.045567792, 0.04665274, 0.078116216, 0.17901634),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.125, 0.105), Vector2(0.21, 0.076), Vector2(0.125, 0.075), Vector2(0.09, 0.15), Vector2(0.125, 0.125)]
+}
+
+[sub_resource type="Animation" id="Animation_x4np6"]
+resource_name = "jump_idle"
+length = 0.06666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jump_idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_5s2f7"]
+resource_name = "run"
+length = 0.13333334
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_to8es"]
+_data = {
+&"RESET": SubResource("Animation_hxe4t"),
+&"idle": SubResource("Animation_qw2ju"),
+&"jump": SubResource("Animation_ngyv4"),
+&"jump_idle": SubResource("Animation_x4np6"),
+&"run": SubResource("Animation_5s2f7")
+}
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_hxe4t"]
 atlas = ExtResource("2_pcfqm")
 region = Rect2(1024, 0, 1024, 1024)
@@ -133,355 +359,16 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
-size = Vector2(27.5, 52)
-
-<<<<<<< HEAD
-[sub_resource type="AtlasTexture" id="AtlasTexture_1yhle"]
-atlas = ExtResource("3_qw2ju")
-region = Rect2(0, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h0axb"]
-atlas = ExtResource("3_qw2ju")
-region = Rect2(512, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wo65o"]
-atlas = ExtResource("3_qw2ju")
-region = Rect2(1024, 1024, 512, 512)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o4riy"]
-atlas = ExtResource("3_qw2ju")
-region = Rect2(1024, 1536, 512, 512)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ndtye"]
-atlas = ExtResource("3_qw2ju")
-region = Rect2(512, 1024, 512, 512)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7pw61"]
-atlas = ExtResource("3_qw2ju")
-region = Rect2(0, 512, 512, 512)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8r23d"]
-atlas = ExtResource("3_qw2ju")
-region = Rect2(512, 512, 512, 512)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ide5g"]
-atlas = ExtResource("3_qw2ju")
-region = Rect2(1024, 512, 512, 512)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iv2t8"]
-atlas = ExtResource("3_qw2ju")
-region = Rect2(0, 1024, 512, 512)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w4for"]
-atlas = ExtResource("3_qw2ju")
-region = Rect2(0, 1536, 512, 512)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1yhle")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h0axb")
-}],
-"loop": 1,
-"name": &"IDLE",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wo65o")
-}],
-"loop": 1,
-"name": &"jump",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o4riy")
-}],
-"loop": 1,
-"name": &"jump_end",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ndtye")
-}],
-"loop": 1,
-"name": &"jump_idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7pw61")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8r23d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ide5g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8r23d")
-}],
-"loop": 1,
-"name": &"run",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iv2t8")
-}],
-"loop": 1,
-"name": &"sealing",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w4for")
-}],
-"loop": 1,
-"name": &"wall",
-"speed": 5.0
-}]
-=======
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hxe4t"]
-animation = &"idle"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qw2ju"]
-animation = &"jump"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ngyv4"]
-animation = &"jump_idle"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x4np6"]
-animation = &"run"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hxe4t"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qw2ju"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ngyv4"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x4np6"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kmvq3"]
-switch_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5s2f7"]
-priority = 3
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hxe4t"]
-states/End/position = Vector2(1066, 100)
-states/idle/node = SubResource("AnimationNodeAnimation_hxe4t")
-states/idle/position = Vector2(390, 100)
-states/jump/node = SubResource("AnimationNodeAnimation_qw2ju")
-states/jump/position = Vector2(231, -44)
-states/jump_idle/node = SubResource("AnimationNodeAnimation_ngyv4")
-states/jump_idle/position = Vector2(624, -44)
-states/run/node = SubResource("AnimationNodeAnimation_x4np6")
-states/run/position = Vector2(508, 168)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_hxe4t"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_qw2ju"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_ngyv4"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_x4np6"), "jump_idle", "idle", SubResource("AnimationNodeStateMachineTransition_kmvq3"), "jump", "jump_idle", SubResource("AnimationNodeStateMachineTransition_5s2f7")]
-graph_offset = Vector2(41, -63)
-
-[sub_resource type="Animation" id="Animation_hxe4t"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"run"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.125, 0.125)]
-}
-
-[sub_resource type="Animation" id="Animation_qw2ju"]
-resource_name = "idle"
-length = 0.1
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [&"IDLE", &"IDLE"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [0, 1]
-}
-
-[sub_resource type="Animation" id="Animation_ngyv4"]
-resource_name = "jump"
-length = 0.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.10090011),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [&"jump", &"jump"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.10090011, 0.13333334),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [0, 0, 0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.045567792, 0.04665274, 0.078116216, 0.17901634),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0.125, 0.105), Vector2(0.21, 0.076), Vector2(0.125, 0.075), Vector2(0.09, 0.15), Vector2(0.125, 0.125)]
-}
-
-[sub_resource type="Animation" id="Animation_x4np6"]
-resource_name = "jump_idle"
-length = 0.06666667
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"jump_idle"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_5s2f7"]
-resource_name = "run"
-length = 0.13333334
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"run"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_to8es"]
-_data = {
-&"RESET": SubResource("Animation_hxe4t"),
-&"idle": SubResource("Animation_qw2ju"),
-&"jump": SubResource("Animation_ngyv4"),
-&"jump_idle": SubResource("Animation_x4np6"),
-&"run": SubResource("Animation_5s2f7")
-}
->>>>>>> cbe33128ff781a4ea678914a27aedc3df9953948
-
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER", "CELLING_TIMER", "SPRITE", "INDICATOR_SPRITE") groups=["Character", "Damagable"]]
 script = ExtResource("1_pcfqm")
 COYOTE_TIMER = NodePath("coyote_timer")
 CELLING_TIMER = NodePath("ghost_timer")
-SPRITE = NodePath("AnimatedSprite2D")
+SPRITE = NodePath("Node2D/AnimatedSprite2D")
 INDICATOR_SPRITE = NodePath("Stupidahhcube")
 
 [node name="ghost_timer" type="Timer" parent="." unique_id=1558481558]
 wait_time = 0.5
 one_shot = true
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348721820]
-position = Vector2(1.5000002, -3.5)
-scale = Vector2(0.061523434, 0.05761719)
-sprite_frames = SubResource("SpriteFrames_yf5fn")
-animation = &"IDLE"
-speed_scale = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493928525]
 shape = SubResource("RectangleShape2D_76r6v")
@@ -496,12 +383,6 @@ material = ExtResource("3_djihv")
 scale = Vector2(2.645, 4.26)
 texture = ExtResource("3_vsgbe")
 
-[node name="ghost_sprite" type="AnimatedSprite2D" parent="." unique_id=2105609267]
-position = Vector2(1.5000039, -1.9999999)
-scale = Vector2(0.13085938, 0.10839844)
-sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"sealing"
-
 [node name="Guns" type="Node2D" parent="." unique_id=1470363341]
 
 [node name="stupidrewolver" type="Node2D" parent="Guns" unique_id=634814863]
@@ -511,8 +392,8 @@ BulletToShott = ExtResource("6_hxe4t")
 [node name="Stupidahhcube" type="Sprite2D" parent="Guns/stupidrewolver" unique_id=700877069]
 modulate = Color(0.43134022, 0.43134025, 0.43134025, 1)
 z_index = 3
-position = Vector2(9, -4.5374517)
-scale = Vector2(2.2366352, 0.6828185)
+position = Vector2(9, -6)
+scale = Vector2(2.2366352, 0.86563694)
 texture = ExtResource("3_vsgbe")
 
 [node name="bullet_from_here" type="Node2D" parent="Guns/stupidrewolver" unique_id=872426842]
@@ -521,9 +402,23 @@ position = Vector2(31, -6)
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=39556318]
 tree_root = SubResource("AnimationNodeStateMachine_hxe4t")
 anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/ground = false
+parameters/conditions/jump = false
+parameters/conditions/notrun = false
+parameters/conditions/run = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1982238324]
 libraries/ = SubResource("AnimationLibrary_to8es")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=926737646]
+position = Vector2(2, -2)
+scale = Vector2(0.435, 0.435)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=348721820]
+scale = Vector2(0.125, 0.125)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"run"
+speed_scale = 0.5
 
 [connection signal="shoot_gun" from="." to="Guns/stupidrewolver" method="_on_shoot"]
 [connection signal="timeout" from="ghost_timer" to="." method="_on_celling_timer_timeout"]
