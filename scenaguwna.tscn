@@ -18,31 +18,47 @@ tile_map_data = PackedByteArray("AAD6/83/AAAPAAYAAAD6/87/AAAPAAYAAAD6/8//AAAPAAY
 tile_set = ExtResource("1_03uko")
 metadata/_edit_group_ = true
 
-[node name="player1" parent="." unique_id=2103541346 node_paths=PackedStringArray("Charscr") instance=ExtResource("2_ko5r0")]
-Charscr = NodePath("CharacterBody2D")
+[node name="player1" parent="." unique_id=2103541346 instance=ExtResource("2_ko5r0")]
 history_key = "p1"
 
-[node name="player2" parent="." unique_id=468807084 node_paths=PackedStringArray("Charscr") instance=ExtResource("2_ko5r0")]
+[node name="player2" parent="." unique_id=468807084 instance=ExtResource("2_ko5r0")]
 position = Vector2(171, 5)
 PlayerNumber = 1
-Charscr = NodePath("CharacterBody2D")
 history_key = "p2"
 
-[connection signal="climb" from="player1" to="player1/CharacterBody2D" method="_on_character_climb"]
-[connection signal="climb_end" from="player1" to="player1/CharacterBody2D" method="_on_character_climb_end"]
-[connection signal="jump" from="player1" to="player1/CharacterBody2D" method="_on_character_jump"]
-[connection signal="move_left" from="player1" to="player1/CharacterBody2D" method="_on_character_move_left"]
-[connection signal="move_left_end" from="player1" to="player1/CharacterBody2D" method="_on_character_move_left_end"]
-[connection signal="move_right" from="player1" to="player1/CharacterBody2D" method="_on_character_move_right"]
-[connection signal="move_right_end" from="player1" to="player1/CharacterBody2D" method="_on_character_move_right_end"]
+[node name="PlayerSpawnPoints" type="Node2D" parent="." unique_id=1609529080 groups=["spawnpoints"]]
+
+[node name="SpawnPoint4" type="Node2D" parent="PlayerSpawnPoints" unique_id=2023683429 groups=["spawnpoints"]]
+position = Vector2(-529, -276)
+
+[node name="SpawnPoint2" type="Node2D" parent="PlayerSpawnPoints" unique_id=50926335 groups=["spawnpoints"]]
+position = Vector2(466, 157)
+
+[node name="SpawnPoint1" type="Node2D" parent="PlayerSpawnPoints" unique_id=261062584 groups=["spawnpoints"]]
+position = Vector2(-411, 131)
+
+[node name="SpawnPoint3" type="Node2D" parent="PlayerSpawnPoints" unique_id=2072130659 groups=["spawnpoints"]]
+position = Vector2(561, -260)
+
+[node name="SpawnPoint3" type="Node2D" parent="PlayerSpawnPoints/SpawnPoint3" unique_id=1863616232 groups=["spawnpoints"]]
+position = Vector2(384, 48)
+
+[node name="SpawnPoint3" type="Node2D" parent="PlayerSpawnPoints/SpawnPoint3/SpawnPoint3" unique_id=6153158 groups=["spawnpoints"]]
+position = Vector2(-1864, -6)
+
+[node name="SpawnPoint5" type="Node2D" parent="PlayerSpawnPoints" unique_id=1058734694 groups=["spawnpoints"]]
+position = Vector2(-207, -523)
+
+[node name="SpawnPoint6" type="Node2D" parent="PlayerSpawnPoints" unique_id=1456159674 groups=["spawnpoints"]]
+position = Vector2(234, -529)
+
+[node name="SpawnPoint7" type="Node2D" parent="PlayerSpawnPoints" unique_id=2061006007 groups=["spawnpoints"]]
+position = Vector2(-817, 185)
+
+[node name="SpawnPoint8" type="Node2D" parent="PlayerSpawnPoints" unique_id=1575861917 groups=["spawnpoints"]]
+position = Vector2(869, 159)
+
 [connection signal="set_player_1" from="player1" to="player1/CharacterBody2D" method="_on_set_player_1"]
 [connection signal="set_player_2" from="player1" to="player1/CharacterBody2D" method="_on_set_player_2"]
-[connection signal="climb" from="player2" to="player2/CharacterBody2D" method="_on_character_climb"]
-[connection signal="climb_end" from="player2" to="player2/CharacterBody2D" method="_on_character_climb_end"]
-[connection signal="jump" from="player2" to="player2/CharacterBody2D" method="_on_character_jump"]
-[connection signal="move_left" from="player2" to="player2/CharacterBody2D" method="_on_character_move_left"]
-[connection signal="move_left_end" from="player2" to="player2/CharacterBody2D" method="_on_character_move_left_end"]
-[connection signal="move_right" from="player2" to="player2/CharacterBody2D" method="_on_character_move_right"]
-[connection signal="move_right_end" from="player2" to="player2/CharacterBody2D" method="_on_character_move_right_end"]
 [connection signal="set_player_1" from="player2" to="player2/CharacterBody2D" method="_on_set_player_1"]
 [connection signal="set_player_2" from="player2" to="player2/CharacterBody2D" method="_on_set_player_2"]

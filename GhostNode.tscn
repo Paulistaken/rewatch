@@ -18,3 +18,4 @@ script = ExtResource("1_43nr1")
 [connection signal="set_player_1" from="." to="CharacterBody2D" method="_on_set_player_1"]
 [connection signal="set_player_2" from="." to="CharacterBody2D" method="_on_set_player_2"]
 [connection signal="shoot" from="." to="CharacterBody2D" method="_on_shoot_gun"]
+[connection signal="DamageSignal" from="CharacterBody2D" to="." method="_on_character_damage_signal"]

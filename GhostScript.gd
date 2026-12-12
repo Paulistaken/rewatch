@@ -21,6 +21,8 @@ var ticks_zero: int = 0
 var event_index: int = 0;
 @export var history_key: String
 
+@onready var Charscr : CharacterScript = get_node("CharacterBody2D")
+
 var start_pos : Vector2 = Vector2(0,0)
 
 func _do_init(StartPos : Vector2 ,PlayerNumber : int, Events : Array, HistoryKey : String) -> void:
@@ -28,19 +30,15 @@ func _do_init(StartPos : Vector2 ,PlayerNumber : int, Events : Array, HistoryKey
 	self.Events = Events
 	self.history_key = HistoryKey
 	self.start_pos = StartPos
-	self.global_position = StartPos
+	global_position = StartPos
 	ticks_zero = Time.get_ticks_msec()
 	event_index = 0
 func _do_reset() -> void:
 	ticks_zero = Time.get_ticks_msec()
+	Charscr.global_position = self.start_pos
 	event_index = 0
-	global_position = start_pos
-	
 
 func _ready() -> void:
-	self.history_key = history_key
-	#Events = EventHistory.data[history_key]
-
 	ticks_zero = Time.get_ticks_msec()
 	if PlayerNumber == 0:
 		set_player_1.emit()
@@ -72,3 +70,7 @@ func _process(delta: float) -> void:
 			if Events[event_index].KeyCode == EventSignalType.KeyType.climb:
 				climb_end.emit()
 		event_index = event_index + 1
+
+
+func _on_character_damage_signal() -> void:
+	_do_reset()

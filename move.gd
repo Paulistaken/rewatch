@@ -166,4 +166,9 @@ func _on_set_player_2() -> void:
 	
 func _on_set_ghost() -> void:
 	INDICATOR_SPRITE.modulate.a = 0.5
+
+signal DamageSignal
+
+func damage() -> void:
+	DamageSignal.emit()
 	

@@ -15,7 +15,7 @@ signal set_player_2
 
 @export var PlayerNumber = 0
 
-@export var Charscr : CharacterBody2D
+@onready var Charscr : CharacterScript = get_node("CharacterBody2D")
 @export var history_key: String
 
 @onready var GhostInstance = preload("res://GhostNode.tscn")
@@ -27,8 +27,7 @@ var PositionStart : Vector2
 
 func _ready() -> void:
 	PositionStart = global_position
-	EventHistory.data[history_key] = []
-	Events = EventHistory.data[history_key]
+	
 	ticks_zero = Time.get_ticks_msec()
 	
 	if PlayerNumber == 0:
@@ -49,9 +48,8 @@ func _physics_process(delta: float) -> void:
 		
 	
 	if Input.is_action_just_pressed("debug_spw_ght"):
-		print("a")
 		var ghostt : Scawwy = GhostInstance.instantiate()
-		ghostt._do_init(global_position,PlayerNumber,Events,"")
+		ghostt._do_init(PositionStart,PlayerNumber,Events,"")
 		add_sibling(ghostt)
 		
 	if Input.is_action_just_pressed(player + "jump"):
@@ -126,3 +124,19 @@ func _physics_process(delta: float) -> void:
 			)
 		)
 		climb_end.emit()
+
+func reset_round() -> void:
+	
+	var ghostt : Scawwy = GhostInstance.instantiate()
+	ghostt._do_init(PositionStart,PlayerNumber,Events.duplicate(false),"")
+	add_sibling(ghostt)
+	
+	var spawn_points = get_tree().get_nodes_in_group("spawnpoints")
+	var rnd = randi_range(0,spawn_points.size()-1)
+	self.Charscr.global_position = spawn_points[rnd].global_position
+	self.PositionStart = Charscr.global_position
+	self.ticks_zero = Time.get_ticks_msec()
+	self.Events.clear()
+
+func _on_character_damage_signal() -> void:
+	get_tree().call_group("Players","reset_round")

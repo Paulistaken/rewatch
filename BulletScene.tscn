@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enyxd"]
 size = Vector2(16, 16)
 
-[node name="Bullet" type="CharacterBody2D" unique_id=531086151]
+[node name="Bullet" type="CharacterBody2D" unique_id=531086151 groups=["Bullet"]]
 collision_layer = 128
 collision_mask = 7
 script = ExtResource("1_o17h2")

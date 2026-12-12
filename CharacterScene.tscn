@@ -100,7 +100,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(27.5, 52)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER", "CELLING_TIMER", "SPRITE", "INDICATOR_SPRITE")]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER", "CELLING_TIMER", "SPRITE", "INDICATOR_SPRITE") groups=["Character", "Damagable"]]
 script = ExtResource("1_pcfqm")
 COYOTE_TIMER = NodePath("coyote_timer")
 CELLING_TIMER = NodePath("ghost_timer")
@@ -112,13 +112,13 @@ wait_time = 0.5
 one_shot = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348721820]
+position = Vector2(0, -6)
 scale = Vector2(0.125, 0.125)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"run"
 speed_scale = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493928525]
-position = Vector2(-1.75, 6)
 shape = SubResource("RectangleShape2D_76r6v")
 
 [node name="coyote_timer" type="Timer" parent="." unique_id=533980800]

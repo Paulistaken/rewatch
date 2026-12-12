@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bldx3jxppdpmu" path="res://playerscript.gd" id="1_fdufl"]
 [ext_resource type="PackedScene" uid="uid://0nsdai2lwyli" path="res://CharacterScene.tscn" id="2_xub5c"]
 
-[node name="Character" type="Node2D" unique_id=2103541346]
+[node name="Character" type="Node2D" unique_id=2103541346 groups=["Players"]]
 script = ExtResource("1_fdufl")
 
 [node name="CharacterBody2D" parent="." unique_id=789491938 instance=ExtResource("2_xub5c")]
@@ -16,3 +16,4 @@ script = ExtResource("1_fdufl")
 [connection signal="move_right" from="." to="CharacterBody2D" method="_on_character_move_right"]
 [connection signal="move_right_end" from="." to="CharacterBody2D" method="_on_character_move_right_end"]
 [connection signal="shoot" from="." to="CharacterBody2D" method="_on_shoot_gun"]
+[connection signal="DamageSignal" from="CharacterBody2D" to="." method="_on_character_damage_signal"]

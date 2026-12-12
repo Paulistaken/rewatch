@@ -17,6 +17,11 @@ func _physics_process(delta: float) -> void:
 		destroy()
 
 func destroy():
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var other : Node2D = collision.get_collider()
+		if other.is_in_group("Damagable"):
+			other.damage()
 	queue_free()
 
 
