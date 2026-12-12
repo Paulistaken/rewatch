@@ -51,13 +51,15 @@ func reset_round():
 		p1.damageTaken = 0
 		p2.damageTaken = 0
 		
-		p1.Charscr.global_position = Vector2(10000,1000000)
-		p2.Charscr.global_position = Vector2(-10000,1000000)
+		p1.Charscr.global_position = Vector2(7500000,-41000000)
+		p2.Charscr.global_position = Vector2(7500000,-41000000)
 		
 		ResetRoundTimer.start()
 
 
 func _on_reset_round_timer_timeout() -> void:
+	p1.damageTaken = 0
+	p2.damageTaken = 0
 	reset_running = false
 	get_tree().call_group("Players","reset_round")
 	RoundGraceTimer.start()

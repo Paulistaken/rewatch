@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c7od36r8dbcyt"]
+
+[ext_resource type="Script" uid="uid://10sp44vh7ava" path="res://bullet_script.gd" id="1_whq2t"]
+[ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="2_iy0ry"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_whq2t"]
+size = Vector2(48, 12)
+
+[node name="Bullet" type="CharacterBody2D" unique_id=531086151 groups=["Bullet"]]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_whq2t")
+Speed = 3000.0
+DeathTime = 20.0
+
+[node name="Stupidahhcube2" type="Sprite2D" parent="." unique_id=52918931]
+modulate = Color(0.9478459, 0.87180525, 0, 1)
+scale = Vector2(3.017532, 0.755)
+texture = ExtResource("2_iy0ry")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=987482193]
+visible = false
+shape = SubResource("RectangleShape2D_whq2t")
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=1133376768]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1083106748]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1832627321]
+shape = SubResource("RectangleShape2D_whq2t")
+
+[connection signal="timeout" from="DeathTimer" to="." method="_on_death_timer_timeout"]

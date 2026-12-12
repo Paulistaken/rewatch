@@ -17,7 +17,6 @@ BulletAmount = 20
 BulletVarience = 15.0
 
 [node name="Stupidahhcube" type="Sprite2D" parent="." unique_id=392096733]
-modulate = Color(0.43134022, 0.43134025, 0.43134025, 1)
 z_index = 3
 position = Vector2(9, -6)
 scale = Vector2(0.1, 0.1)

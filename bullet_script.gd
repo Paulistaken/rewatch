@@ -5,6 +5,11 @@ extends CharacterBody2D
 @export var Direction : Vector2
 @export var DeathTime : float = 2.5
 
+@export var AffectedByGravity : bool = false
+
+@export var MaxCollision : int = 0
+var current_collisions = 0
+
 
 
 @onready var DeathTimer : Timer = $DeathTimer
@@ -15,6 +20,7 @@ func _ready() -> void:
 	DeathTimer.wait_time = DeathTime
 	DeathTimer.start()
 	print(DeathTimer.is_stopped())
+	velocity = Direction * Speed
 
 func _do_init(PlayerNumber) -> void:
 	if PlayerNumber == 0:
@@ -32,14 +38,31 @@ func _do_init(PlayerNumber) -> void:
 		set_collision_mask_value(2,true)
 		set_collision_mask_value(3,true)
 		set_collision_mask_value(4,true)
+	velocity = Direction * Speed
 	
 
 func _physics_process(delta: float) -> void:
 	self.rotation = self.Direction.angle()
-	velocity = Direction * Speed
+	if AffectedByGravity:
+		velocity += get_gravity() * delta
 	if move_and_slide():
-		destroy()
+		if current_collisions >= MaxCollision:
+			destroy()
+		current_collisions += 1
+		var collision = get_slide_collision(0)
+		var col_angle = collision.get_angle()
+		self.Direction = self.Direction.rotated(col_angle)
+		damadge()
 
+func damadge():
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var other : Node2D = collision.get_collider()
+		if other.is_in_group("Damagable"):
+			var othernode : CharacterScript = other
+			if not othernode.Id == ParentId:
+				other.damage()
+				queue_free()
 func destroy():
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)

@@ -15,6 +15,7 @@ extends Node2D
 @export var RecoilStrenghAngle : float = 45
 @export var BulletAmount : int = 1
 @export var BulletVarience : float = 5
+@export var FixedBulletAngle : float = 0
 
 var can_shoot : bool = true
 var recoil_current : float = 0
@@ -54,7 +55,10 @@ func _on_shoot():
 			bullet._do_init(parent.PlayerNumber)
 			bullet.global_position = ShootFromHere.global_position
 			var direction_base = parent.DIRECTION
-			bullet.Direction = direction_base.rotated(deg_to_rad(randf_range(-BulletVarience,BulletVarience)))
+			if self.scale.x > 0:
+				bullet.Direction = direction_base.rotated(deg_to_rad(randf_range(-BulletVarience,BulletVarience))).rotated(deg_to_rad(-FixedBulletAngle))
+			else:
+				bullet.Direction = direction_base.rotated(deg_to_rad(randf_range(-BulletVarience,BulletVarience))).rotated(deg_to_rad(FixedBulletAngle))
 			bullet.ParentId = parent.Id
 			get_tree().root.add_child(bullet)
 		FireRateTimer.start()
