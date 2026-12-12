@@ -4,6 +4,7 @@
 - [ ] make better todo lists
 - [ ] omg walcie sprajty sprajtoklepo
 - [ ] make the revolva choooonky
+- [ ] make mr.K
 
 - moving platforms
 - killing blocks
@@ -16,4 +17,4 @@ assets for weapons:
 - tomahawk
 - shotgun
 - hand gun
-    - Is that a gun that is a hand or a gun that fits in a hand?
+	- Is that a gun that is a hand or a gun that fits in a hand?
