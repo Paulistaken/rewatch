@@ -69,7 +69,12 @@ position = Vector2(-73, -259)
 PlayerNumber = 1
 
 [node name="ResetRoundTimer" type="Timer" parent="." unique_id=698546993]
-wait_time = 3.0
+wait_time = 2.0
+one_shot = true
+
+[node name="RoundGraceTimer" type="Timer" parent="." unique_id=341401572]
+wait_time = 2.0
 one_shot = true
 
 [connection signal="timeout" from="ResetRoundTimer" to="." method="_on_reset_round_timer_timeout"]
+[connection signal="timeout" from="RoundGraceTimer" to="." method="_on_round_grace_timer_timeout"]
