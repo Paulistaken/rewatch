@@ -3,11 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2ggaxxopcjq7"
-valid=false
+path="res://.godot/imported/tailmap_4_1.png-a24d911a8e813b300accdd8b807ae752.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/tilesets/tailmap_4_1.png"
+dest_files=["res://.godot/imported/tailmap_4_1.png-a24d911a8e813b300accdd8b807ae752.ctex"]
 
 [params]
 

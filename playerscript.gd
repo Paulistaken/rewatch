@@ -37,7 +37,16 @@ func _ready() -> void:
 	else:
 		set_player_2.emit()
 		
-
+func spawn_ghost():
+	var ghostt : Scawwy = GhostInstance.instantiate()
+	ghostt._do_init(PositionStart,PlayerNumber,Events.duplicate(false),"")
+	
+	Db.AllGhosts.append(ghostt)
+	if len(Db.AllGhosts) > Db.AllGhosts_limit:
+		var ghost = Db.AllGhosts.pop_front()
+		ghost.queue_free()
+	
+	add_sibling(ghostt)
 
 func _physics_process(delta: float) -> void:
 	var player : String
@@ -50,9 +59,7 @@ func _physics_process(delta: float) -> void:
 		
 	
 	if Input.is_action_just_pressed("debug_spw_ght"):
-		var ghostt : Scawwy = GhostInstance.instantiate()
-		ghostt._do_init(PositionStart,PlayerNumber,Events,"")
-		add_sibling(ghostt)
+		spawn_ghost()
 		
 	if Input.is_action_just_pressed(player + "jump"):
 		Events.append(
@@ -135,9 +142,7 @@ func reset_round() -> void:
 	ShroudSignal.emit()
 	
 	if not damaged:
-		var ghostt : Scawwy = GhostInstance.instantiate()
-		ghostt._do_init(PositionStart,PlayerNumber,Events.duplicate(false),"")
-		add_sibling(ghostt)
+		spawn_ghost()
 	damaged = false
 	
 	var spawn_points = get_tree().get_nodes_in_group("spawnpoints")
