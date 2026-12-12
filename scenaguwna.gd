@@ -5,14 +5,26 @@ extends Node2D
 @onready var p1 : Player = $player1
 @onready var p2 : Player = $player2
 
+@onready var map1 : TileMapLayer = $map1
+@onready var map2 : TileMapLayer = $map2
+@onready var map3 : TileMapLayer = $map3
+@onready var map_position :  Vector2 = $map1.global_position
+
 # Called when the node enters the scene tree for the first time.
 var reset_running : bool = false
 var round_grace : bool = false
 
 @onready var musicePlayer : AudioStreamPlayer2D = $"offer your life to music NOW!/AudioStreamPlayer2D"
 
+func load_map(selected_map : int) -> void:
+	var maps = [map1, map2, map3]
+	for map in maps:
+		map.global_position = Vector2(400000, 4000000)
+	maps[selected_map].global_position = map_position
+
 func _ready() -> void:
 	musicePlayer.play()
+	load_map(0)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
