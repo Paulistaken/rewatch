@@ -3,7 +3,7 @@ class_name EventSignalType
 extends Resource
 
 enum EventType {KeyEventPressed, KeyEventReleased}
-enum KeyType {left, right, jump, climb}
+enum KeyType {left, right, jump, climb, shoot}
 
 @export var Type : EventType
 @export var KeyCode : KeyType

@@ -7,6 +7,8 @@
 size = Vector2(16, 16)
 
 [node name="Bullet" type="CharacterBody2D" unique_id=531086151]
+collision_layer = 128
+collision_mask = 7
 script = ExtResource("1_o17h2")
 
 [node name="Stupidahhcube2" type="Sprite2D" parent="." unique_id=2024352475]
@@ -14,3 +16,8 @@ texture = ExtResource("1_n5tpq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1850028729]
 shape = SubResource("RectangleShape2D_enyxd")
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=271272691]
+one_shot = true
+
+[connection signal="timeout" from="DeathTimer" to="." method="_on_death_timer_timeout"]

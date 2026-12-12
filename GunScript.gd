@@ -15,9 +15,6 @@ func _process(delta: float) -> void:
 func _on_shoot():
 	var bullet : BulletScript = BulletToShott.instantiate()
 	bullet.global_position = ShootFromHere.global_position
-	
 	var parent : CharacterScript = get_parent().get_parent()
 	bullet.Direction = parent.DIRECTION
-	
-	
 	get_tree().root.add_child(bullet)
