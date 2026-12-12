@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="11_5xf6f"]
 [ext_resource type="Texture2D" uid="uid://li573gnuivff" path="res://assets/tilesets/2026-12-12-204322-Rysunek_9_.png" id="11_c68mc"]
 [ext_resource type="Texture2D" uid="uid://5h3ow880ymw0" path="res://assets/tilesets/2026-12-12-205629-Rysunek_10_.png" id="11_cg5cs"]
+[ext_resource type="Texture2D" uid="uid://brk3q1q8y4pca" path="res://assets/tilesets/2026-12-12-221540-Rysunek_13_.png" id="12_cg5cs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(200000, 400)
@@ -1112,9 +1113,14 @@ tile_map_data = PackedByteArray("AADz//z/BQAEAAIAAADz//v/BQADAAIAAADz//r/BQAEAAI
 tile_set = ExtResource("1_03uko")
 
 [node name="20261212205629Rysunek10" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=250008798]
-position = Vector2(-679.00006, 281)
+position = Vector2(-721, 239.00006)
 scale = Vector2(0.14697266, 0.12939455)
 texture = ExtResource("11_cg5cs")
+
+[node name="20261212221540Rysunek13" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=609985080]
+position = Vector2(-677, -569)
+scale = Vector2(0.14880373, 0.07250973)
+texture = ExtResource("12_cg5cs")
 
 [node name="20261212204322Rysunek9" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=841147069]
 self_modulate = Color(1.2073246, 1.2073246, 1.2073246, 1)
