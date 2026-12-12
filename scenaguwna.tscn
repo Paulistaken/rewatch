@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c0rpn7n1cowf8" path="res://PlayerScene.tscn" id="2_ko5r0"]
 [ext_resource type="Script" uid="uid://4v7smpkef16p" path="res://killyoubox.gd" id="5_bx00u"]
 [ext_resource type="PackedScene" uid="uid://co4a1fwk5rys6" path="res://score_menu.tscn" id="5_pptea"]
+[ext_resource type="AudioStream" uid="uid://cv6wvsp7w11i1" path="res://assets/theme.mp3" id="6_bx00u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(200000, 400)
@@ -90,6 +91,12 @@ script = ExtResource("5_bx00u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="deathbox/Area2D" unique_id=102149783]
 shape = SubResource("RectangleShape2D_76r6v")
+
+[node name="offer your life to music NOW!" type="Node2D" parent="." unique_id=1592570493]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="offer your life to music NOW!" unique_id=337707619]
+stream = ExtResource("6_bx00u")
+autoplay = true
 
 [connection signal="timeout" from="ResetRoundTimer" to="." method="_on_reset_round_timer_timeout"]
 [connection signal="timeout" from="RoundGraceTimer" to="." method="_on_round_grace_timer_timeout"]

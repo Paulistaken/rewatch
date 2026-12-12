@@ -6,19 +6,27 @@ extends Node2D
 @onready var p2 : Player = $player2
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
 var reset_running : bool = false
 var round_grace : bool = false
+
+@onready var musicePlayer : AudioStreamPlayer2D = $"offer your life to music NOW!/AudioStreamPlayer2D"
+
+func _ready() -> void:
+	musicePlayer.play()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if round_grace:
+		musicePlayer.volume_linear = 1
 		var ghosts = get_tree().get_nodes_in_group("Ghosts")
 		for ghost in ghosts:
 			var ghst : Scawwy = ghost
 			ghst.Charscr.global_position = Vector2(200000,400000)
+	elif reset_running:
+		musicePlayer.volume_linear = 0.5
+	else:
+		musicePlayer.volume_linear = 2
+		
 	
 @onready var scoremenu : ScoreMenu = $Camera2D/CanvasLayer/ScoreMenu
 
