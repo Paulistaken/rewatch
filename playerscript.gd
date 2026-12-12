@@ -25,6 +25,8 @@ var ticks_zero: int = 0
 
 var PositionStart : Vector2
 
+var damageTaken: int = 0
+
 func _ready() -> void:
 	PositionStart = global_position
 	
@@ -139,4 +141,5 @@ func reset_round() -> void:
 	self.Events.clear()
 
 func _on_character_damage_signal() -> void:
-	get_tree().call_group("Players","reset_round")
+	damageTaken += 1
+	get_tree().call_group("shaisss","reset_round")
