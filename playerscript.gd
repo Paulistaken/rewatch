@@ -17,10 +17,15 @@ signal set_player_2
 @export var Charscr : CharacterBody2D
 @export var history_key: String
 
+@onready var GhostInstance = preload("res://GhostNode.tscn")
+
 var Events : Array
 var ticks_zero: int = 0
 
+var PositionStart : Vector2
+
 func _ready() -> void:
+	PositionStart = global_position
 	EventHistory.data[history_key] = []
 	Events = EventHistory.data[history_key]
 	ticks_zero = Time.get_ticks_msec()
@@ -29,6 +34,8 @@ func _ready() -> void:
 		set_player_1.emit()
 	else:
 		set_player_2.emit()
+		
+
 
 func _physics_process(delta: float) -> void:
 	var player : String
@@ -39,6 +46,13 @@ func _physics_process(delta: float) -> void:
 	
 	var t_off = Time.get_ticks_msec()-ticks_zero
 		
+	
+	if Input.is_action_just_pressed("debug_spw_ght"):
+		print("a")
+		var ghostt : Scawwy = GhostInstance.instantiate()
+		ghostt.global_position = PositionStart
+		ghostt.Events = Events
+		add_sibling(ghostt)
 		
 	if Input.is_action_just_pressed(player + "jump"):
 		Events.append(

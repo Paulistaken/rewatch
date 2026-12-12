@@ -135,7 +135,7 @@ func _on_set_player_1() -> void:
 	
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
-	set_collision_mask_value(3,true)
+	set_collision_mask_value(3,false)
 	
 func _on_set_player_2() -> void:
 	set_collision_layer_value(1,false)
@@ -143,6 +143,6 @@ func _on_set_player_2() -> void:
 	set_collision_layer_value(3,true)
 	
 	set_collision_mask_value(1,true)
-	set_collision_mask_value(2,true)
+	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
 	

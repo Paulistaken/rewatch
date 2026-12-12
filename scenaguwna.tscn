@@ -3,7 +3,6 @@
 [ext_resource type="TileSet" uid="uid://cofv35n3c467w" path="res://assets/tilesets/testset.tres" id="1_03uko"]
 [ext_resource type="Script" uid="uid://dfilwbd0n7xvn" path="res://MainCameraScript.gd" id="1_572j0"]
 [ext_resource type="PackedScene" uid="uid://c0rpn7n1cowf8" path="res://PlayerScene.tscn" id="2_ko5r0"]
-[ext_resource type="PackedScene" uid="uid://dijtu0b26he2v" path="res://GhostNode.tscn" id="4_h2a0v"]
 
 [node name="Node2D" type="Node2D" unique_id=1373845961]
 
@@ -26,15 +25,6 @@ position = Vector2(171, 5)
 PlayerNumber = 1
 Charscr = NodePath("CharacterBody2D")
 history_key = "p2"
-
-[node name="EnemyNode" parent="." unique_id=1088173307 instance=ExtResource("4_h2a0v")]
-position = Vector2(-375, -74)
-history_key = "p1_replay"
-
-[node name="EnemyNode2" parent="." unique_id=185476627 instance=ExtResource("4_h2a0v")]
-position = Vector2(-8, -247)
-PlayerNumber = 1
-history_key = "p2_replay"
 
 [connection signal="climb" from="player1" to="player1/CharacterBody2D" method="_on_character_climb"]
 [connection signal="climb_end" from="player1" to="player1/CharacterBody2D" method="_on_character_climb_end"]

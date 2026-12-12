@@ -1,3 +1,4 @@
+class_name Scawwy
 extends Node2D
 
 signal jump
@@ -21,7 +22,7 @@ var event_index: int = 0;
 
 func _ready() -> void:
 	self.history_key = history_key
-	Events = EventHistory.data[history_key]
+	#Events = EventHistory.data[history_key]
 
 	ticks_zero = Time.get_ticks_msec()
 	if PlayerNumber == 0:
