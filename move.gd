@@ -33,6 +33,12 @@ var FLOORED = false
 var IS_CLIMBING_CELLING = false
 var CAN_CLIMB_CELLING = true
 
+func _ready():
+	set_collision_layer_value(1,false)
+	set_collision_mask_value(1,true)
+	set_collision_mask_value(2,false)
+	set_collision_mask_value(3,false)
+
 func _physics_process(delta: float) -> void:
 	
 	SPRITE.flip_h = DIRECTION.x < 0.01
@@ -142,6 +148,8 @@ func _on_shoot_gun() -> void:
 	shoot_gun.emit()
 	
 func _on_set_player_1() -> void:
+	print("ollo")
+	SPRITE.modulate = Color(0.47,1,0.85, 1.0)
 	set_collision_layer_value(1,false)
 	set_collision_layer_value(2,true)
 	set_collision_layer_value(3,false)
@@ -150,11 +158,9 @@ func _on_set_player_1() -> void:
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
 	
-	INDICATOR_SPRITE.modulate.r = 0
-	INDICATOR_SPRITE.modulate.g = 0.2
-	INDICATOR_SPRITE.modulate.b = 1
-	
 func _on_set_player_2() -> void:
+	print("ollo")
+	SPRITE.modulate = Color(0.8,0.2,0.1, 1.0)
 	set_collision_layer_value(1,false)
 	set_collision_layer_value(2,false)
 	set_collision_layer_value(3,true)
@@ -162,15 +168,17 @@ func _on_set_player_2() -> void:
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
-	
-	INDICATOR_SPRITE.modulate.r = 1
-	INDICATOR_SPRITE.modulate.g = 0.2
-	INDICATOR_SPRITE.modulate.b = 0.1
+
 	
 func _on_set_ghost() -> void:
-	INDICATOR_SPRITE.modulate.a = 0.5
+	print("scawwy")
+	SPRITE.modulate = SPRITE.modulate.lightened(0.2)
 
 signal DamageSignal
+signal ShroudSignal
+
+func _on_shroud() -> void:
+	ShroudSignal.emit()
 
 func damage() -> void:
 	DamageSignal.emit()

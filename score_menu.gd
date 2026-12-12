@@ -1,3 +1,4 @@
+class_name ScoreMenu
 extends Control
 
 func pause():
@@ -13,16 +14,19 @@ func resume():
 var p1_score:int
 var p2_score:int
 
+@onready var HideTimer : Timer = $HideTimer
+
 func run(p1score: int, p2score: int):
-	print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
 	#self.show()
 	p1_score = p1score
 	p2_score = p2score
+	self.visible = true
+	HideTimer.start()
 	#self.visible = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#self.hide()
+	self.hide()
 	pass
 
 
@@ -31,3 +35,7 @@ func _process(delta: float) -> void:
 	p1.text = str(p1_score)
 	p2.text = str(p2_score)
 	pass
+
+
+func _on_hide_timer_timeout() -> void:
+	self.visible = false

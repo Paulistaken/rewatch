@@ -33,7 +33,11 @@ func _do_init(StartPos : Vector2 ,PlayerNumber : int, Events : Array, HistoryKey
 	global_position = StartPos
 	ticks_zero = Time.get_ticks_msec()
 	event_index = 0
+	
+signal ShroudSignal
+
 func _do_reset() -> void:
+	ShroudSignal.emit()
 	ticks_zero = Time.get_ticks_msec()
 	Charscr.global_position = self.start_pos
 	event_index = 0

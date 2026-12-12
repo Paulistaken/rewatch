@@ -12,7 +12,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 	
-@onready var scoremenu = $CanvasLayer/ScoreMenu
+@onready var scoremenu : ScoreMenu = $Camera2D/CanvasLayer/ScoreMenu
 
 func reset_round():
 	scoremenu.run(p2.damageTaken,p1.damageTaken)

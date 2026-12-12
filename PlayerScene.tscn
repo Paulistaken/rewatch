@@ -8,6 +8,7 @@ script = ExtResource("1_fdufl")
 
 [node name="CharacterBody2D" parent="." unique_id=789491938 instance=ExtResource("2_xub5c")]
 
+[connection signal="ShroudSignal" from="." to="CharacterBody2D" method="_on_shroud"]
 [connection signal="climb" from="." to="CharacterBody2D" method="_on_character_climb"]
 [connection signal="climb_end" from="." to="CharacterBody2D" method="_on_character_climb_end"]
 [connection signal="jump" from="." to="CharacterBody2D" method="_on_character_jump"]
@@ -15,5 +16,7 @@ script = ExtResource("1_fdufl")
 [connection signal="move_left_end" from="." to="CharacterBody2D" method="_on_character_move_left_end"]
 [connection signal="move_right" from="." to="CharacterBody2D" method="_on_character_move_right"]
 [connection signal="move_right_end" from="." to="CharacterBody2D" method="_on_character_move_right_end"]
+[connection signal="set_player_1" from="." to="CharacterBody2D" method="_on_set_player_1"]
+[connection signal="set_player_2" from="." to="CharacterBody2D" method="_on_set_player_2"]
 [connection signal="shoot" from="." to="CharacterBody2D" method="_on_shoot_gun"]
 [connection signal="DamageSignal" from="CharacterBody2D" to="." method="_on_character_damage_signal"]

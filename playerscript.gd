@@ -127,11 +127,18 @@ func _physics_process(delta: float) -> void:
 		)
 		climb_end.emit()
 
+signal ShroudSignal
+
+var damaged : bool = false
+
 func reset_round() -> void:
+	ShroudSignal.emit()
 	
-	var ghostt : Scawwy = GhostInstance.instantiate()
-	ghostt._do_init(PositionStart,PlayerNumber,Events.duplicate(false),"")
-	add_sibling(ghostt)
+	if not damaged:
+		var ghostt : Scawwy = GhostInstance.instantiate()
+		ghostt._do_init(PositionStart,PlayerNumber,Events.duplicate(false),"")
+		add_sibling(ghostt)
+	damaged = false
 	
 	var spawn_points = get_tree().get_nodes_in_group("spawnpoints")
 	var rnd = randi_range(0,spawn_points.size()-1)
@@ -140,6 +147,9 @@ func reset_round() -> void:
 	self.ticks_zero = Time.get_ticks_msec()
 	self.Events.clear()
 
+
+
 func _on_character_damage_signal() -> void:
 	damageTaken += 1
+	damaged = true
 	get_tree().call_group("shaisss","reset_round")

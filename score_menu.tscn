@@ -57,3 +57,8 @@ theme_override_font_sizes/font_size = 22
 text = "5"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HideTimer" type="Timer" parent="." unique_id=348743952]
+one_shot = true
+
+[connection signal="timeout" from="HideTimer" to="." method="_on_hide_timer_timeout"]
