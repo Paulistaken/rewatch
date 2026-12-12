@@ -25,29 +25,35 @@ var event_index: int = 0;
 
 var start_pos : Vector2 = Vector2(0,0)
 
+@onready var StartResetTimer : Timer = $StartResetTimer
+
 func _do_init(StartPos : Vector2 ,PlayerNumber : int, Events : Array, HistoryKey : String) -> void:
 	self.PlayerNumber = PlayerNumber
 	self.Events = Events
 	self.history_key = HistoryKey
 	self.start_pos = StartPos
-	global_position = StartPos
 	ticks_zero = Time.get_ticks_msec()
 	event_index = 0
 	
 signal ShroudSignal
 
+func reset_round() -> void:
+	_do_reset()
+	StartResetTimer.start()
 func _do_reset() -> void:
 	ShroudSignal.emit()
-	ticks_zero = Time.get_ticks_msec()
 	Charscr.global_position = self.start_pos
-	event_index = 0
+	self.ticks_zero = Time.get_ticks_msec()
+	self.event_index = 0
 
 func _ready() -> void:
+	Charscr.global_position = start_pos
 	ticks_zero = Time.get_ticks_msec()
 	if PlayerNumber == 0:
 		set_player_1.emit()
 	else:
 		set_player_2.emit()
+	_do_reset()
 
 func _process(delta: float) -> void:
 	if Events.size() == 0:
@@ -77,4 +83,8 @@ func _process(delta: float) -> void:
 
 
 func _on_character_damage_signal() -> void:
+	_do_reset()
+
+
+func _on_start_reset_timer_timeout() -> void:
 	_do_reset()

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0nsdai2lwyli"]
 
-[ext_resource type="Script" uid="uid://b6anq41gj1gr1" path="res://move.gd" id="1_pcfqm"]
+[ext_resource type="Script" uid="uid://b6anq41gj1gr1" path="res://shared_character_body.gd" id="1_pcfqm"]
 [ext_resource type="Material" uid="uid://va0cg8xov1om" path="res://assets/materials/playerindicatormaterial.tres" id="3_djihv"]
 [ext_resource type="Texture2D" uid="uid://hbulyjkman77" path="res://assets/tilesets/ghost.png" id="3_qw2ju"]
 [ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="3_vsgbe"]
