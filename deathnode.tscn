@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://bocxqp1bdd5sj"]
+
+[ext_resource type="Script" uid="uid://bh26war84c7nc" path="res://deathnode.gd" id="1_xo1kp"]
+[ext_resource type="Material" uid="uid://va0cg8xov1om" path="res://assets/materials/playerindicatormaterial.tres" id="2_cvk7n"]
+[ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="3_7n73t"]
+
+[sub_resource type="Animation" id="Animation_jsjmy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deathcube:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6nkyp"]
+resource_name = "death"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deathcube:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pmdrp"]
+resource_name = "off"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deathcube:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_utwht"]
+resource_name = "respawn"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deathcube:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ip2yx"]
+_data = {
+&"RESET": SubResource("Animation_jsjmy"),
+&"death": SubResource("Animation_6nkyp"),
+&"off": SubResource("Animation_pmdrp"),
+&"respawn": SubResource("Animation_utwht")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1yhle"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h0axb"]
+animation = &"off"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wo65o"]
+animation = &"respawn"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o4riy"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ndtye"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7pw61"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8r23d"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_enyxd"]
+states/death/node = SubResource("AnimationNodeAnimation_1yhle")
+states/death/position = Vector2(520, 36)
+states/off/node = SubResource("AnimationNodeAnimation_h0axb")
+states/off/position = Vector2(364, 100)
+states/respawn/node = SubResource("AnimationNodeAnimation_wo65o")
+states/respawn/position = Vector2(573, 158)
+transitions = ["off", "death", SubResource("AnimationNodeStateMachineTransition_o4riy"), "death", "respawn", SubResource("AnimationNodeStateMachineTransition_ndtye"), "respawn", "off", SubResource("AnimationNodeStateMachineTransition_7pw61"), "Start", "off", SubResource("AnimationNodeStateMachineTransition_8r23d")]
+
+[node name="deathnode" type="Node2D" unique_id=553027495]
+script = ExtResource("1_xo1kp")
+
+[node name="deathcube" type="Sprite2D" parent="." unique_id=1726927332]
+modulate = Color(1, 1, 1, 0)
+z_index = 10
+material = ExtResource("2_cvk7n")
+scale = Vector2(2.645, 4.26)
+texture = ExtResource("3_7n73t")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1173491106]
+libraries/ = SubResource("AnimationLibrary_ip2yx")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1687539683]
+tree_root = SubResource("AnimationNodeStateMachine_enyxd")
+anim_player = NodePath("../AnimationPlayer")

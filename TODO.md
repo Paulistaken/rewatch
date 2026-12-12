@@ -3,6 +3,7 @@
 - [ ] do stuff
 - [ ] make better todo lists
 - [ ] omg walcie sprajty sprajtoklepo
+- [ ] make the revolva choooonky
 
 - moving platforms
 - killing blocks
