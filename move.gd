@@ -1,3 +1,4 @@
+class_name CharacterScript
 extends CharacterBody2D
 
 
@@ -12,6 +13,7 @@ const DECELERATION = SPEED / 10
 @export var CELLING_TIMER : Timer
 
 @export var SPRITE : AnimatedSprite2D
+@export var INDICATOR_SPRITE : Sprite2D
 
 var DO_JUMP = false
 var MOVE_LEFT = false
@@ -137,6 +139,10 @@ func _on_set_player_1() -> void:
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
 	
+	INDICATOR_SPRITE.modulate.r = 0
+	INDICATOR_SPRITE.modulate.g = 0.2
+	INDICATOR_SPRITE.modulate.b = 1
+	
 func _on_set_player_2() -> void:
 	set_collision_layer_value(1,false)
 	set_collision_layer_value(2,false)
@@ -145,4 +151,11 @@ func _on_set_player_2() -> void:
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
+	
+	INDICATOR_SPRITE.modulate.r = 1
+	INDICATOR_SPRITE.modulate.g = 0.2
+	INDICATOR_SPRITE.modulate.b = 0.1
+	
+func _on_set_ghost() -> void:
+	INDICATOR_SPRITE.modulate.a = 0.5
 	

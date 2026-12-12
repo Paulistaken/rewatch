@@ -52,6 +52,7 @@ func _physics_process(delta: float) -> void:
 		var ghostt : Scawwy = GhostInstance.instantiate()
 		ghostt.global_position = PositionStart
 		ghostt.Events = Events
+		ghostt.PlayerNumber = PlayerNumber
 		add_sibling(ghostt)
 		
 	if Input.is_action_just_pressed(player + "jump"):
