@@ -55,72 +55,72 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed(player + "jump"):
 		Events.append(
 			EventSignalType.new(
-					EventSignalType.EventType.KeyEventPressed,
-					EventSignalType.KeyType.jump,
-					t_off
+				EventSignalType.EventType.KeyEventPressed,
+				EventSignalType.KeyType.jump,
+				t_off
 			)
 		)
 		jump.emit()
 	if Input.is_action_just_pressed(player + "shoot"):
 		Events.append(
 			EventSignalType.new(
-					EventSignalType.EventType.KeyEventPressed,
-					EventSignalType.KeyType.shoot,
-					t_off
+				EventSignalType.EventType.KeyEventPressed,
+				EventSignalType.KeyType.shoot,
+				t_off
 			)
 		)
 		shoot.emit()
 	if Input.is_action_just_pressed(player + "left"):
 		Events.append(
 			EventSignalType.new(
-					EventSignalType.EventType.KeyEventPressed,
-					EventSignalType.KeyType.left,
-					t_off
+				EventSignalType.EventType.KeyEventPressed,
+				EventSignalType.KeyType.left,
+				t_off
 			)
 		)
 		move_left.emit()
 	if Input.is_action_just_released(player + "left"):
 		Events.append(
 			EventSignalType.new(
-					EventSignalType.EventType.KeyEventReleased,
-					EventSignalType.KeyType.left,
-					t_off
+				EventSignalType.EventType.KeyEventReleased,
+				EventSignalType.KeyType.left,
+				t_off
 			)
 		)
 		move_left_end.emit()
 	if Input.is_action_just_pressed(player + "right"):
 		Events.append(
 			EventSignalType.new(
-					EventSignalType.EventType.KeyEventPressed,
-					EventSignalType.KeyType.right,
-					t_off
+				EventSignalType.EventType.KeyEventPressed,
+				EventSignalType.KeyType.right,
+				t_off
 			)
 		)
 		move_right.emit()
 	if Input.is_action_just_released(player + "right"):
 		Events.append(
 			EventSignalType.new(
-					EventSignalType.EventType.KeyEventReleased,
-					EventSignalType.KeyType.right,
-					t_off
+				EventSignalType.EventType.KeyEventReleased,
+				EventSignalType.KeyType.right,
+				t_off
 			)
 		)
 		move_right_end.emit()
 	if Input.is_action_just_pressed(player + "climb"):
 		Events.append(
 			EventSignalType.new(
-					EventSignalType.EventType.KeyEventPressed,
-					EventSignalType.KeyType.climb,
-					t_off
+				EventSignalType.EventType.KeyEventPressed,
+				EventSignalType.KeyType.climb,
+				t_off
 			)
 		)
 		climb.emit()
 	if Input.is_action_just_released(player + "climb"):
 		Events.append(
 			EventSignalType.new(
-					EventSignalType.EventType.KeyEventReleased,
-					EventSignalType.KeyType.climb,
-					t_off
+				EventSignalType.EventType.KeyEventReleased,
+				EventSignalType.KeyType.climb,
+				t_off
 			)
 		)
 		climb_end.emit()
