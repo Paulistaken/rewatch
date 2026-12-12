@@ -133,8 +133,8 @@ wait_time = 0.5
 one_shot = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348721820]
-position = Vector2(-0.4999981, 0)
-scale = Vector2(0.028320313, 0.048828125)
+position = Vector2(1.5000002, -3.5)
+scale = Vector2(0.061523434, 0.05761719)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"IDLE"
 speed_scale = 0.5
