@@ -39,7 +39,7 @@ func _ready() -> void:
 		
 func spawn_ghost():
 	var ghostt : Scawwy = GhostInstance.instantiate()
-	ghostt._do_init(PositionStart,PlayerNumber,Events.duplicate(false),"")
+	ghostt._do_init(PositionStart,PlayerNumber,Events.duplicate(true),"")
 	
 	Db.AllGhosts.append(ghostt)
 	if len(Db.AllGhosts) > Db.AllGhosts_limit:
@@ -56,11 +56,7 @@ func _physics_process(delta: float) -> void:
 		player = "p1"
 	
 	var t_off = Time.get_ticks_msec()-ticks_zero
-		
 	
-	if Input.is_action_just_pressed("debug_spw_ght"):
-		spawn_ghost()
-		
 	if Input.is_action_just_pressed(player + "jump"):
 		Events.append(
 			EventSignalType.new(
