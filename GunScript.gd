@@ -11,6 +11,7 @@ extends Node2D
 @export var FireRate : float
 @export var FireSound : AudioStream
 @export var RecoilStrengh : float = 4.0
+@export var RecoilStrenghMove : float = 4.0
 @export var RecoilStrenghAngle : float = 45
 
 var can_shoot : bool = true
@@ -44,6 +45,7 @@ func _on_shoot():
 		
 		fire_sound.play()
 		var parent : CharacterScript = get_parent().get_parent()
+		parent.velocity.x -= parent.DIRECTION.x * RecoilStrenghMove
 		var bullet : BulletScript = BulletToShott.instantiate()
 		bullet._do_init(parent.PlayerNumber)
 		bullet.global_position = ShootFromHere.global_position
