@@ -9,9 +9,9 @@
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1077194653 node_paths=PackedStringArray("Player1", "Player2")]
 script = ExtResource("1_572j0")
+screen_size = 500.0
 Player1 = NodePath("../player1")
 Player2 = NodePath("../player2")
-screen_size = 500.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1974159433]
 tile_map_data = PackedByteArray("AAD9/wIAAAACAAAAAAD+/wIAAAACAAAAAAD//wIAAAACAAAAAAAAAAIAAAACAAAAAAABAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAD8/wIAAAACAAAAAAD7/wIAAAAAAAAAAAD7/wEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAAAAAABAAAAAAAFAAAAAAACAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAACAAAAAAD7/wAAAAADAAAAAAD6/wAAAAACAAAAAAD5/wAAAAACAAAAAAD4/wAAAAACAAAAAAD3/wAAAAACAAAAAAD///3/AAACAAAAAAAAAP3/AAACAAAAAAABAP3/AAACAAAAAAD+//3/AAACAAAAAAD9//3/AAABAAAAAAACAP3/AAADAAAAAAA=")
@@ -34,6 +34,7 @@ history_key = "p1_replay"
 [node name="EnemyNode2" parent="." unique_id=185476627 instance=ExtResource("4_h2a0v")]
 position = Vector2(-8, -247)
 PlayerNumber = 1
+history_key = "p2_replay"
 
 [connection signal="climb" from="player1" to="player1/CharacterBody2D" method="_on_character_climb"]
 [connection signal="climb_end" from="player1" to="player1/CharacterBody2D" method="_on_character_climb_end"]
