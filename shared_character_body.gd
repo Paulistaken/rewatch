@@ -38,11 +38,24 @@ var FLOORED = false
 var IS_CLIMBING_CELLING = false
 var CAN_CLIMB_CELLING = true
 
+var Id: int = 0
+
+@onready var GunsNode = $Guns
+
 func _ready():
+	Id = Time.get_ticks_msec() + randi_range(-10000,10000000)
 	set_collision_layer_value(1,false)
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
+	
+	update_guns()
+	
+func update_guns() -> void:
+	for gun in GunsNode.get_children():
+		var gun_node : GunnScript = gun
+		if not shoot_gun.is_connected(gun_node._on_shoot):
+			shoot_gun.connect(gun_node._on_shoot)
 
 func _physics_process(delta: float) -> void:
 	

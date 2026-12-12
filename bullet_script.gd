@@ -5,7 +5,11 @@ extends CharacterBody2D
 @export var Direction : Vector2
 @export var DeathTime : float = 2.5
 
+
+
 @onready var DeathTimer : Timer = $DeathTimer
+
+@onready var ParentId : int
 
 func _on_ready() -> void:
 	DeathTimer.wait_time = DeathTime
@@ -39,9 +43,23 @@ func destroy():
 		var collision = get_slide_collision(i)
 		var other : Node2D = collision.get_collider()
 		if other.is_in_group("Damagable"):
-			other.damage()
-	queue_free()
+			var othernode : CharacterScript = other
+			if not othernode.Id == ParentId:
+				other.damage()
+				queue_free()
+		else:
+			queue_free()
 
 
 func _on_death_timer_timeout() -> void:
 	destroy()
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Damagable"):
+		var othernode : CharacterScript = body
+		if not othernode.Id == ParentId:
+			othernode.damage()
+			queue_free()
+	else:
+		queue_free()
