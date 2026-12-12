@@ -16,6 +16,8 @@ const DECELERATION = SPEED / 10
 @export var SPRITE : AnimatedSprite2D
 @export var INDICATOR_SPRITE : Sprite2D
 
+@onready var AnimState : AnimationNodeStateMachinePlayback = $AnimationTree["parameters/playback"]
+
 var DIRECTION : Vector2 = Vector2(1,0)
 
 var DO_JUMP = false
@@ -35,18 +37,14 @@ func _process(delta:float) -> void:
 		SPRITE.flip_h = false
 	if velocity.x < 0:
 		SPRITE.flip_h = true
-	if DO_JUMP:
-		SPRITE.play("jump")
-	if true:
-		if is_on_floor():
-			if abs(velocity.x) < 0.001:
-				SPRITE.play("IDLE")
-			else:
-				SPRITE.play("run")
+	
+	if not is_on_floor():
+		AnimState.travel("jump_idle")
+	else:
+		if abs(velocity.x) < 0.001:
+			AnimState.travel("idle")
 		else:
-			SPRITE.play("jump_idle")
-		if IS_CLIMBING_CELLING:
-			SPRITE.play("sealig")
+			AnimState.travel("run") 
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
@@ -86,6 +84,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, min(velocity.y, -SPEED), ACCELERATION)
 	
 	if DO_JUMP:
+		AnimState.travel("jump")
 		if FLOORED or is_on_wall():
 			velocity.y = JUMP_VELOCITY	
 			FLOORED = false
