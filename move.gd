@@ -16,12 +16,12 @@ const DECELERATION = SPEED / 10
 @export var SPRITE : AnimatedSprite2D
 @export var INDICATOR_SPRITE : Sprite2D
 
-@onready var AnimStateMachine : AnimationTree = $AnimationTree
+@onready var AnimMach : AnimationTree = $AnimationTree
 @onready var AnimState : AnimationNodeStateMachinePlayback = $AnimationTree["parameters/playback"]
 
 var DIRECTION : Vector2 = Vector2(1,0)
 
-var DO_JUMP : bool = false
+var DO_JUMP = false
 var MOVE_LEFT = false
 var MOVE_RIGHT = false
 var CAN_DJUMP = false
@@ -33,16 +33,15 @@ var FLOORED = false
 var IS_CLIMBING_CELLING = false
 var CAN_CLIMB_CELLING = true
 
-func _process(delta:float) -> void:
-	if velocity.x > 0:
-		SPRITE.flip_h = false
-	if velocity.x < 0:
-		SPRITE.flip_h = true
-
 func _physics_process(delta: float) -> void:
-	
-	#AnimStateMachine["parameters/conditions/jump"] = DO_JUMP
-	AnimStateMachine["parameters/conditions/ground"] = is_on_floor()
+	AnimMach["parameters/conditions/jump"] = DO_JUMP
+	AnimMach["parameters/conditions/ground"] = is_on_floor()
+	if abs(velocity.x) > 0.01:
+		AnimMach["parameters/conditions/run"] = true
+		AnimMach["parameters/conditions/notrun"] = false
+	else:
+		AnimMach["parameters/conditions/run"] = false
+		AnimMach["parameters/conditions/notrun"] = true
 	
 	if is_on_floor():
 		COYOTE_TIMER.stop();
