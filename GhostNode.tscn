@@ -8,6 +8,10 @@ script = ExtResource("1_43nr1")
 
 [node name="CharacterBody2D" parent="." unique_id=789491938 instance=ExtResource("2_146gm")]
 
+[node name="StartResetTimer" type="Timer" parent="." unique_id=98744581]
+wait_time = 0.1
+one_shot = true
+
 [connection signal="ShroudSignal" from="." to="CharacterBody2D" method="_on_shroud"]
 [connection signal="climb" from="." to="CharacterBody2D" method="_on_character_climb"]
 [connection signal="climb_end" from="." to="CharacterBody2D" method="_on_character_climb_end"]
@@ -20,3 +24,4 @@ script = ExtResource("1_43nr1")
 [connection signal="set_player_2" from="." to="CharacterBody2D" method="_on_set_ghost"]
 [connection signal="shoot" from="." to="CharacterBody2D" method="_on_shoot_gun"]
 [connection signal="DamageSignal" from="CharacterBody2D" to="." method="_on_character_damage_signal"]
+[connection signal="timeout" from="StartResetTimer" to="." method="_on_start_reset_timer_timeout"]

@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var ResetRoundTimer = $ResetRoundTimer
+@onready var RoundGraceTimer = $RoundGraceTimer
 @onready var p1 : Player = $player1
 @onready var p2 : Player = $player2
 
@@ -8,14 +9,20 @@ extends Node2D
 func _ready() -> void:
 	pass # Replace with function body.
 
+var reset_running : bool = false
+var round_grace : bool = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if round_grace:
+		var ghosts = get_tree().get_nodes_in_group("Ghosts")
+		for ghost in ghosts:
+			var ghst : Scawwy = ghost
+			ghst.Charscr.global_position = Vector2(20000,4000)
 	
 @onready var scoremenu : ScoreMenu = $Camera2D/CanvasLayer/ScoreMenu
 
-var reset_running : bool = false
+
 
 func reset_round():
 	if not reset_running:
@@ -33,4 +40,11 @@ func reset_round():
 func _on_reset_round_timer_timeout() -> void:
 	reset_running = false
 	get_tree().call_group("Players","reset_round")
+	RoundGraceTimer.start()
+	round_grace = true
+
+
+func _on_round_grace_timer_timeout() -> void:
+	round_grace = false
 	get_tree().call_group("Ghosts", "_do_reset")
+	get_tree().call_group("Ghosts","reset_round")
