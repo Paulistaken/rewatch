@@ -5,16 +5,33 @@ extends Node2D
 @onready var FireRateTimer : Timer = $FireRateTimer
 @onready var fire_sound : AudioStreamPlayer2D = $shootSound
 
+@onready var sprite : Sprite2D = $Stupidahhcube
+
 @export var BulletToShott : PackedScene
 @export var FireRate : float
 @export var FireSound : AudioStream
+@export var RecoilStrengh : float = 4.0
+@export var RecoilStrenghMove : float = 4.0
+@export var RecoilStrenghAngle : float = 45
 
 var can_shoot : bool = true
+var recoil_current : float = 0
 
 func _ready() -> void:
 	FireRateTimer.wait_time = FireRate
 
 func _process(delta: float) -> void:
+	if abs(sprite.position.x + recoil_current) < 0.1:
+		recoil_current = 0
+	
+	sprite.rotation = lerp_angle(sprite.rotation,0,delta*5)
+	
+	if recoil_current == 0:
+		sprite.position.x = move_toward(sprite.position.x, -recoil_current, RecoilStrengh/16.0)
+	else:
+		sprite.position.x = move_toward(sprite.position.x, -recoil_current, RecoilStrengh/3.0)
+		
+		
 	var parent : CharacterScript = get_parent().get_parent()
 	if parent.DIRECTION.x > 0:
 		self.scale.x = 1
@@ -23,12 +40,17 @@ func _process(delta: float) -> void:
 
 func _on_shoot():
 	if can_shoot:
+		recoil_current = RecoilStrengh
+		sprite.rotation = -RecoilStrenghAngle
+		
 		fire_sound.play()
 		var parent : CharacterScript = get_parent().get_parent()
+		parent.velocity.x -= parent.DIRECTION.x * RecoilStrenghMove
 		var bullet : BulletScript = BulletToShott.instantiate()
 		bullet._do_init(parent.PlayerNumber)
 		bullet.global_position = ShootFromHere.global_position
 		bullet.Direction = parent.DIRECTION
+		bullet.ParentId = parent.Id
 		get_tree().root.add_child(bullet)
 		FireRateTimer.start()
 		can_shoot = false
