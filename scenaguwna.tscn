@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="11_5xf6f"]
 [ext_resource type="Texture2D" uid="uid://li573gnuivff" path="res://assets/tilesets/2026-12-12-204322-Rysunek_9_.png" id="11_c68mc"]
 [ext_resource type="Texture2D" uid="uid://5h3ow880ymw0" path="res://assets/tilesets/2026-12-12-205629-Rysunek_10_.png" id="11_cg5cs"]
+[ext_resource type="Texture2D" uid="uid://clljpsh5bid4g" path="res://assets/tilesets/2026-12-12-224351-Rysunek_14_.png" id="11_v5nfl"]
 [ext_resource type="Texture2D" uid="uid://brk3q1q8y4pca" path="res://assets/tilesets/2026-12-12-221540-Rysunek_13_.png" id="12_cg5cs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
@@ -1125,6 +1126,11 @@ z_index = -70
 z_as_relative = false
 tile_map_data = PackedByteArray("AADz//z/BQAEAAIAAADz//v/BQADAAIAAADz//r/BQAEAAIAAADz//n/BQAEAAIAAADz//j/BQADAAIAAADz//f/BQAEAAIAAADz//b/BQADAAIAAADz//X/BQAEAAIAAADz//T/BQADAAIAAAAMAPX/BQAEAAIAAAAMAPb/BQADAAIAAAAMAPf/BQAEAAIAAAAMAPj/BQADAAIAAAAMAPn/BQAEAAIAAAAMAPr/BQADAAIAAAAMAPv/BQADAAIAAAAMAPz/BQADAAIAAAAMAP3/BQADAAIAAAAQAPX/BQAEAAIAAAAQAPb/BQADAAIAAAAQAPf/BQADAAIAAAAQAPj/BQADAAIAAAAQAPn/BQADAAIAAAAQAPr/BQADAAIAAAAQAPv/BQADAAIAAAAQAPz/BQADAAIAAAAQAP3/BQAEAAIAAADv//j/BQAEAAIAAADv//f/BQADAAIAAADv//b/BQADAAIAAADv//X/BQADAAIAAADv//T/BQADAAIAAADv//n/BQAEAAIAAADv//r/BQAEAAIAAADv//v/BQAEAAIAAAD4//v/BQADAAIAAAD4//r/BQADAAIAAAD4//n/BQAEAAIAAAD4//j/BQAEAAIAAAD4//f/BQADAAIAAAD4//b/BQAEAAIAAAD4//X/BQAEAAIAAAD4//T/BQAEAAIAAADv//z/BQADAAIAAAD4//z/BQADAAIAAAA=")
 tile_set = ExtResource("1_03uko")
+
+[node name="20261212224351Rysunek14" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=1932078188]
+position = Vector2(802, -554)
+scale = Vector2(0.08728026, 0.07812501)
+texture = ExtResource("11_v5nfl")
 
 [node name="20261212205629Rysunek10" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=250008798]
 position = Vector2(-721, 239.00006)
