@@ -20,4 +20,4 @@ func _process(delta):
 
 	self.zoom.x = move_toward(self.zoom.x, target_zoom, 0.1)
 	self.zoom.y = move_toward(self.zoom.y, target_zoom, 0.1)
-	self.zoom = Vector2(0.45,0.45)
+	self.zoom = Vector2(0.3,0.35)

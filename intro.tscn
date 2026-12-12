@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://wktr67vcb5x0"]
+
+[ext_resource type="Script" uid="uid://chtojrr5j721m" path="res://intro.gd" id="1_0a7ni"]
+[ext_resource type="Texture2D" uid="uid://dgrfplg63oaed" path="res://assets/intro/intro_2.jpg" id="1_7a8ye"]
+[ext_resource type="Texture2D" uid="uid://b8o5abg5jt4ty" path="res://assets/intro/intro_1.jpg" id="2_0a7ni"]
+[ext_resource type="Texture2D" uid="uid://c76x4odovpusp" path="res://assets/intro/intro_0.jpg" id="3_y72e6"]
+
+[node name="Node2D" type="Node2D" unique_id=359184150]
+script = ExtResource("1_0a7ni")
+
+[node name="Intro2" type="Sprite2D" parent="." unique_id=1590143361]
+position = Vector2(581, 324)
+scale = Vector2(0.56347656, 0.4205729)
+texture = ExtResource("1_7a8ye")
+
+[node name="Intro1" type="Sprite2D" parent="." unique_id=715493913]
+position = Vector2(577, 325.5)
+scale = Vector2(0.56347656, 0.4238281)
+texture = ExtResource("2_0a7ni")
+
+[node name="Intro0" type="Sprite2D" parent="." unique_id=118873960]
+top_level = true
+position = Vector2(569.50006, 318.49997)
+scale = Vector2(0.55322266, 0.41601563)
+texture = ExtResource("3_y72e6")
