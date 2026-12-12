@@ -12,19 +12,22 @@ signal set_player_1
 signal set_player_2
 
 @export var PlayerNumber = 0
-@export var Events : Array[EventSignalType]
+var Events : Array
 
-var ticks_zero = 0
+var ticks_zero: int = 0
+var event_index: int = 0;
+@export var history_key: String
 
 func _ready() -> void:
+	self.history_key = history_key
+	Events = EventHistory.data[history_key]
+	
 	ticks_zero = Time.get_ticks_msec()
 	if PlayerNumber == 0:
 		set_player_1.emit()
 	else:
 		set_player_2.emit()
 		
-var event_index = 0;
-
 func _process(delta: float) -> void:
 	if Events.size() == 0:
 		return
@@ -49,4 +52,3 @@ func _process(delta: float) -> void:
 			if Events[event_index].KeyCode == EventSignalType.KeyType.climb:
 				climb_end.emit()
 		event_index = event_index + 1
-	pass

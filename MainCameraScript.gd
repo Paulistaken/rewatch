@@ -1,8 +1,7 @@
 extends Camera2D
 
-@export var Player1 : Node2D
-@export var Player2 : Node2D
-
+@export var Player1 : Player
+@export var Player2 : Player
 @export var screen_size : float = 100
 
 var target_zoom = 1
@@ -20,4 +19,3 @@ func _process(delta):
 		
 	self.zoom.x = move_toward(self.zoom.x, target_zoom, 0.1)
 	self.zoom.y = move_toward(self.zoom.y, target_zoom, 0.1)
-	pass
