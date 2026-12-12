@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://hbulyjkman77" path="res://assets/tilesets/ghost.png" id="3_qw2ju"]
 [ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="3_vsgbe"]
 [ext_resource type="PackedScene" uid="uid://cmp5bcmlt2srg" path="res://WeaponScene.tscn" id="4_hxe4t"]
+[ext_resource type="PackedScene" uid="uid://bocxqp1bdd5sj" path="res://deathnode.tscn" id="6_ngyv4"]
 [ext_resource type="AudioStream" uid="uid://b4j4ee2krsao3" path="res://assets/sounds/jump.wav" id="7_qw2ju"]
-[ext_resource type="Script" uid="uid://bh26war84c7nc" path="res://deathnode.gd" id="8_ngyv4"]
 [ext_resource type="AudioStream" uid="uid://cnb1s5vwrw0nm" path="res://assets/sounds/teleport.wav" id="8_x4np6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
@@ -518,107 +518,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Animation" id="Animation_jsjmy"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("deathcube:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_6nkyp"]
-resource_name = "death"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("deathcube:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.20000002),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_pmdrp"]
-resource_name = "off"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("deathcube:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_utwht"]
-resource_name = "respawn"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("deathcube:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.20000002),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ip2yx"]
-_data = {
-&"RESET": SubResource("Animation_jsjmy"),
-&"death": SubResource("Animation_6nkyp"),
-&"off": SubResource("Animation_pmdrp"),
-&"respawn": SubResource("Animation_utwht")
-}
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1yhle"]
-animation = &"death"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h0axb"]
-animation = &"off"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wo65o"]
-animation = &"respawn"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o4riy"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ndtye"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7pw61"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8r23d"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_enyxd"]
-states/death/node = SubResource("AnimationNodeAnimation_1yhle")
-states/death/position = Vector2(520, 36)
-states/off/node = SubResource("AnimationNodeAnimation_h0axb")
-states/off/position = Vector2(364, 100)
-states/respawn/node = SubResource("AnimationNodeAnimation_wo65o")
-states/respawn/position = Vector2(573, 158)
-transitions = ["off", "death", SubResource("AnimationNodeStateMachineTransition_o4riy"), "death", "respawn", SubResource("AnimationNodeStateMachineTransition_ndtye"), "respawn", "off", SubResource("AnimationNodeStateMachineTransition_7pw61"), "Start", "off", SubResource("AnimationNodeStateMachineTransition_8r23d")]
-
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 groups=["Character", "Damagable"]]
 script = ExtResource("1_pcfqm")
 
@@ -670,22 +569,7 @@ sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"run"
 speed_scale = 0.5
 
-[node name="deathnode" type="Node2D" parent="." unique_id=1621570620]
-script = ExtResource("8_ngyv4")
-
-[node name="deathcube" type="Sprite2D" parent="deathnode" unique_id=834601568]
-modulate = Color(1, 1, 1, 0)
-z_index = 10
-material = ExtResource("3_djihv")
-scale = Vector2(2.645, 4.26)
-texture = ExtResource("3_vsgbe")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="deathnode" unique_id=1096849388]
-libraries/ = SubResource("AnimationLibrary_ip2yx")
-
-[node name="AnimationTree" type="AnimationTree" parent="deathnode" unique_id=558664613]
-tree_root = SubResource("AnimationNodeStateMachine_enyxd")
-anim_player = NodePath("../AnimationPlayer")
+[node name="deathnode" parent="." unique_id=553027495 instance=ExtResource("6_ngyv4")]
 
 [node name="jumpPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1792872143]
 stream = ExtResource("7_qw2ju")
@@ -693,7 +577,6 @@ stream = ExtResource("7_qw2ju")
 [node name="shroudPlayer" type="AudioStreamPlayer2D" parent="." unique_id=962126987]
 stream = ExtResource("8_x4np6")
 
-[connection signal="ShroudSignal" from="." to="deathnode" method="_on_death"]
 [connection signal="shoot_gun" from="." to="Guns/stupidrewolver" method="_on_shoot"]
 [connection signal="timeout" from="ghost_timer" to="." method="_on_celling_timer_timeout"]
 [connection signal="timeout" from="coyote_timer" to="." method="_on_coyote_timer_timeout"]

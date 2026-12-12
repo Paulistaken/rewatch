@@ -58,6 +58,7 @@ func _ready() -> void:
 	else:
 		set_player_2.emit()
 	_do_reset()
+	StartResetTimer.start()
 
 func _process(delta: float) -> void:
 	if Events.size() == 0:
