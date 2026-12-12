@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://b6anq41gj1gr1" path="res://move.gd" id="1_pcfqm"]
 [ext_resource type="Texture2D" uid="uid://bpnyomxi3gici" path="res://assets/tilesets/player.png" id="2_pcfqm"]
+[ext_resource type="Material" uid="uid://va0cg8xov1om" path="res://assets/materials/playerindicatormaterial.tres" id="3_djihv"]
+[ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="3_vsgbe"]
+[ext_resource type="Script" uid="uid://uewpyux562x1" path="res://GunScript.gd" id="5_brj6o"]
+[ext_resource type="PackedScene" uid="uid://b5cuqlpr8ljrp" path="res://BulletScene.tscn" id="6_hxe4t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vsgbe"]
 atlas = ExtResource("2_pcfqm")
@@ -96,12 +100,12 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(27.5, 52)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER", "CELLING_TIMER", "SPRITE")]
-position = Vector2(-6, -5)
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER", "CELLING_TIMER", "SPRITE", "INDICATOR_SPRITE")]
 script = ExtResource("1_pcfqm")
 COYOTE_TIMER = NodePath("coyote_timer")
 CELLING_TIMER = NodePath("ghost_timer")
 SPRITE = NodePath("AnimatedSprite2D")
+INDICATOR_SPRITE = NodePath("Stupidahhcube")
 
 [node name="ghost_timer" type="Timer" parent="." unique_id=1558481558]
 wait_time = 0.5
@@ -120,5 +124,29 @@ shape = SubResource("RectangleShape2D_76r6v")
 [node name="coyote_timer" type="Timer" parent="." unique_id=533980800]
 wait_time = 0.2
 
+[node name="Stupidahhcube" type="Sprite2D" parent="." unique_id=1654650687]
+modulate = Color(1, 1, 1, 0.5882353)
+z_index = -1
+material = ExtResource("3_djihv")
+scale = Vector2(2.645, 4.26)
+texture = ExtResource("3_vsgbe")
+
+[node name="Guns" type="Node2D" parent="." unique_id=1470363341]
+
+[node name="stupidrewolver" type="Node2D" parent="Guns" unique_id=634814863]
+script = ExtResource("5_brj6o")
+BulletToShott = ExtResource("6_hxe4t")
+
+[node name="Stupidahhcube" type="Sprite2D" parent="Guns/stupidrewolver" unique_id=700877069]
+modulate = Color(0.43134022, 0.43134025, 0.43134025, 1)
+z_index = 3
+position = Vector2(9, -6)
+scale = Vector2(2.2366352, 0.86563694)
+texture = ExtResource("3_vsgbe")
+
+[node name="bullet_from_here" type="Node2D" parent="Guns/stupidrewolver" unique_id=872426842]
+position = Vector2(27, -6)
+
+[connection signal="shoot_gun" from="." to="Guns/stupidrewolver" method="_on_shoot"]
 [connection signal="timeout" from="ghost_timer" to="." method="_on_celling_timer_timeout"]
 [connection signal="timeout" from="coyote_timer" to="." method="_on_coyote_timer_timeout"]

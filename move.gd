@@ -1,5 +1,7 @@
+class_name CharacterScript
 extends CharacterBody2D
 
+signal shoot_gun
 
 const SPEED = 600.0
 const JUMP_VELOCITY = -600.0
@@ -12,6 +14,9 @@ const DECELERATION = SPEED / 10
 @export var CELLING_TIMER : Timer
 
 @export var SPRITE : AnimatedSprite2D
+@export var INDICATOR_SPRITE : Sprite2D
+
+var DIRECTION : Vector2 = Vector2(1,0)
 
 var DO_JUMP = false
 var MOVE_LEFT = false
@@ -74,8 +79,10 @@ func _physics_process(delta: float) -> void:
 	
 	velocity.x = move_toward(velocity.x, 0, DECELERATION)
 	if MOVE_RIGHT:
+		DIRECTION.x = 1
 		velocity.x = move_toward(velocity.x, max(velocity.x, SPEED), ACCELERATION)
 	if MOVE_LEFT:
+		DIRECTION.x = -1
 		velocity.x = move_toward(velocity.x, min(velocity.y, -SPEED), ACCELERATION)
 	
 	if DO_JUMP:
@@ -127,6 +134,9 @@ func _on_coyote_timer_timeout() -> void:
 
 func _on_celling_timer_timeout() -> void:
 	CAN_CLIMB_CELLING = false
+
+func _on_shoot_gun() -> void:
+	shoot_gun.emit()
 	
 func _on_set_player_1() -> void:
 	set_collision_layer_value(1,false)
@@ -137,6 +147,10 @@ func _on_set_player_1() -> void:
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
 	
+	INDICATOR_SPRITE.modulate.r = 0
+	INDICATOR_SPRITE.modulate.g = 0.2
+	INDICATOR_SPRITE.modulate.b = 1
+	
 func _on_set_player_2() -> void:
 	set_collision_layer_value(1,false)
 	set_collision_layer_value(2,false)
@@ -145,4 +159,11 @@ func _on_set_player_2() -> void:
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
+	
+	INDICATOR_SPRITE.modulate.r = 1
+	INDICATOR_SPRITE.modulate.g = 0.2
+	INDICATOR_SPRITE.modulate.b = 0.1
+	
+func _on_set_ghost() -> void:
+	INDICATOR_SPRITE.modulate.a = 0.5
 	

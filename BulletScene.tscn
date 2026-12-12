@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b5cuqlpr8ljrp"]
+
+[ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="1_n5tpq"]
+[ext_resource type="Script" uid="uid://10sp44vh7ava" path="res://bullet_script.gd" id="1_o17h2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enyxd"]
+size = Vector2(16, 16)
+
+[node name="Bullet" type="CharacterBody2D" unique_id=531086151]
+script = ExtResource("1_o17h2")
+
+[node name="Stupidahhcube2" type="Sprite2D" parent="." unique_id=2024352475]
+texture = ExtResource("1_n5tpq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1850028729]
+shape = SubResource("RectangleShape2D_enyxd")

@@ -8,6 +8,7 @@ signal move_right
 signal move_right_end
 signal climb
 signal climb_end
+signal shoot
 
 signal set_player_1
 signal set_player_2
@@ -52,6 +53,7 @@ func _physics_process(delta: float) -> void:
 		var ghostt : Scawwy = GhostInstance.instantiate()
 		ghostt.global_position = PositionStart
 		ghostt.Events = Events
+		ghostt.PlayerNumber = PlayerNumber
 		add_sibling(ghostt)
 		
 	if Input.is_action_just_pressed(player + "jump"):
@@ -63,6 +65,15 @@ func _physics_process(delta: float) -> void:
 			)
 		)
 		jump.emit()
+	if Input.is_action_just_pressed(player + "shoot"):
+		Events.append(
+			EventSignalType.new(
+					EventSignalType.EventType.KeyEventPressed,
+					EventSignalType.KeyType.jump,
+					t_off
+			)
+		)
+		shoot.emit()
 	if Input.is_action_just_pressed(player + "left"):
 		Events.append(
 			EventSignalType.new(
