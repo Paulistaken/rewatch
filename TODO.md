@@ -2,6 +2,7 @@
 
 - [ ] do stuff
 - [ ] make better todo lists
+- [ ] omg walcie sprajty sprajtoklepo
 
 - moving platforms
 - killing blocks
