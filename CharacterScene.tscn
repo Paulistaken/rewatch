@@ -12,6 +12,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(27.5, 52)
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kmvq3"]
+animation = &"celling_hang"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hxe4t"]
 animation = &"idle"
 
@@ -83,8 +86,18 @@ advance_condition = &"notwall"
 advance_mode = 2
 advance_condition = &"jump"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h0axb"]
+advance_mode = 2
+advance_condition = &"cell"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wo65o"]
+advance_mode = 2
+advance_condition = &"ncell"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hxe4t"]
 states/End/position = Vector2(1066, 100)
+states/celling_hang/node = SubResource("AnimationNodeAnimation_kmvq3")
+states/celling_hang/position = Vector2(928, -44)
 states/idle/node = SubResource("AnimationNodeAnimation_hxe4t")
 states/idle/position = Vector2(390, 100)
 states/jump/node = SubResource("AnimationNodeAnimation_qw2ju")
@@ -94,11 +107,11 @@ states/jump_end/position = Vector2(672, 78)
 states/jump_idle/node = SubResource("AnimationNodeAnimation_ngyv4")
 states/jump_idle/position = Vector2(624, -44)
 states/run/node = SubResource("AnimationNodeAnimation_x4np6")
-states/run/position = Vector2(508, 168)
+states/run/position = Vector2(429, 272)
 states/wallslide/node = SubResource("AnimationNodeAnimation_to8es")
 states/wallslide/position = Vector2(454, -138)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_hxe4t"), "jump", "jump_idle", SubResource("AnimationNodeStateMachineTransition_5s2f7"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_x4np6"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_qw2ju"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_ngyv4"), "jump_idle", "jump_end", SubResource("AnimationNodeStateMachineTransition_to8es"), "jump_end", "idle", SubResource("AnimationNodeStateMachineTransition_kmvq3"), "idle", "jump_idle", SubResource("AnimationNodeStateMachineTransition_jsjmy"), "jump_idle", "jump", SubResource("AnimationNodeStateMachineTransition_6nkyp"), "jump_end", "jump", SubResource("AnimationNodeStateMachineTransition_pmdrp"), "jump_idle", "wallslide", SubResource("AnimationNodeStateMachineTransition_utwht"), "wallslide", "jump_idle", SubResource("AnimationNodeStateMachineTransition_ip2yx"), "wallslide", "jump", SubResource("AnimationNodeStateMachineTransition_1yhle")]
-graph_offset = Vector2(-21, -148)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_hxe4t"), "jump", "jump_idle", SubResource("AnimationNodeStateMachineTransition_5s2f7"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_x4np6"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_qw2ju"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_ngyv4"), "jump_idle", "jump_end", SubResource("AnimationNodeStateMachineTransition_to8es"), "jump_end", "idle", SubResource("AnimationNodeStateMachineTransition_kmvq3"), "idle", "jump_idle", SubResource("AnimationNodeStateMachineTransition_jsjmy"), "jump_idle", "jump", SubResource("AnimationNodeStateMachineTransition_6nkyp"), "jump_end", "jump", SubResource("AnimationNodeStateMachineTransition_pmdrp"), "jump_idle", "wallslide", SubResource("AnimationNodeStateMachineTransition_utwht"), "wallslide", "jump_idle", SubResource("AnimationNodeStateMachineTransition_ip2yx"), "wallslide", "jump", SubResource("AnimationNodeStateMachineTransition_1yhle"), "jump_idle", "celling_hang", SubResource("AnimationNodeStateMachineTransition_h0axb"), "celling_hang", "jump_idle", SubResource("AnimationNodeStateMachineTransition_wo65o")]
+graph_offset = Vector2(151, 103)
 
 [sub_resource type="Animation" id="Animation_hxe4t"]
 length = 0.001
@@ -149,6 +162,34 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ip2yx"]
+resource_name = "celling_hang"
+length = 0.33
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"sealig"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
 }
 
 [sub_resource type="Animation" id="Animation_qw2ju"]
@@ -360,6 +401,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_to8es"]
 _data = {
 &"RESET": SubResource("Animation_hxe4t"),
+&"celling_hang": SubResource("Animation_ip2yx"),
 &"idle": SubResource("Animation_qw2ju"),
 &"jump": SubResource("Animation_ngyv4"),
 &"jump_end": SubResource("Animation_kmvq3"),
@@ -605,8 +647,10 @@ texture = ExtResource("3_vsgbe")
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=39556318]
 tree_root = SubResource("AnimationNodeStateMachine_hxe4t")
 anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/cell = false
 parameters/conditions/ground = false
 parameters/conditions/jump = false
+parameters/conditions/ncell = false
 parameters/conditions/notground = false
 parameters/conditions/notrun = false
 parameters/conditions/notwall = false

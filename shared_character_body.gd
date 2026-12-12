@@ -49,6 +49,9 @@ func _physics_process(delta: float) -> void:
 	SPRITE.flip_h = DIRECTION.x < 0.01
 	if is_on_wall_only():
 		SPRITE.flip_h = !SPRITE.flip_h
+		
+	AnimMach["parameters/conditions/cell"] = IS_CLIMBING_CELLING
+	AnimMach["parameters/conditions/ncell"] = !IS_CLIMBING_CELLING
 	
 	AnimMach["parameters/conditions/jump"] = DO_JUMP
 	AnimMach["parameters/conditions/wall"] = is_on_wall()
@@ -56,7 +59,7 @@ func _physics_process(delta: float) -> void:
 	AnimMach["parameters/conditions/ground"] = is_on_floor()
 	AnimMach["parameters/conditions/notground"] = !is_on_floor()
 	
-	if abs(velocity.x) > 0.01:
+	if abs(velocity.x) > 0.01 and is_on_floor():
 		AnimMach["parameters/conditions/run"] = true
 		AnimMach["parameters/conditions/notrun"] = false
 	else:
