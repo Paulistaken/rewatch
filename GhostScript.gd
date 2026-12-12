@@ -13,6 +13,7 @@ signal set_player_2
 
 @export var PlayerNumber = 0
 var Events : Array
+@export var notippped = 2
 
 var ticks_zero: int = 0
 var event_index: int = 0;
@@ -21,13 +22,13 @@ var event_index: int = 0;
 func _ready() -> void:
 	self.history_key = history_key
 	Events = EventHistory.data[history_key]
-	
+
 	ticks_zero = Time.get_ticks_msec()
 	if PlayerNumber == 0:
 		set_player_1.emit()
 	else:
 		set_player_2.emit()
-		
+
 func _process(delta: float) -> void:
 	if Events.size() == 0:
 		return
