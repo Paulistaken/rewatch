@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cedxg1d4lalmx"]
+
+[ext_resource type="Script" uid="uid://y5digaedgsfo" path="res://guns/weapon_pickup.gd" id="1_585tw"]
+[ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="2_s6v8j"]
+[ext_resource type="Script" uid="uid://cm0xgm7mp1xyt" path="res://guns/rotato.gd" id="3_o8ago"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_76r6v"]
+radius = 16.0
+
+[node name="WeaponPickup" type="Node2D" unique_id=1996622572]
+script = ExtResource("1_585tw")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=244765183 groups=["pickup"]]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1840736185]
+shape = SubResource("CircleShape2D_76r6v")
+
+[node name="Stupidahhcube" type="Sprite2D" parent="." unique_id=779361112]
+scale = Vector2(2, 2)
+texture = ExtResource("2_s6v8j")
+script = ExtResource("3_o8ago")
+
+[node name="Stupidahhcube2" type="Sprite2D" parent="." unique_id=2076638270]
+scale = Vector2(2, 2)
+texture = ExtResource("2_s6v8j")
+script = ExtResource("3_o8ago")
+SPEED = -1.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

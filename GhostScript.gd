@@ -41,6 +41,7 @@ func reset_round() -> void:
 	_do_reset()
 	StartResetTimer.start()
 func _do_reset() -> void:
+	Charscr.reset_guns()
 	Charscr.DO_JUMP = false
 	Charscr.MOVE_LEFT = false
 	Charscr.MOVE_RIGHT = false
@@ -84,6 +85,8 @@ func _process(delta: float) -> void:
 				move_right_end.emit()
 			if Events[event_index].KeyCode == EventSignalType.KeyType.climb:
 				climb_end.emit()
+		if Events[event_index].Type == EventSignalType.EventType.GunGot:
+			Charscr.add_gun(Events[event_index].GunGot)
 		event_index = event_index + 1
 
 
