@@ -15,6 +15,9 @@ var PlayerNumber : int = 0
 @onready var COYOTE_TIMER : Timer = $coyote_timer
 @onready var CELLING_TIMER : Timer = $ghost_timer
 
+@onready var jump_sound : AudioStreamPlayer2D = $jumpPlayer
+@onready var shroud_sound : AudioStreamPlayer2D = $shroudPlayer
+
 
 @onready var SPRITE : AnimatedSprite2D = $Node2D/AnimatedSprite2D
 @onready var INDICATOR_SPRITE : Sprite2D = $Stupidahhcube
@@ -97,12 +100,13 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, min(velocity.y, -SPEED), ACCELERATION)
 	
 	if DO_JUMP:
-		if FLOORED or is_on_wall():
+		if FLOORED or is_on_wall() or CAN_DJUMP:
+			jump_sound.play()
 			velocity.y = JUMP_VELOCITY	
-			FLOORED = false
-		elif CAN_DJUMP:
-			velocity.y = JUMP_VELOCITY
-			CAN_DJUMP = false
+			if FLOORED:
+				FLOORED = false
+			else:
+				CAN_DJUMP = false
 		if is_on_wall():
 			velocity -= JUMP_VELOCITY * get_wall_normal();
 		DO_JUMP = false
@@ -179,6 +183,8 @@ func _on_set_player_2() -> void:
 
 	
 func _on_set_ghost() -> void:
+	jump_sound.volume_linear = 0.05
+	shroud_sound.volume_linear = 0.3
 	PlayerNumber = 2
 	print("scawwy")
 	SPRITE.modulate = SPRITE.modulate.lightened(0.2)
@@ -197,6 +203,7 @@ signal ShroudSignal
 
 func _on_shroud() -> void:
 	ShroudSignal.emit()
+	shroud_sound.play()
 
 func damage() -> void:
 	DamageSignal.emit()

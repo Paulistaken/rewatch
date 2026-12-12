@@ -41,6 +41,10 @@ func reset_round() -> void:
 	_do_reset()
 	StartResetTimer.start()
 func _do_reset() -> void:
+	Charscr.DO_JUMP = false
+	Charscr.MOVE_LEFT = false
+	Charscr.MOVE_RIGHT = false
+	Charscr.CLIMBING = false
 	ShroudSignal.emit()
 	Charscr.global_position = self.start_pos
 	self.ticks_zero = Time.get_ticks_msec()

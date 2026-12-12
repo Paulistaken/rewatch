@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://hbulyjkman77" path="res://assets/tilesets/ghost.png" id="3_qw2ju"]
 [ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="3_vsgbe"]
 [ext_resource type="PackedScene" uid="uid://cmp5bcmlt2srg" path="res://WeaponScene.tscn" id="4_hxe4t"]
+[ext_resource type="AudioStream" uid="uid://b4j4ee2krsao3" path="res://assets/sounds/jump.wav" id="7_qw2ju"]
 [ext_resource type="Script" uid="uid://bh26war84c7nc" path="res://deathnode.gd" id="8_ngyv4"]
+[ext_resource type="AudioStream" uid="uid://cnb1s5vwrw0nm" path="res://assets/sounds/teleport.wav" id="8_x4np6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(27.5, 52)
@@ -640,6 +642,12 @@ libraries/ = SubResource("AnimationLibrary_ip2yx")
 [node name="AnimationTree" type="AnimationTree" parent="deathnode" unique_id=558664613]
 tree_root = SubResource("AnimationNodeStateMachine_enyxd")
 anim_player = NodePath("../AnimationPlayer")
+
+[node name="jumpPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1792872143]
+stream = ExtResource("7_qw2ju")
+
+[node name="shroudPlayer" type="AudioStreamPlayer2D" parent="." unique_id=962126987]
+stream = ExtResource("8_x4np6")
 
 [connection signal="ShroudSignal" from="." to="deathnode" method="_on_death"]
 [connection signal="shoot_gun" from="." to="Guns/stupidrewolver" method="_on_shoot"]
