@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cmp5bcmlt2srg"]
+
+[ext_resource type="Script" uid="uid://uewpyux562x1" path="res://GunScript.gd" id="1_h2nvh"]
+[ext_resource type="PackedScene" uid="uid://b5cuqlpr8ljrp" path="res://BulletScene.tscn" id="2_pra08"]
+[ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="3_hts48"]
+
+[node name="stupidrewolver" type="Node2D" unique_id=93429384]
+script = ExtResource("1_h2nvh")
+BulletToShott = ExtResource("2_pra08")
+
+[node name="Stupidahhcube" type="Sprite2D" parent="." unique_id=392096733]
+modulate = Color(0.43134022, 0.43134025, 0.43134025, 1)
+z_index = 3
+position = Vector2(9, -6)
+scale = Vector2(2.2366352, 0.86563694)
+texture = ExtResource("3_hts48")
+
+[node name="bullet_from_here" type="Node2D" parent="." unique_id=774529151]
+position = Vector2(31, -6)
