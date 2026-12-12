@@ -94,7 +94,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
-size = Vector2(36, 64)
+size = Vector2(27.5, 52)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER", "CELLING_TIMER", "SPRITE")]
 position = Vector2(-6, -5)
@@ -114,7 +114,7 @@ animation = &"run"
 speed_scale = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493928525]
-position = Vector2(-2, 0)
+position = Vector2(-1.75, 6)
 shape = SubResource("RectangleShape2D_76r6v")
 
 [node name="coyote_timer" type="Timer" parent="." unique_id=533980800]
