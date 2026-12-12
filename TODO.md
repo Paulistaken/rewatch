@@ -3,8 +3,8 @@
 - [ ] do stuff
 - [ ] make better todo lists
 - [ ] omg walcie sprajty sprajtoklepo
-- [ ] make the revolva choooonky
-- [ ] make mr.K
+- [k] make the revolva choooonky
+- [k] make mr.K
 
 
 - moving platforms
