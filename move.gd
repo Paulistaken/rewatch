@@ -10,18 +10,18 @@ const WALLSLIDESPEED = 100
 const ACCELERATION = SPEED / 5
 const DECELERATION = SPEED / 10
 
-@export var COYOTE_TIMER : Timer
-@export var CELLING_TIMER : Timer
+@onready var COYOTE_TIMER : Timer = $coyote_timer
+@onready var CELLING_TIMER : Timer = $ghost_timer
 
-@export var SPRITE : AnimatedSprite2D
-@export var INDICATOR_SPRITE : Sprite2D
 
+@onready var SPRITE : AnimatedSprite2D = $Node2D/AnimatedSprite2D
+@onready var INDICATOR_SPRITE : Sprite2D = $Stupidahhcube
 @onready var AnimMach : AnimationTree = $AnimationTree
 @onready var AnimState : AnimationNodeStateMachinePlayback = $AnimationTree["parameters/playback"]
 
 var DIRECTION : Vector2 = Vector2(1,0)
 
-var DO_JUMP = false
+var DO_JUMP : bool = false
 var MOVE_LEFT = false
 var MOVE_RIGHT = false
 var CAN_DJUMP = false
@@ -34,8 +34,17 @@ var IS_CLIMBING_CELLING = false
 var CAN_CLIMB_CELLING = true
 
 func _physics_process(delta: float) -> void:
+	
+	SPRITE.flip_h = DIRECTION.x < 0.01
+	if is_on_wall_only():
+		SPRITE.flip_h = !SPRITE.flip_h
+	
 	AnimMach["parameters/conditions/jump"] = DO_JUMP
+	AnimMach["parameters/conditions/wall"] = is_on_wall()
+	AnimMach["parameters/conditions/notwall"] = !is_on_wall()
 	AnimMach["parameters/conditions/ground"] = is_on_floor()
+	AnimMach["parameters/conditions/notground"] = !is_on_floor()
+	
 	if abs(velocity.x) > 0.01:
 		AnimMach["parameters/conditions/run"] = true
 		AnimMach["parameters/conditions/notrun"] = false

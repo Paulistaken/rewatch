@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="3_vsgbe"]
 [ext_resource type="Script" uid="uid://uewpyux562x1" path="res://GunScript.gd" id="5_brj6o"]
 [ext_resource type="PackedScene" uid="uid://b5cuqlpr8ljrp" path="res://BulletScene.tscn" id="6_hxe4t"]
+[ext_resource type="Script" uid="uid://bh26war84c7nc" path="res://deathnode.gd" id="8_ngyv4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(27.5, 52)
@@ -17,11 +18,17 @@ animation = &"idle"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qw2ju"]
 animation = &"jump"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5s2f7"]
+animation = &"jump_end"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ngyv4"]
 animation = &"jump_idle"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x4np6"]
 animation = &"run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_to8es"]
+animation = &"wallslide"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hxe4t"]
 advance_mode = 2
@@ -35,10 +42,6 @@ advance_mode = 2
 advance_mode = 2
 advance_condition = &"jump"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_to8es"]
-advance_mode = 2
-advance_condition = &"ground"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qw2ju"]
 advance_mode = 2
 advance_condition = &"run"
@@ -47,18 +50,55 @@ advance_condition = &"run"
 advance_mode = 2
 advance_condition = &"notrun"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_to8es"]
+advance_mode = 2
+advance_condition = &"ground"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kmvq3"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jsjmy"]
+priority = 20
+advance_mode = 2
+advance_condition = &"notground"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6nkyp"]
+advance_mode = 2
+advance_condition = &"jump"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pmdrp"]
+advance_mode = 2
+advance_condition = &"jump"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_utwht"]
+advance_mode = 2
+advance_condition = &"wall"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ip2yx"]
+advance_mode = 2
+advance_condition = &"notwall"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1yhle"]
+advance_mode = 2
+advance_condition = &"jump"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hxe4t"]
 states/End/position = Vector2(1066, 100)
 states/idle/node = SubResource("AnimationNodeAnimation_hxe4t")
 states/idle/position = Vector2(390, 100)
 states/jump/node = SubResource("AnimationNodeAnimation_qw2ju")
 states/jump/position = Vector2(231, -44)
+states/jump_end/node = SubResource("AnimationNodeAnimation_5s2f7")
+states/jump_end/position = Vector2(672, 78)
 states/jump_idle/node = SubResource("AnimationNodeAnimation_ngyv4")
 states/jump_idle/position = Vector2(624, -44)
 states/run/node = SubResource("AnimationNodeAnimation_x4np6")
 states/run/position = Vector2(508, 168)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_hxe4t"), "jump", "jump_idle", SubResource("AnimationNodeStateMachineTransition_5s2f7"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_x4np6"), "jump_idle", "idle", SubResource("AnimationNodeStateMachineTransition_to8es"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_qw2ju"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_ngyv4")]
-graph_offset = Vector2(41, -63)
+states/wallslide/node = SubResource("AnimationNodeAnimation_to8es")
+states/wallslide/position = Vector2(454, -138)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_hxe4t"), "jump", "jump_idle", SubResource("AnimationNodeStateMachineTransition_5s2f7"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_x4np6"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_qw2ju"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_ngyv4"), "jump_idle", "jump_end", SubResource("AnimationNodeStateMachineTransition_to8es"), "jump_end", "idle", SubResource("AnimationNodeStateMachineTransition_kmvq3"), "idle", "jump_idle", SubResource("AnimationNodeStateMachineTransition_jsjmy"), "jump_idle", "jump", SubResource("AnimationNodeStateMachineTransition_6nkyp"), "jump_end", "jump", SubResource("AnimationNodeStateMachineTransition_pmdrp"), "jump_idle", "wallslide", SubResource("AnimationNodeStateMachineTransition_utwht"), "wallslide", "jump_idle", SubResource("AnimationNodeStateMachineTransition_ip2yx"), "wallslide", "jump", SubResource("AnimationNodeStateMachineTransition_1yhle")]
+graph_offset = Vector2(-21, -148)
 
 [sub_resource type="Animation" id="Animation_hxe4t"]
 length = 0.001
@@ -97,6 +137,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0.125, 0.125)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node2D/AnimatedSprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_qw2ju"]
@@ -168,6 +220,58 @@ tracks/2/keys = {
 "values": [Vector2(0.125, 0.105), Vector2(0.21, 0.076), Vector2(0.125, 0.075), Vector2(0.09, 0.15), Vector2(0.125, 0.125)]
 }
 
+[sub_resource type="Animation" id="Animation_kmvq3"]
+resource_name = "jump_end"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jump_end"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D/AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.18578628, 0.25848526),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.185, 0.075), Vector2(0.215, 0.055), Vector2(0.1, 0.12)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node2D/AnimatedSprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.044427153, 0.18174745, 0.25444642),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(4.5977006, 25.287355), Vector2(4.5977006, 25.287355), Vector2(0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_x4np6"]
 resource_name = "jump_idle"
 length = 0.06666667
@@ -225,13 +329,43 @@ tracks/1/keys = {
 "values": [0, 1, 2, 3]
 }
 
+[sub_resource type="Animation" id="Animation_to8es"]
+resource_name = "wallslide"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"wall"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_to8es"]
 _data = {
 &"RESET": SubResource("Animation_hxe4t"),
 &"idle": SubResource("Animation_qw2ju"),
 &"jump": SubResource("Animation_ngyv4"),
+&"jump_end": SubResource("Animation_kmvq3"),
 &"jump_idle": SubResource("Animation_x4np6"),
-&"run": SubResource("Animation_5s2f7")
+&"run": SubResource("Animation_5s2f7"),
+&"wallslide": SubResource("Animation_to8es")
 }
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hxe4t"]
@@ -359,12 +493,109 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 node_paths=PackedStringArray("COYOTE_TIMER", "CELLING_TIMER", "SPRITE", "INDICATOR_SPRITE") groups=["Character", "Damagable"]]
+[sub_resource type="Animation" id="Animation_jsjmy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deathcube:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6nkyp"]
+resource_name = "death"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deathcube:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pmdrp"]
+resource_name = "off"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deathcube:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_utwht"]
+resource_name = "respawn"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("deathcube:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ip2yx"]
+_data = {
+&"RESET": SubResource("Animation_jsjmy"),
+&"death": SubResource("Animation_6nkyp"),
+&"off": SubResource("Animation_pmdrp"),
+&"respawn": SubResource("Animation_utwht")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1yhle"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h0axb"]
+animation = &"off"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wo65o"]
+animation = &"respawn"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o4riy"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ndtye"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7pw61"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8r23d"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_enyxd"]
+states/death/node = SubResource("AnimationNodeAnimation_1yhle")
+states/death/position = Vector2(520, 36)
+states/off/node = SubResource("AnimationNodeAnimation_h0axb")
+states/off/position = Vector2(364, 100)
+states/respawn/node = SubResource("AnimationNodeAnimation_wo65o")
+states/respawn/position = Vector2(573, 158)
+transitions = ["off", "death", SubResource("AnimationNodeStateMachineTransition_o4riy"), "death", "respawn", SubResource("AnimationNodeStateMachineTransition_ndtye"), "respawn", "off", SubResource("AnimationNodeStateMachineTransition_7pw61"), "Start", "off", SubResource("AnimationNodeStateMachineTransition_8r23d")]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=789491938 groups=["Character", "Damagable"]]
 script = ExtResource("1_pcfqm")
-COYOTE_TIMER = NodePath("coyote_timer")
-CELLING_TIMER = NodePath("ghost_timer")
-SPRITE = NodePath("Node2D/AnimatedSprite2D")
-INDICATOR_SPRITE = NodePath("Stupidahhcube")
 
 [node name="ghost_timer" type="Timer" parent="." unique_id=1558481558]
 wait_time = 0.5
@@ -404,8 +635,11 @@ tree_root = SubResource("AnimationNodeStateMachine_hxe4t")
 anim_player = NodePath("../AnimationPlayer")
 parameters/conditions/ground = false
 parameters/conditions/jump = false
+parameters/conditions/notground = false
 parameters/conditions/notrun = false
+parameters/conditions/notwall = false
 parameters/conditions/run = false
+parameters/conditions/wall = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1982238324]
 libraries/ = SubResource("AnimationLibrary_to8es")
@@ -420,6 +654,25 @@ sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"run"
 speed_scale = 0.5
 
+[node name="deathnode" type="Node2D" parent="." unique_id=1621570620]
+script = ExtResource("8_ngyv4")
+
+[node name="deathcube" type="Sprite2D" parent="deathnode" unique_id=834601568]
+modulate = Color(1, 1, 1, 0)
+z_index = 10
+material = ExtResource("3_djihv")
+scale = Vector2(2.645, 4.26)
+texture = ExtResource("3_vsgbe")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="deathnode" unique_id=1096849388]
+active = false
+libraries/ = SubResource("AnimationLibrary_ip2yx")
+
+[node name="AnimationTree" type="AnimationTree" parent="deathnode" unique_id=558664613]
+tree_root = SubResource("AnimationNodeStateMachine_enyxd")
+anim_player = NodePath("../AnimationPlayer")
+
+[connection signal="DamageSignal" from="." to="deathnode" method="_on_death"]
 [connection signal="shoot_gun" from="." to="Guns/stupidrewolver" method="_on_shoot"]
 [connection signal="timeout" from="ghost_timer" to="." method="_on_celling_timer_timeout"]
 [connection signal="timeout" from="coyote_timer" to="." method="_on_coyote_timer_timeout"]
