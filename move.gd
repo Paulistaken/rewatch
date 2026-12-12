@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 const SPEED = 600.0
-const JUMP_VELOCITY = -450.0
+const JUMP_VELOCITY = -1000.0
 const CLIMBSPEED = -200
 const WALLSLIDESPEED = 100
 const ACCELERATION = SPEED / 5
