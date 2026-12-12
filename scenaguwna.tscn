@@ -1,12 +1,27 @@
 [gd_scene format=4 uid="uid://dupfyebo6633c"]
 
 [ext_resource type="TileSet" uid="uid://cofv35n3c467w" path="res://assets/tilesets/testset.tres" id="1_03uko"]
+<<<<<<< Updated upstream
+=======
+[ext_resource type="Script" uid="uid://dfilwbd0n7xvn" path="res://MainCameraScript.gd" id="1_572j0"]
+[ext_resource type="Script" uid="uid://c813toewd4sfp" path="res://scenaguwna.gd" id="1_h2a0v"]
+>>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://c0rpn7n1cowf8" path="res://PlayerScene.tscn" id="2_ko5r0"]
+[ext_resource type="PackedScene" uid="uid://co4a1fwk5rys6" path="res://score_menu.tscn" id="5_pptea"]
 
-[node name="Node2D" type="Node2D" unique_id=1373845961]
+[node name="Node2D" type="Node2D" unique_id=1373845961 groups=["shaisss"]]
+script = ExtResource("1_h2a0v")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1077194653]
 zoom = Vector2(0.5, 0.5)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=2095746611]
+
+[node name="ScoreMenu" parent="Camera2D/CanvasLayer" unique_id=677217818 instance=ExtResource("5_pptea")]
+offset_left = 440.0
+offset_top = 168.0
+offset_right = 96.0
+offset_bottom = 24.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1974159433]
 position = Vector2(-880, 2792)
