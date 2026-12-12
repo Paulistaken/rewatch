@@ -51,9 +51,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("debug_spw_ght"):
 		print("a")
 		var ghostt : Scawwy = GhostInstance.instantiate()
-		ghostt.global_position = PositionStart
-		ghostt.Events = Events
-		ghostt.PlayerNumber = PlayerNumber
+		ghostt._do_init(global_position,PlayerNumber,Events,"")
 		add_sibling(ghostt)
 		
 	if Input.is_action_just_pressed(player + "jump"):
@@ -69,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		Events.append(
 			EventSignalType.new(
 					EventSignalType.EventType.KeyEventPressed,
-					EventSignalType.KeyType.jump,
+					EventSignalType.KeyType.shoot,
 					t_off
 			)
 		)
