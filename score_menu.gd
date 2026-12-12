@@ -18,8 +18,8 @@ var p2_score:int
 
 func run(p1score: int, p2score: int):
 	#self.show()
-	p1_score = p1score
-	p2_score = p2score
+	p1_score += p1score
+	p2_score += p2score
 	self.visible = true
 	HideTimer.start()
 	#self.visible = false

@@ -63,3 +63,9 @@ position = Vector2(-150, -25)
 [node name="player2" parent="." unique_id=1814086805 instance=ExtResource("2_ko5r0")]
 position = Vector2(-73, -259)
 PlayerNumber = 1
+
+[node name="ResetRoundTimer" type="Timer" parent="." unique_id=698546993]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="ResetRoundTimer" to="." method="_on_reset_round_timer_timeout"]

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d338sam5o5l8k" path="res://GhostScript.gd" id="1_43nr1"]
 [ext_resource type="PackedScene" uid="uid://0nsdai2lwyli" path="res://CharacterScene.tscn" id="2_146gm"]
 
-[node name="EnemyNode" type="Node2D" unique_id=1088173307]
+[node name="EnemyNode" type="Node2D" unique_id=1088173307 groups=["Ghosts"]]
 script = ExtResource("1_43nr1")
 
 [node name="CharacterBody2D" parent="." unique_id=789491938 instance=ExtResource("2_146gm")]

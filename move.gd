@@ -10,6 +10,8 @@ const WALLSLIDESPEED = 100
 const ACCELERATION = SPEED / 5
 const DECELERATION = SPEED / 10
 
+var PlayerNumber : int = 0
+
 @onready var COYOTE_TIMER : Timer = $coyote_timer
 @onready var CELLING_TIMER : Timer = $ghost_timer
 
@@ -148,31 +150,47 @@ func _on_shoot_gun() -> void:
 	shoot_gun.emit()
 	
 func _on_set_player_1() -> void:
+	PlayerNumber = 0
 	print("ollo")
 	SPRITE.modulate = Color(0.47,1,0.85, 1.0)
 	set_collision_layer_value(1,false)
 	set_collision_layer_value(2,true)
 	set_collision_layer_value(3,false)
+	set_collision_layer_value(4,false)
 	
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
+	set_collision_mask_value(4,false)
 	
 func _on_set_player_2() -> void:
+	PlayerNumber = 1
 	print("ollo")
 	SPRITE.modulate = Color(0.8,0.2,0.1, 1.0)
 	set_collision_layer_value(1,false)
 	set_collision_layer_value(2,false)
 	set_collision_layer_value(3,true)
+	set_collision_layer_value(4,false)
 	
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
+	set_collision_mask_value(4,false)
 
 	
 func _on_set_ghost() -> void:
+	PlayerNumber = 2
 	print("scawwy")
 	SPRITE.modulate = SPRITE.modulate.lightened(0.2)
+	set_collision_layer_value(1,false)
+	set_collision_layer_value(2,false)
+	set_collision_layer_value(3,false)
+	set_collision_layer_value(4,true)
+	
+	set_collision_mask_value(1,true)
+	set_collision_mask_value(2,false)
+	set_collision_mask_value(3,false)
+	set_collision_mask_value(4,false)
 
 signal DamageSignal
 signal ShroudSignal
