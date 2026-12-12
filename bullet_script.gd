@@ -11,9 +11,10 @@ extends CharacterBody2D
 
 @onready var ParentId : int
 
-func _on_ready() -> void:
+func _ready() -> void:
 	DeathTimer.wait_time = DeathTime
 	DeathTimer.start()
+	print(DeathTimer.is_stopped())
 
 func _do_init(PlayerNumber) -> void:
 	if PlayerNumber == 0:
@@ -34,6 +35,7 @@ func _do_init(PlayerNumber) -> void:
 	
 
 func _physics_process(delta: float) -> void:
+	self.rotation = self.Direction.angle()
 	velocity = Direction * Speed
 	if move_and_slide():
 		destroy()
@@ -52,7 +54,7 @@ func destroy():
 
 
 func _on_death_timer_timeout() -> void:
-	destroy()
+	queue_free()
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

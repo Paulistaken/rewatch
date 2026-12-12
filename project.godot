@@ -37,6 +37,7 @@ spawnpoints=""
 Players=""
 shaisss=""
 Ghosts=""
+pickup=""
 
 [input]
 

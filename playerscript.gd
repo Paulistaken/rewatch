@@ -134,7 +134,20 @@ signal ShroudSignal
 
 var damaged : bool = false
 
+func get_gun(Gun : PackedScene) -> void:
+	Charscr.add_gun(Gun)
+	var t_off = Time.get_ticks_msec()-ticks_zero
+	Events.append(
+			EventSignalType.new(
+				EventSignalType.EventType.GunGot,
+				EventSignalType.KeyType.climb,
+				t_off,
+				Gun
+			)
+		)
+
 func reset_round() -> void:
+	Charscr.reset_guns()
 	ShroudSignal.emit()
 	
 	if not damaged:

@@ -51,6 +51,20 @@ func _ready():
 	
 	update_guns()
 	
+@onready var ShittyAssGun : PackedScene = load("res://guns/ShaiseGun.tscn")
+
+@export var MaxGuns : int = 1
+func add_gun(gun : PackedScene) -> void:
+	if GunsNode.get_child_count() >= MaxGuns:
+		GunsNode.get_child(0).queue_free()
+	GunsNode.add_child(gun.instantiate())
+	update_guns()
+	
+func reset_guns() -> void:
+	for gun in GunsNode.get_children():
+		gun.queue_free()
+	GunsNode.add_child(ShittyAssGun.instantiate())
+	update_guns()
 func update_guns() -> void:
 	for gun in GunsNode.get_children():
 		var gun_node : GunnScript = gun

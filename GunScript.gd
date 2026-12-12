@@ -10,9 +10,11 @@ extends Node2D
 @export var BulletToShott : PackedScene
 @export var FireRate : float
 @export var FireSound : AudioStream
-@export var RecoilStrengh : float = 4.0
-@export var RecoilStrenghMove : float = 4.0
+@export var RecoilStrengh : float = 40
+@export var RecoilStrenghMove : float = 800
 @export var RecoilStrenghAngle : float = 45
+@export var BulletAmount : int = 1
+@export var BulletVarience : float = 5
 
 var can_shoot : bool = true
 var recoil_current : float = 0
@@ -46,12 +48,15 @@ func _on_shoot():
 		fire_sound.play()
 		var parent : CharacterScript = get_parent().get_parent()
 		parent.velocity.x -= parent.DIRECTION.x * RecoilStrenghMove
-		var bullet : BulletScript = BulletToShott.instantiate()
-		bullet._do_init(parent.PlayerNumber)
-		bullet.global_position = ShootFromHere.global_position
-		bullet.Direction = parent.DIRECTION
-		bullet.ParentId = parent.Id
-		get_tree().root.add_child(bullet)
+		
+		for _i in range(0,BulletAmount):
+			var bullet : BulletScript = BulletToShott.instantiate()
+			bullet._do_init(parent.PlayerNumber)
+			bullet.global_position = ShootFromHere.global_position
+			var direction_base = parent.DIRECTION
+			bullet.Direction = direction_base.rotated(deg_to_rad(randf_range(-BulletVarience,BulletVarience)))
+			bullet.ParentId = parent.Id
+			get_tree().root.add_child(bullet)
 		FireRateTimer.start()
 		can_shoot = false
 

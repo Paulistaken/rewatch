@@ -10,8 +10,7 @@ script = ExtResource("1_h171y")
 BulletToShott = ExtResource("2_l5d1u")
 FireRate = 1.0
 FireSound = ExtResource("3_j6c71")
-RecoilStrengh = 40.0
-RecoilStrenghMove = 800.0
+BulletVarience = 0.0
 
 [node name="Stupidahhcube" type="Sprite2D" parent="." unique_id=392096733]
 modulate = Color(0.43134022, 0.43134025, 0.43134025, 1)
