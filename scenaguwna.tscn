@@ -8,9 +8,9 @@
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1077194653 node_paths=PackedStringArray("Player1", "Player2")]
 script = ExtResource("1_572j0")
-screen_size = 500.0
 Player1 = NodePath("../player1")
 Player2 = NodePath("../player2")
+screen_size = 500.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1974159433]
 position = Vector2(-880, 2808)
