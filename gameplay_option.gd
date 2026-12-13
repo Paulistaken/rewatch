@@ -32,7 +32,7 @@ func _on_gun_tab_selected(tab_g: int) -> void:
 
 
 func _on_clon_tab_selected(tab_c: int) -> void:
-	Db.max_clone=tab_c
+	Db.AllGhosts_limit=tab_c
 
 
 func _on_map_item_selected(index: int) -> void:
