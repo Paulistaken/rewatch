@@ -51,6 +51,7 @@ tab_3/title = "8"
 tab_4/title = "9"
 
 [node name="map" type="OptionButton" parent="Control/MenuBar" unique_id=1385687078]
+texture_filter = 1
 layout_mode = 0
 offset_left = 617.0
 offset_top = 162.0
@@ -58,11 +59,11 @@ offset_right = 715.0
 offset_bottom = 193.0
 keep_pressed_outside = true
 item_count = 3
-popup/item_0/text = "mapa 1"
+popup/item_0/text = "Arena"
 popup/item_0/id = 0
-popup/item_1/text = "mapa 2"
+popup/item_1/text = "Wavy Arena"
 popup/item_1/id = 1
-popup/item_2/text = "mapa 3"
+popup/item_2/text = "Labirynth"
 popup/item_2/id = 2
 
 [node name="Label" type="Label" parent="Control/MenuBar" unique_id=1023242976]
