@@ -8,6 +8,11 @@ extends Node2D
 @onready var map1 : TileMapLayer = $map1
 @onready var map2 : TileMapLayer = $map2
 @onready var map3 : TileMapLayer = $map3
+
+@onready var map1pp : PackedScene = load("res://spawnpoints/spawnpoints1.tscn")
+@onready var map2pp : PackedScene = load("res://spawnpoints/spawnpoints_2.tscn")
+@onready var map3pp : PackedScene = load("res://spawnpoints/spawnpoints_3.tscn")
+
 @onready var map_position :  Vector2 = $map1.global_position
 
 # Called when the node enters the scene tree for the first time.
@@ -18,10 +23,12 @@ var round_grace : bool = false
 
 func load_map(selected_map : int) -> void:
 	var maps = [map1, map2, map3]
+	var mapspp : Array[PackedScene] = [map1pp,map2pp,map3pp]
 	for map in maps:
 		map.global_position = Vector2(400000, 4000000)
 	maps[selected_map].global_position = map_position
 	maps[selected_map].visible = true
+	add_child(mapspp[selected_map].instantiate())
 
 func _ready() -> void:
 	musicePlayer.play()

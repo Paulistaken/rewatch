@@ -11,6 +11,8 @@ func _on_spawn_timer_timeout() -> void:
 	if get_tree().get_node_count_in_group("pickup") >= 3:
 		return
 	var spawn_points = get_tree().get_nodes_in_group("spawnpoints")
+	if spawn_points.size() == 0:
+		return
 	var rnd = randi_range(0,spawn_points.size()-1)
 	var rnd2 = randi_range(0,GunsToSpawn.size()-1)
 	

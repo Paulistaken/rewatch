@@ -3,13 +3,14 @@
 [ext_resource type="Script" uid="uid://uewpyux562x1" path="res://GunScript.gd" id="1_h171y"]
 [ext_resource type="PackedScene" uid="uid://c1fml3mb5tdda" path="res://guns/RevolvaBullet.tscn" id="2_l5d1u"]
 [ext_resource type="AudioStream" uid="uid://0xcgnlo5rupv" path="res://assets/sounds/possiblegun.wav" id="3_j6c71"]
+[ext_resource type="AudioStream" uid="uid://ce13dlifhfs5g" path="res://assets/guns/revolver.wav" id="3_l5d1u"]
 [ext_resource type="Texture2D" uid="uid://vrciufjxof8g" path="res://assets/tilesets/revolver.png" id="4_agk7o"]
 
 [node name="stupidrewolver" type="Node2D" unique_id=93429384]
 script = ExtResource("1_h171y")
 BulletToShott = ExtResource("2_l5d1u")
 FireRate = 1.0
-FireSound = ExtResource("3_j6c71")
+FireSound = ExtResource("3_l5d1u")
 BulletVarience = 0.0
 
 [node name="Stupidahhcube" type="Sprite2D" parent="." unique_id=392096733]
