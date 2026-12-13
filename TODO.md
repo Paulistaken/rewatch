@@ -18,12 +18,16 @@ particle
 - moving platforms
 - killing blocks
 
-assets for weapons:
+## Weapons
 
 - holy hand grenade
-- hand
+    - Honestly gone with the concept
+- [~] grenade
+    - Doens't actually explode, tomahawk reskin, throws 3 at once
+- [~] hand
+    - Replaced with a shitty low accuracy started gun
 - longsword
-- tomahawk
-- shotgun
-- hand gun
+- [x] tomahawk
+- [x] shotgun
+- [x] hand gun
 	- Is that a gun that is a hand or a gun that fits in a hand?

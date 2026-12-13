@@ -21,10 +21,11 @@ func load_map(selected_map : int) -> void:
 	for map in maps:
 		map.global_position = Vector2(400000, 4000000)
 	maps[selected_map].global_position = map_position
+	maps[selected_map].visible = true
 
 func _ready() -> void:
 	musicePlayer.play()
-	load_map(0)
+	load_map(Db.map)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
