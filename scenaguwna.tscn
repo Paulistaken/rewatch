@@ -19,7 +19,9 @@
 [ext_resource type="Texture2D" uid="uid://m31447ci38ug" path="res://assets/tilesets/2026-12-13-021651-Rysunek_20_.png" id="16_a62t6"]
 [ext_resource type="PackedScene" uid="uid://dqm8rgs2kpt87" path="res://guns/Shootgun.tscn" id="16_uvji7"]
 [ext_resource type="Script" uid="uid://i81sje2t6f06" path="res://weapon_pickup_spawner.gd" id="17_7lekm"]
+[ext_resource type="Texture2D" uid="uid://d4n1oiy4srf0f" path="res://assets/tilesets/2026-12-13-163233-Rysunek_22_.png" id="17_q5mtg"]
 [ext_resource type="PackedScene" uid="uid://8pagjeiyeh1o" path="res://guns/ShaiseGun.tscn" id="17_uvji7"]
+[ext_resource type="Texture2D" uid="uid://brtomcpv7yk6e" path="res://assets/tilesets/2026-12-13-162702-Rysunek_21_.png" id="18_o7r7i"]
 [ext_resource type="PackedScene" uid="uid://cea5e7y2vfq3g" path="res://guns/Rifle.tscn" id="19_2sdhd"]
 [ext_resource type="PackedScene" uid="uid://fhh54hh4va6g" path="res://guns/Sniper.tscn" id="20_orq7a"]
 [ext_resource type="PackedScene" uid="uid://dpyjmkvbx70ep" path="res://guns/StupidTomahawk.tscn" id="21_lsdpt"]
@@ -816,7 +818,7 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(32, 32)
 sources/3 = SubResource("TileSetAtlasSource_a62t6")
 
-[node name="Node2D" type="Node2D" unique_id=1373845961 groups=["shaisss"]]
+[node name="Node2D2" type="Node2D" unique_id=1373845961 groups=["shaisss"]]
 script = ExtResource("1_h2a0v")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1077194653]
@@ -978,6 +980,16 @@ self_modulate = Color(1.7136636, 1.7136636, 1.7136636, 1)
 position = Vector2(71.00001, -517.99994)
 scale = Vector2(0.121643074, 0.09167479)
 texture = ExtResource("16_a62t6")
+
+[node name="20261213163233Rysunek22" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=833653101]
+position = Vector2(-977, -551.00006)
+scale = Vector2(0.06323248, 0.057617202)
+texture = ExtResource("17_q5mtg")
+
+[node name="20261213162702Rysunek21" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=1786592161]
+position = Vector2(-449.8125, 457)
+scale = Vector2(0.17581248, 0.037673544)
+texture = ExtResource("18_o7r7i")
 
 [node name="crowdlayer2" parent="backgroundlayer" unique_id=1017487622 instance=ExtResource("8_o11vm")]
 z_index = -1
