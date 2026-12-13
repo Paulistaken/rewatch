@@ -987,7 +987,7 @@ stream = ExtResource("6_bx00u")
 autoplay = true
 
 [node name="backgroundlayer" type="Node2D" parent="." unique_id=1908253332]
-modulate = Color(0.29954746, 0.29954746, 0.29954743, 1)
+modulate = Color(0.19434926, 0.19434929, 0.1943492, 1)
 z_index = 1
 material = ExtResource("8_e1b3a")
 position = Vector2(0, -116)
