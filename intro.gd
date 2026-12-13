@@ -10,21 +10,25 @@ func _ready() -> void:
 	able_skip=false
 	first_click_to_skip=false
 	secend_click_to_skip=false
-	$Intro0.show()
-	$Intro1.show()
-	$Intro2.show()
+	$logo.show()
+	$Intro0.hide()
+	$Intro1.hide()
+	$Intro2.hide()
 	await get_tree().create_timer(3.0).timeout
 	able_skip=true
 	
 	#await get_tree().create_timer(2.0).timeout
-	$Intro0.hide()
+	$logo.hide()
+	$Intro0.show()
 	
 	await get_tree().create_timer(3.0).timeout
-	$Intro1.hide()
+	$Intro0.hide()
+	$Intro1.show()
 	
 	await get_tree().create_timer(4.0).timeout
-	
-	$Intro2.hide()
+	$Intro1.hide()
+	$Intro2.show()
+	await get_tree().create_timer(4.0).timeout
 	 # Replace with function body.
 	get_tree().change_scene_to_file("res://MainMenu.tscn")
 
