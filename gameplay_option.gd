@@ -15,9 +15,9 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
-	db.gun=$gun.current_tab
-	clone=$clone.current_tab
-	map=$map.selected
+	
+	
+	print("wartości globalne ",Db.max_gun," ",Db.max_clone," ",Db.map)
 	
 	get_tree().change_scene_to_file("res://scenaguwna.tscn")
 	
@@ -25,3 +25,15 @@ func _on_button_pressed() -> void:
 	
 	
 	 # Replace with function body.
+
+
+func _on_gun_tab_selected(tab_g: int) -> void:
+	Db.gun=tab_g
+
+
+func _on_clon_tab_selected(tab_c: int) -> void:
+	Db.clone=tab_c
+
+
+func _on_map_item_selected(index: int) -> void:
+	Db.map=index
