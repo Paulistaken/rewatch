@@ -255,6 +255,20 @@ func _on_shroud() -> void:
 	ShroudSignal.emit()
 	shroud_sound.play()
 
-func damage() -> void:
+var DamagedByPlayer : int = -1
+
+@onready var DamageP1 : PackedScene = load("res://guns/damagp1.tscn")
+@onready var DamageP2 : PackedScene = load("res://guns/damagp2.tscn")
+
+func damage(ByPlayerNumber : int) -> void:
+	if PlayerNumber == 0:
+		var damag : Node2D = DamageP1.instantiate()
+		damag.global_position = global_position
+		get_parent().add_sibling(damag)
+	elif PlayerNumber == 1:
+		var damag : Node2D = DamageP2.instantiate()
+		damag.global_position = global_position
+		get_parent().add_sibling(damag)
+	DamagedByPlayer = ByPlayerNumber
 	DamageSignal.emit()
 	

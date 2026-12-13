@@ -60,6 +60,7 @@ func _on_shoot():
 			else:
 				bullet.Direction = direction_base.rotated(deg_to_rad(randf_range(-BulletVarience,BulletVarience))).rotated(deg_to_rad(FixedBulletAngle))
 			bullet.ParentId = parent.Id
+			bullet.PlayerNumber = parent.PlayerNumber
 			get_tree().root.add_child(bullet)
 		FireRateTimer.start()
 		can_shoot = false
