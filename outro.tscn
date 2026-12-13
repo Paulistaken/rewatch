@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://i86mgxdewvfu"]
+
+[ext_resource type="Texture2D" uid="uid://c28l1vg172n7j" path="res://assets/outro/outro_0_blue.png" id="1_hiixy"]
+[ext_resource type="Script" uid="uid://drmhfyrc3rwr7" path="res://outro.gd" id="1_yvxpr"]
+[ext_resource type="Texture2D" uid="uid://cawrtttv23woo" path="res://assets/outro/outro_0_red.png" id="2_yvxpr"]
+[ext_resource type="Texture2D" uid="uid://fsne4s0ubumm" path="res://assets/outro/outro_1_blue.png" id="3_1l407"]
+[ext_resource type="Texture2D" uid="uid://d3ys2fu6q4cl4" path="res://assets/outro/outro_1_red.png" id="4_ml6fx"]
+
+[node name="Outro" type="Node2D" unique_id=459837848]
+script = ExtResource("1_yvxpr")
+
+[node name="credits" type="Control" parent="." unique_id=1615376291]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="credits" unique_id=968984722]
+layout_mode = 0
+offset_left = -30.0
+offset_top = 122.0
+offset_right = 1153.0
+offset_bottom = 539.0
+theme_override_font_sizes/font_size = 85
+text = "Thanks for play
+
+Team: Multisim enjoyers"
+horizontal_alignment = 1
+
+[node name="Outro0Blue" type="Sprite2D" parent="." unique_id=414609108]
+visible = false
+position = Vector2(575, 325)
+scale = Vector2(0.61, 0.61)
+texture = ExtResource("1_hiixy")
+
+[node name="Outro0Red" type="Sprite2D" parent="." unique_id=247785310]
+visible = false
+position = Vector2(575, 325)
+scale = Vector2(0.61, 0.61)
+texture = ExtResource("2_yvxpr")
+
+[node name="Outro1Blue" type="Sprite2D" parent="." unique_id=445387500]
+visible = false
+position = Vector2(575, 325)
+scale = Vector2(0.61, 0.61)
+texture = ExtResource("3_1l407")
+
+[node name="Outro1Red" type="Sprite2D" parent="." unique_id=1120583990]
+visible = false
+position = Vector2(575, 325)
+scale = Vector2(0.61, 0.61)
+texture = ExtResource("4_ml6fx")
