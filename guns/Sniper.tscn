@@ -4,11 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://c7od36r8dbcyt" path="res://guns/sniperbullet.tscn" id="2_87y3x"]
 [ext_resource type="AudioStream" uid="uid://0xcgnlo5rupv" path="res://assets/sounds/possiblegun.wav" id="3_xpdh8"]
 [ext_resource type="Texture2D" uid="uid://ckli0300cd2ei" path="res://assets/tilesets/sniper.png" id="4_87y3x"]
+[ext_resource type="Script" uid="uid://bshp8slu5ijay" path="res://guns/playonfinished.gd" id="5_nufxr"]
+[ext_resource type="AudioStream" uid="uid://werni6hnysi6" path="res://assets/sounds/Boom24.wav" id="5_xpdh8"]
 
 [node name="stupidsniper" type="Node2D" unique_id=93429384]
 script = ExtResource("1_87y3x")
 BulletToShott = ExtResource("2_87y3x")
-FireRate = 1.5
+FireRate = 2.0
 FireSound = ExtResource("3_xpdh8")
 RecoilStrengh = 80.0
 RecoilStrenghMove = 2500.0
@@ -31,4 +33,9 @@ one_shot = true
 [node name="shootSound" type="AudioStreamPlayer2D" parent="." unique_id=1431083270]
 stream = ExtResource("3_xpdh8")
 
+[node name="shootSound2" type="AudioStreamPlayer2D" parent="." unique_id=1501512991]
+stream = ExtResource("5_xpdh8")
+script = ExtResource("5_nufxr")
+
 [connection signal="timeout" from="FireRateTimer" to="." method="_on_fire_rate_timer_timeout"]
+[connection signal="finished" from="shootSound" to="shootSound2" method="_on_shoot_sound_finished"]

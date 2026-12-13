@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://brk3q1q8y4pca" path="res://assets/tilesets/2026-12-12-221540-Rysunek_13_.png" id="10_l1t4j"]
 [ext_resource type="Texture2D" uid="uid://li573gnuivff" path="res://assets/tilesets/2026-12-12-204322-Rysunek_9_.png" id="11_dl1jy"]
 [ext_resource type="Texture2D" uid="uid://m31447ci38ug" path="res://assets/tilesets/2026-12-13-021651-Rysunek_20_.png" id="12_y4010"]
+[ext_resource type="AudioStream" uid="uid://cv6wvsp7w11i1" path="res://assets/theme.mp3" id="14_61cf8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2gjqv"]
 texture = ExtResource("4_61cf8")
@@ -1261,6 +1262,10 @@ self_modulate = Color(1.7136636, 1.7136636, 1.7136636, 1)
 position = Vector2(71.00001, -517.99994)
 scale = Vector2(0.121643074, 0.09167479)
 texture = ExtResource("12_y4010")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=508829821]
+stream = ExtResource("14_61cf8")
+autoplay = true
 
 [connection signal="pressed" from="Control/VBoxContainer/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/options" to="." method="_on_options_pressed"]

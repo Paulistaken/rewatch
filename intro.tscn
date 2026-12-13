@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dlnjliy23smtj" path="res://assets/intro/intro_2.png" id="3_y72e6"]
 [ext_resource type="Texture2D" uid="uid://bvsm13534n5f5" path="res://assets/intro/intro_1.png" id="4_u2rf6"]
 [ext_resource type="Texture2D" uid="uid://5h3ow880ymw0" path="res://assets/tilesets/2026-12-12-205629-Rysunek_10_.png" id="5_y72e6"]
+[ext_resource type="AudioStream" uid="uid://dgrbwu4bs1odj" path="res://assets/intro.mp3" id="6_y6ycx"]
+[ext_resource type="PackedScene" uid="uid://0nsdai2lwyli" path="res://CharacterScene.tscn" id="7_dpxxx"]
 
 [node name="Node2D" type="Node2D" unique_id=359184150]
 script = ExtResource("1_0a7ni")
@@ -29,3 +31,16 @@ texture = ExtResource("4_u2rf6")
 position = Vector2(586.0001, 352.00012)
 scale = Vector2(0.22607422, 0.22607422)
 texture = ExtResource("5_y72e6")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=469011533]
+stream = ExtResource("6_y6ycx")
+autoplay = true
+
+[node name="CharacterBody2D" parent="." unique_id=789491938 instance=ExtResource("7_dpxxx")]
+position = Vector2(341, 184)
+
+[node name="CharacterBody2D2" parent="." unique_id=676547415 instance=ExtResource("7_dpxxx")]
+position = Vector2(561, 347)
+
+[node name="CharacterBody2D3" parent="." unique_id=1867544348 instance=ExtResource("7_dpxxx")]
+position = Vector2(853, 158)
