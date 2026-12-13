@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://d76u0rq5rv08"]
 
 [ext_resource type="Script" uid="uid://7kpuy847plmj" path="res://gameplay_option.gd" id="1_e1mnp"]
+[ext_resource type="Texture2D" uid="uid://dg2403r0wocrh" path="res://assets/guns.png" id="2_16ry8"]
+[ext_resource type="Texture2D" uid="uid://ckli0300cd2ei" path="res://assets/tilesets/sniper.png" id="3_g3lei"]
+[ext_resource type="Texture2D" uid="uid://vrciufjxof8g" path="res://assets/tilesets/revolver.png" id="4_bwjjy"]
 
 [sub_resource type="Theme" id="Theme_g4v7s"]
 
@@ -12,6 +15,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
 
 [node name="MenuBar" type="MenuBar" parent="Control" unique_id=772885338]
 layout_mode = 0
@@ -21,28 +25,74 @@ offset_right = 1100.0
 offset_bottom = 580.0
 theme = SubResource("Theme_g4v7s")
 
-[node name="gun" type="TabBar" parent="Control/MenuBar" unique_id=413576116]
-layout_mode = 1
-anchors_preset = -1
-offset_left = 281.0
-offset_top = 152.0
-offset_right = 345.0
-offset_bottom = 192.0
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=467323592]
+layout_mode = 0
+offset_right = 1028.0
+offset_bottom = 572.0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=1004816495]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="header" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=376808311]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "gameplay options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1089008211]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1554730691]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1023242976]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+text = "weapons limit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="gun" type="TabBar" parent="Control/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=413576116]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
 current_tab = 0
+tab_alignment = 1
 tab_count = 4
 tab_0/title = "1"
 tab_1/title = "2"
 tab_2/title = "3"
 tab_3/title = "4"
 
-[node name="clon" type="TabBar" parent="Control/MenuBar" unique_id=1223534154]
-layout_mode = 1
-anchors_preset = -1
-offset_left = 447.0
-offset_top = 155.0
-offset_right = 511.0
-offset_bottom = 195.0
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1084414651]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=682152875]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+text = "clones limit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="clon" type="TabBar" parent="Control/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1223534154]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
 current_tab = 0
+tab_alignment = 1
 tab_count = 5
 tab_0/title = "5"
 tab_1/title = "6"
@@ -50,14 +100,27 @@ tab_2/title = "7"
 tab_3/title = "8"
 tab_4/title = "9"
 
-[node name="map" type="OptionButton" parent="Control/MenuBar" unique_id=1385687078]
+[node name="VBoxContainer3" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1995650342]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=2067639945]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+text = "map"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="map" type="OptionButton" parent="Control/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1385687078]
 texture_filter = 1
-layout_mode = 0
-offset_left = 617.0
-offset_top = 162.0
-offset_right = 715.0
-offset_bottom = 193.0
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
 keep_pressed_outside = true
+alignment = 1
+icon_alignment = 1
+selected = 0
 item_count = 3
 popup/item_0/text = "Arena"
 popup/item_0/id = 0
@@ -66,46 +129,32 @@ popup/item_1/id = 1
 popup/item_2/text = "Labirynth"
 popup/item_2/id = 2
 
-[node name="Label" type="Label" parent="Control/MenuBar" unique_id=1023242976]
-layout_mode = 0
-offset_left = 260.0
-offset_top = 105.0
-offset_right = 350.0
-offset_bottom = 128.0
-text = "number of wepons"
+[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1607934288]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 50
 
-[node name="Label" type="Label" parent="Control/MenuBar/Label" unique_id=682152875]
-layout_mode = 0
-offset_left = 171.0
-offset_right = 271.0
-offset_bottom = 23.0
-text = "number of clones"
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer/MarginContainer" unique_id=1835198657]
+layout_mode = 2
+theme_override_constants/separation = 30
 
-[node name="Label" type="Label" parent="Control/MenuBar/Label/Label" unique_id=2067639945]
-layout_mode = 0
-offset_left = 198.0
-offset_top = 5.0
-offset_right = 298.0
-offset_bottom = 28.0
-text = "map"
+[node name="back" type="Button" parent="Control/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1394438709]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "BACK"
+icon_alignment = 1
 
-[node name="Label2" type="Label" parent="Control/MenuBar" unique_id=376808311]
-layout_mode = 0
-offset_left = 424.0
-offset_top = 45.0
-offset_right = 609.0
-offset_bottom = 68.0
-text = "gamplay options"
-
-[node name="Button" type="Button" parent="Control/MenuBar" unique_id=1335491168]
-layout_mode = 0
-offset_left = 371.0
-offset_top = 346.0
-offset_right = 636.0
-offset_bottom = 476.0
+[node name="start" type="Button" parent="Control/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1335491168]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
 text = "START"
 
-[connection signal="tab_selected" from="Control/MenuBar/gun" to="." method="_on_gun_tab_selected"]
-[connection signal="tab_selected" from="Control/MenuBar/clon" to="." method="_on_clon_tab_selected"]
-[connection signal="item_selected" from="Control/MenuBar/map" to="." method="_on_map_item_selected"]
-[connection signal="pressed" from="Control/MenuBar/Button" to="." method="_on_button_pressed"]
+[connection signal="tab_selected" from="Control/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/gun" to="." method="_on_gun_tab_selected"]
+[connection signal="tab_selected" from="Control/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/clon" to="." method="_on_clon_tab_selected"]
+[connection signal="item_selected" from="Control/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3/map" to="." method="_on_map_item_selected"]
+[connection signal="pressed" from="Control/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/start" to="." method="_on_button_pressed"]
