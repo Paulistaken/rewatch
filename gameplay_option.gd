@@ -15,10 +15,6 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
-	
-	
-	print("wartości globalne ",Db.max_gun," ",Db.max_clone," ",Db.map)
-	
 	get_tree().change_scene_to_file("res://scenaguwna.tscn")
 	
 	
