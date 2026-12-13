@@ -22,6 +22,7 @@ var recoil_current : float = 0
 
 func _ready() -> void:
 	FireRateTimer.wait_time = FireRate
+	fire_sound.stream = FireSound
 
 func _process(delta: float) -> void:
 	if abs(sprite.position.x + recoil_current) < 0.1:

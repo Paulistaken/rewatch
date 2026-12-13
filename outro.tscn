@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://fsne4s0ubumm" path="res://assets/outro/outro_1_blue.png" id="3_1l407"]
 [ext_resource type="Texture2D" uid="uid://d3ys2fu6q4cl4" path="res://assets/outro/outro_1_red.png" id="4_ml6fx"]
 [ext_resource type="Script" uid="uid://ue1guifn5dwv" path="res://node_2d.gd" id="6_1l407"]
+[ext_resource type="AudioStream" uid="uid://b4p8pjmh6njlh" path="res://assets/Rudolf_1.mp3" id="7_ml6fx"]
 
 [node name="Outro" type="Node2D" unique_id=459837848]
 script = ExtResource("1_yvxpr")
@@ -54,3 +55,8 @@ texture = ExtResource("4_ml6fx")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=713512798 groups=["shaisss"]]
 script = ExtResource("6_1l407")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=19008703]
+stream = ExtResource("7_ml6fx")
+autoplay = true
+parameters/looping = true

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://d2gu0vyf6veet"]
+
+[node name="PlayerSpawnPoints" type="Node2D" unique_id=189275103]
+
+[node name="SpawnPoint4" type="Node2D" parent="." unique_id=1916830436 groups=["spawnpoints"]]
+position = Vector2(-529, -276)
+
+[node name="SpawnPoint2" type="Node2D" parent="." unique_id=1781946456 groups=["spawnpoints"]]
+position = Vector2(466, 157)
+
+[node name="SpawnPoint1" type="Node2D" parent="." unique_id=1911636461 groups=["spawnpoints"]]
+position = Vector2(-411, 131)
+
+[node name="SpawnPoint3" type="Node2D" parent="." unique_id=918466139 groups=["spawnpoints"]]
+position = Vector2(561, -260)
+
+[node name="SpawnPoint3" type="Node2D" parent="SpawnPoint3" unique_id=1543699989 groups=["spawnpoints"]]
+position = Vector2(384, 48)
+
+[node name="SpawnPoint3" type="Node2D" parent="SpawnPoint3/SpawnPoint3" unique_id=40414163 groups=["spawnpoints"]]
+position = Vector2(-1864, -6)
+
+[node name="SpawnPoint5" type="Node2D" parent="." unique_id=1740995892 groups=["spawnpoints"]]
+position = Vector2(-207, -523)
+
+[node name="SpawnPoint6" type="Node2D" parent="." unique_id=1312545022 groups=["spawnpoints"]]
+position = Vector2(234, -529)
+
+[node name="SpawnPoint7" type="Node2D" parent="." unique_id=919081871 groups=["spawnpoints"]]
+position = Vector2(-817, 185)
+
+[node name="SpawnPoint8" type="Node2D" parent="." unique_id=765313847 groups=["spawnpoints"]]
+position = Vector2(869, 159)
+
+[node name="SpawnPoint9" type="Node2D" parent="." unique_id=1120818482 groups=["spawnpoints"]]
+position = Vector2(150, -74)
+
+[node name="SpawnPoint8" type="Node2D" parent="SpawnPoint9" unique_id=1559223860 groups=["spawnpoints"]]
+position = Vector2(-283, 2)
+
+[node name="SpawnPoint8" type="Node2D" parent="SpawnPoint9/SpawnPoint8" unique_id=1621308399 groups=["spawnpoints"]]
+position = Vector2(1202, 479)
+
+[node name="SpawnPoint8" type="Node2D" parent="SpawnPoint9/SpawnPoint8/SpawnPoint8" unique_id=1894713879 groups=["spawnpoints"]]
+position = Vector2(-2138, -14)
+
+[node name="SpawnPoint10" type="Node2D" parent="." unique_id=78651618 groups=["spawnpoints"]]
+position = Vector2(511, 504)
+
+[node name="SpawnPoint8" type="Node2D" parent="SpawnPoint10" unique_id=122461101 groups=["spawnpoints"]]
+position = Vector2(-1008, 21)
+
+[node name="SpawnPoint11" type="Node2D" parent="." unique_id=593090114 groups=["spawnpoints"]]
+position = Vector2(627, -563)
+
+[node name="SpawnPoint8" type="Node2D" parent="SpawnPoint11" unique_id=199872348 groups=["spawnpoints"]]
+position = Vector2(-1284, 18)

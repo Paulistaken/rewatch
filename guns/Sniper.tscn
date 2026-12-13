@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://uewpyux562x1" path="res://GunScript.gd" id="1_87y3x"]
 [ext_resource type="PackedScene" uid="uid://c7od36r8dbcyt" path="res://guns/sniperbullet.tscn" id="2_87y3x"]
+[ext_resource type="AudioStream" uid="uid://bip3x6jyrhmmh" path="res://assets/guns/snipe.wav" id="3_a8njj"]
 [ext_resource type="AudioStream" uid="uid://0xcgnlo5rupv" path="res://assets/sounds/possiblegun.wav" id="3_xpdh8"]
 [ext_resource type="Texture2D" uid="uid://ckli0300cd2ei" path="res://assets/tilesets/sniper.png" id="4_87y3x"]
 [ext_resource type="Script" uid="uid://bshp8slu5ijay" path="res://guns/playonfinished.gd" id="5_nufxr"]
@@ -11,7 +12,7 @@
 script = ExtResource("1_87y3x")
 BulletToShott = ExtResource("2_87y3x")
 FireRate = 2.0
-FireSound = ExtResource("3_xpdh8")
+FireSound = ExtResource("3_a8njj")
 RecoilStrengh = 80.0
 RecoilStrenghMove = 2500.0
 RecoilStrenghAngle = 80.0
