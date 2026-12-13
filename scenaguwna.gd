@@ -30,15 +30,15 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if round_grace:
-		musicePlayer.volume_linear = 1
+		musicePlayer.volume_linear = 0.25
 		var ghosts = get_tree().get_nodes_in_group("Ghosts")
 		for ghost in ghosts:
 			var ghst : Scawwy = ghost
 			ghst.Charscr.global_position = Vector2(200000,400000)
 	elif reset_running:
-		musicePlayer.volume_linear = 0.5
-	else:
 		musicePlayer.volume_linear = 2
+	else:
+		musicePlayer.volume_linear = 1
 		
 	
 @onready var scoremenu : ScoreMenu = $Camera2D/CanvasLayer/ScoreMenu

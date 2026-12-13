@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cynl6grvcr2ie" path="res://pickup_effect.gd" id="1_d5wpb"]
 [ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="2_7rpk4"]
+[ext_resource type="Shader" uid="uid://b2dxnpcu1elpo" path="res://guns/teleport_out_effect.gdshader" id="2_hnqe1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_to8es"]
+shader = ExtResource("2_hnqe1")
 
 [sub_resource type="Animation" id="Animation_o11vm"]
 length = 0.001
@@ -55,8 +59,8 @@ transitions = ["Start", "start", SubResource("AnimationNodeStateMachineTransitio
 script = ExtResource("1_d5wpb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1479637018]
-modulate = Color(1, 1, 1, 0)
 z_index = 20
+material = SubResource("ShaderMaterial_to8es")
 scale = Vector2(4.35, 200)
 texture = ExtResource("2_7rpk4")
 
