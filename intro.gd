@@ -37,7 +37,6 @@ func _input(event):
 	click=Input.is_anything_pressed()
 	if click:
 		if	able_skip:
-			
 			secend_click_to_skip=true
 				
 			if	secend_click_to_skip:
