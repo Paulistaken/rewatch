@@ -15,6 +15,7 @@ var p1_score:int
 var p2_score:int
 
 @onready var HideTimer : Timer = $HideTimer
+@onready var time_text = $PanelContainer/VBoxContainer/timer
 
 func run(p1score: int, p2score: int):
 	#self.show()
@@ -32,6 +33,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	var time_left : int = HideTimer.time_left * 100
+	time_text.text = str(time_left)
 	p1.text = str(p1_score)
 	p2.text = str(p2_score)
 	pass

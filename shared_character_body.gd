@@ -55,8 +55,8 @@ func _ready():
 
 @export var MaxGuns : int = 1
 func add_gun(gun : PackedScene) -> void:
-	if GunsNode.get_child_count() >= MaxGuns:
-		GunsNode.get_child(0).queue_free()
+	for guns in GunsNode.get_children():
+		guns.queue_free()
 	GunsNode.add_child(gun.instantiate())
 	update_guns()
 	
