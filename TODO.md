@@ -1,19 +1,19 @@
 # Todo
 
 - [ ] do stuff
-- [ ] make better todo lists
-- [ ] omg walcie sprajty sprajtoklepo
+- [k] make better todo lists
+- [k] omg walcie sprajty sprajtoklepo
 - [k] make the revolva choooonky
 - [k] make mr.K
 
 
-opcje
+opcje k
 intro
-muzyka
-bronie
+muzyka k
+bronie k
 platform trap
-debu animacji 
-particle
+debu animacji k 
+particle k
 
 - moving platforms
 - killing blocks
