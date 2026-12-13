@@ -147,6 +147,7 @@ func get_gun(Gun : PackedScene) -> void:
 		)
 
 func reset_round() -> void:
+	Charscr.HatSprites.random_hat()
 	Charscr.reset_guns()
 	ShroudSignal.emit()
 	
