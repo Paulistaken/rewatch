@@ -21,9 +21,9 @@ particle k
 ## Weapons
 
 - holy hand grenade
-    - Honestly gone with the concept
+	- Honestly gone with the concept
 - [~] grenade
-    - Doens't actually explode, tomahawk reskin, throws 3 at once
+	- Doens't actually explode, tomahawk reskin, throws 3 at once
 - [~] hand
     - Replaced with a shitty low accuracy started gun
 - longsword

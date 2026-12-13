@@ -24,9 +24,9 @@ theme = SubResource("Theme_g4v7s")
 [node name="gun" type="TabBar" parent="Control/MenuBar" unique_id=413576116]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 293.0
+offset_left = 281.0
 offset_top = 152.0
-offset_right = 357.0
+offset_right = 345.0
 offset_bottom = 192.0
 current_tab = 0
 tab_count = 4
@@ -38,10 +38,10 @@ tab_3/title = "4"
 [node name="clon" type="TabBar" parent="Control/MenuBar" unique_id=1223534154]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 460.0
-offset_top = 149.0
-offset_right = 524.0
-offset_bottom = 189.0
+offset_left = 447.0
+offset_top = 155.0
+offset_right = 511.0
+offset_bottom = 195.0
 current_tab = 0
 tab_count = 5
 tab_0/title = "5"
@@ -68,18 +68,18 @@ popup/item_2/id = 2
 
 [node name="Label" type="Label" parent="Control/MenuBar" unique_id=1023242976]
 layout_mode = 0
-offset_left = 283.0
-offset_top = 107.0
-offset_right = 373.0
-offset_bottom = 130.0
-text = "liczba broni"
+offset_left = 260.0
+offset_top = 105.0
+offset_right = 350.0
+offset_bottom = 128.0
+text = "number of wepons"
 
 [node name="Label" type="Label" parent="Control/MenuBar/Label" unique_id=682152875]
 layout_mode = 0
-offset_left = 142.0
-offset_right = 232.0
+offset_left = 171.0
+offset_right = 271.0
 offset_bottom = 23.0
-text = "liczba konów"
+text = "number of clones"
 
 [node name="Label" type="Label" parent="Control/MenuBar/Label/Label" unique_id=2067639945]
 layout_mode = 0
@@ -87,7 +87,7 @@ offset_left = 198.0
 offset_top = 5.0
 offset_right = 298.0
 offset_bottom = 28.0
-text = "mapa"
+text = "map"
 
 [node name="Label2" type="Label" parent="Control/MenuBar" unique_id=376808311]
 layout_mode = 0
@@ -95,7 +95,7 @@ offset_left = 424.0
 offset_top = 45.0
 offset_right = 609.0
 offset_bottom = 68.0
-text = "wybierz opcje rozgrywki"
+text = "gamplay options"
 
 [node name="Button" type="Button" parent="Control/MenuBar" unique_id=1335491168]
 layout_mode = 0
@@ -103,7 +103,7 @@ offset_left = 371.0
 offset_top = 346.0
 offset_right = 636.0
 offset_bottom = 476.0
-text = "zatwierdź"
+text = "START"
 
 [connection signal="tab_selected" from="Control/MenuBar/gun" to="." method="_on_gun_tab_selected"]
 [connection signal="tab_selected" from="Control/MenuBar/clon" to="." method="_on_clon_tab_selected"]
