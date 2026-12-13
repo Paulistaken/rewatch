@@ -28,11 +28,11 @@ func _on_button_pressed() -> void:
 
 
 func _on_gun_tab_selected(tab_g: int) -> void:
-	Db.gun=tab_g
+	Db.max_gun=tab_g
 
 
 func _on_clon_tab_selected(tab_c: int) -> void:
-	Db.clone=tab_c
+	Db.max_clone=tab_c
 
 
 func _on_map_item_selected(index: int) -> void:
