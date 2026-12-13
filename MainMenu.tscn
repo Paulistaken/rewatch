@@ -1269,5 +1269,6 @@ texture = ExtResource("12_y4010")
 [connection signal="tab_selected" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/clon" to="Control/GemeOption" method="_on_clon_tab_selected"]
 [connection signal="item_selected" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3/map" to="Control/GemeOption" method="_on_map_item_selected"]
 [connection signal="toggled" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/Container/CheckBox" to="Control/GemeOption" method="_on_check_box_toggled"]
+[connection signal="value_changed" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/SpinBox" to="." method="_on_spin_box_value_changed"]
 [connection signal="pressed" from="Control/GemeOption/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="Control/GemeOption/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/start" to="Control/GemeOption" method="_on_button_pressed"]

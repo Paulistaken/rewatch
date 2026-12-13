@@ -6,4 +6,7 @@ var max_gun: int
 var map: int
 var DoAllGhosts : bool = false
 
+var lives: int=10
+var is_outro: bool = false
+
 var winner_blue_or_red: bool
