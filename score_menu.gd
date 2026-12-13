@@ -21,6 +21,17 @@ func run(p1score: int, p2score: int):
 	#self.show()
 	p1_score += p1score
 	p2_score += p2score
+	
+	if Db.lives==p1_score:
+		Db.winner_blue_or_red=1
+		Db.is_outro=true
+	
+	if Db.lives==p2_score:
+		Db.winner_blue_or_red=0
+		Db.is_outro=true
+		
+	
+	
 	self.visible = true
 	HideTimer.start()
 	#self.visible = false

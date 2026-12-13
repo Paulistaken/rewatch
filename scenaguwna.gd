@@ -47,16 +47,26 @@ func _process(delta: float) -> void:
 
 func reset_round():
 	if not reset_running:
+		
+		
+		
 		reset_running = true
 		scoremenu.run(p2.damageTaken,p1.damageTaken)
 		p1.damageTaken = 0
 		p2.damageTaken = 0
 		
 		
+		
+		
 		p1.Charscr.teleport_to_position(Vector2(7500000,-41000000))
 		p2.Charscr.teleport_to_position(Vector2(7500000,-41000000))
 		
+		
+		
 		ResetRoundTimer.start()
+		if Db.is_outro:
+			Db.AllGhosts = []
+			get_tree().change_scene_to_file("res://outro.tscn")
 
 
 func _on_reset_round_timer_timeout() -> void:
