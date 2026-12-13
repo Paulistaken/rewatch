@@ -1666,6 +1666,7 @@ text = "Start"
 icon_alignment = 1
 
 [node name="options" type="Button" parent="Control/VBoxContainer" unique_id=153557644]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 30
