@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://d76u0rq5rv08"]
 
 [ext_resource type="Script" uid="uid://7kpuy847plmj" path="res://gameplay_option.gd" id="1_e1mnp"]
+[ext_resource type="Texture2D" uid="uid://dg2403r0wocrh" path="res://assets/guns.png" id="2_16ry8"]
+[ext_resource type="Texture2D" uid="uid://ckli0300cd2ei" path="res://assets/tilesets/sniper.png" id="3_g3lei"]
+[ext_resource type="Texture2D" uid="uid://vrciufjxof8g" path="res://assets/tilesets/revolver.png" id="4_bwjjy"]
 
 [sub_resource type="Theme" id="Theme_g4v7s"]
 
@@ -12,6 +15,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
 
 [node name="MenuBar" type="MenuBar" parent="Control" unique_id=772885338]
 layout_mode = 0
@@ -104,6 +108,22 @@ offset_top = 346.0
 offset_right = 636.0
 offset_bottom = 476.0
 text = "START"
+
+[node name="Guns" type="Sprite2D" parent="." unique_id=1523723727]
+position = Vector2(214.74998, 445.3125)
+scale = Vector2(0.16294646, 0.16499257)
+texture = ExtResource("2_16ry8")
+
+[node name="Sniper" type="Sprite2D" parent="." unique_id=451212737]
+position = Vector2(969, 118)
+scale = Vector2(0.104370065, 0.091430664)
+texture = ExtResource("3_g3lei")
+
+[node name="Revolver" type="Sprite2D" parent="." unique_id=1230361404]
+position = Vector2(982.0001, 488)
+rotation = -3.1415927
+scale = Vector2(0.112182625, 0.119873)
+texture = ExtResource("4_bwjjy")
 
 [connection signal="tab_selected" from="Control/MenuBar/gun" to="." method="_on_gun_tab_selected"]
 [connection signal="tab_selected" from="Control/MenuBar/clon" to="." method="_on_clon_tab_selected"]
