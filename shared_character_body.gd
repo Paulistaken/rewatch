@@ -41,6 +41,10 @@ var CAN_CLIMB_CELLING = true
 var Id: int = 0
 
 @onready var GunsNode = $Guns
+@onready var HatSprites : FunnyHat = $funnyhat
+
+func reset_hat() -> void:
+	HatSprites.random_hat()
 
 func _ready():
 	Id = Time.get_ticks_msec() + randi_range(-10000,10000000)
@@ -72,6 +76,8 @@ func update_guns() -> void:
 			shoot_gun.connect(gun_node._on_shoot)
 
 func _physics_process(delta: float) -> void:
+	
+	HatSprites.sprite.flip_h = SPRITE.flip_h
 	
 	SPRITE.flip_h = DIRECTION.x < 0.01
 	if is_on_wall_only():

@@ -38,6 +38,7 @@ func _do_init(StartPos : Vector2 ,PlayerNumber : int, Events : Array, HistoryKey
 signal ShroudSignal
 
 func reset_round() -> void:
+	Charscr.HatSprites.random_hat()
 	_do_reset()
 	StartResetTimer.start()
 func _do_reset() -> void:
