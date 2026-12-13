@@ -14,7 +14,7 @@ RecoilStrengh = 20.0
 RecoilStrenghMove = 0.0
 RecoilStrenghAngle = 20.0
 BulletVarience = 0.0
-FixedBulletAngle = 67.0
+FixedBulletAngle = 45.0
 
 [node name="Stupidahhcube" type="Sprite2D" parent="." unique_id=392096733]
 z_index = 3

@@ -925,6 +925,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 30
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1554730691]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -967,11 +968,11 @@ theme_override_font_sizes/font_size = 20
 current_tab = 0
 tab_alignment = 1
 tab_count = 5
-tab_0/title = "5"
-tab_1/title = "6"
-tab_2/title = "7"
-tab_3/title = "8"
-tab_4/title = "9"
+tab_0/title = "6"
+tab_1/title = "8"
+tab_2/title = "10"
+tab_3/title = "15"
+tab_4/title = "20"
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1995650342]
 layout_mode = 2
@@ -1267,5 +1268,6 @@ texture = ExtResource("12_y4010")
 [connection signal="tab_selected" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/gun" to="Control/GemeOption" method="_on_gun_tab_selected"]
 [connection signal="tab_selected" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/clon" to="Control/GemeOption" method="_on_clon_tab_selected"]
 [connection signal="item_selected" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3/map" to="Control/GemeOption" method="_on_map_item_selected"]
+[connection signal="toggled" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/Container/CheckBox" to="Control/GemeOption" method="_on_check_box_toggled"]
 [connection signal="pressed" from="Control/GemeOption/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="Control/GemeOption/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/start" to="Control/GemeOption" method="_on_button_pressed"]

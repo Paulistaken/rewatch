@@ -151,7 +151,7 @@ func reset_round() -> void:
 	Charscr.reset_guns()
 	ShroudSignal.emit()
 	
-	if not damaged:
+	if not damaged or Db.DoAllGhosts:
 		spawn_ghost()
 	damaged = false
 	

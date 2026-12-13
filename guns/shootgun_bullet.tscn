@@ -10,7 +10,7 @@ size = Vector2(12, 12)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_0wnl6")
-DeathTime = 0.2
+DeathTime = 0.38
 
 [node name="Stupidahhcube2" type="Sprite2D" parent="." unique_id=2024352475]
 scale = Vector2(0.755, 0.755)
