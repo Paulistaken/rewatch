@@ -24,7 +24,7 @@ region_enabled = true
 region_rect = Rect2(0, 672, 672, 672)
 
 [node name="bullet_from_here" type="Node2D" parent="." unique_id=774529151]
-position = Vector2(10, -4)
+position = Vector2(25, -17)
 
 [node name="FireRateTimer" type="Timer" parent="." unique_id=919303522]
 wait_time = 0.35
