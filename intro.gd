@@ -3,7 +3,7 @@ extends Node2D
 var able_skip
 var first_click_to_skip
 var secend_click_to_skip
-
+var click
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -34,13 +34,14 @@ func _ready() -> void:
 
 
 func _input(event):
-	if	able_skip:
-		
-		secend_click_to_skip=true
-			
-		if	secend_click_to_skip:
-			await get_tree().create_timer(1.0).timeout
-			get_tree().change_scene_to_file("res://MainMenu.tscn")
+	click=Input.is_anything_pressed()
+	if click:
+		if	able_skip:
+			secend_click_to_skip=true
+				
+			if	secend_click_to_skip:
+				await get_tree().create_timer(1.0).timeout
+				get_tree().change_scene_to_file("res://MainMenu.tscn")
 			
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

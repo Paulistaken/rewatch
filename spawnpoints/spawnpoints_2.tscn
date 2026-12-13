@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bjyr867ggbaql"]
+
+[node name="spawnpoints2" type="Node2D" unique_id=377791185]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=830555041 groups=["spawnpoints"]]
+position = Vector2(-150, -27)
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=936411891 groups=["spawnpoints"]]
+position = Vector2(153, -35)
+
+[node name="Node2D3" type="Node2D" parent="." unique_id=1012412888 groups=["spawnpoints"]]
+position = Vector2(-330, 39)
+
+[node name="Node2D4" type="Node2D" parent="." unique_id=1133837044 groups=["spawnpoints"]]
+position = Vector2(435, 31)
+
+[node name="Node2D5" type="Node2D" parent="." unique_id=1524010665 groups=["spawnpoints"]]
+position = Vector2(-14, 554)
+
+[node name="Node2D6" type="Node2D" parent="." unique_id=1591133623 groups=["spawnpoints"]]
+position = Vector2(-967, -586)
+
+[node name="Node2D7" type="Node2D" parent="." unique_id=1757624329 groups=["spawnpoints"]]
+position = Vector2(1076, -337)
+
+[node name="Node2D8" type="Node2D" parent="." unique_id=555654899 groups=["spawnpoints"]]
+position = Vector2(-229, -539)
+
+[node name="Node2D9" type="Node2D" parent="." unique_id=1270750661 groups=["spawnpoints"]]
+position = Vector2(-975, -606)
+
+[node name="Node2D10" type="Node2D" parent="." unique_id=2138468796 groups=["spawnpoints"]]
+position = Vector2(-718, 215)
+
+[node name="Node2D11" type="Node2D" parent="." unique_id=1994615923 groups=["spawnpoints"]]
+position = Vector2(-17, 198)
+
+[node name="Node2D12" type="Node2D" parent="." unique_id=687189756 groups=["spawnpoints"]]
+position = Vector2(-1046, 224)

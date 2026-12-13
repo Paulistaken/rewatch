@@ -3,13 +3,14 @@
 [ext_resource type="Script" uid="uid://uewpyux562x1" path="res://GunScript.gd" id="1_ndmak"]
 [ext_resource type="PackedScene" uid="uid://b0mloq2io3c14" path="res://guns/riflebulle.tscn" id="2_ndmak"]
 [ext_resource type="AudioStream" uid="uid://0xcgnlo5rupv" path="res://assets/sounds/possiblegun.wav" id="3_ky1r6"]
+[ext_resource type="AudioStream" uid="uid://b2t1rcsx7cuqh" path="res://assets/guns/rifle.wav" id="3_xn0b4"]
 [ext_resource type="Texture2D" uid="uid://dg2403r0wocrh" path="res://assets/guns.png" id="4_64ppx"]
 
 [node name="stupidrifle" type="Node2D" unique_id=93429384]
 script = ExtResource("1_ndmak")
 BulletToShott = ExtResource("2_ndmak")
 FireRate = 0.33
-FireSound = ExtResource("3_ky1r6")
+FireSound = ExtResource("3_xn0b4")
 RecoilStrengh = 0.2
 RecoilStrenghMove = 300.0
 RecoilStrenghAngle = 20.0
