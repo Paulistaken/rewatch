@@ -231,6 +231,17 @@ func _on_set_ghost() -> void:
 signal DamageSignal
 signal ShroudSignal
 
+@onready var teleport_out_effect : PackedScene = load("res://guns/teleport_out_effect.tscn")
+
+func teleport_to_position(pos : Vector2) -> void:
+	var effect : Node2D = teleport_out_effect.instantiate()
+	effect.global_position = global_position
+	add_sibling(effect)
+	global_position = pos
+	effect = teleport_out_effect.instantiate()
+	effect.global_position = global_position
+	add_sibling(effect)
+
 func _on_shroud() -> void:
 	ShroudSignal.emit()
 	shroud_sound.play()

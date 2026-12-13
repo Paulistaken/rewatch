@@ -51,8 +51,9 @@ func reset_round():
 		p1.damageTaken = 0
 		p2.damageTaken = 0
 		
-		p1.Charscr.global_position = Vector2(7500000,-41000000)
-		p2.Charscr.global_position = Vector2(7500000,-41000000)
+		
+		p1.Charscr.teleport_to_position(Vector2(7500000,-41000000))
+		p2.Charscr.teleport_to_position(Vector2(7500000,-41000000))
 		
 		ResetRoundTimer.start()
 

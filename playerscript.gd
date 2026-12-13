@@ -156,8 +156,8 @@ func reset_round() -> void:
 	
 	var spawn_points = get_tree().get_nodes_in_group("spawnpoints")
 	var rnd = randi_range(0,spawn_points.size()-1)
-	self.Charscr.global_position = spawn_points[rnd].global_position
-	self.PositionStart = Charscr.global_position
+	self.Charscr.teleport_to_position(spawn_points[rnd].global_position)
+	self.PositionStart = spawn_points[rnd].global_position
 	self.ticks_zero = Time.get_ticks_msec()
 	self.Events.clear()
 
