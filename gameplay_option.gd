@@ -1,8 +1,6 @@
 extends Node2D
 
-var gun
-var clone
-var map
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,10 +15,11 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
-	
-	gun=$gun.current_tab
+	db.gun=$gun.current_tab
 	clone=$clone.current_tab
 	map=$map.selected
+	
+	get_tree().change_scene_to_file("res://scenaguwna.tscn")
 	
 	
 	
