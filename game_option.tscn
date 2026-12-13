@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://d76u0rq5rv08"]
 
-[ext_resource type="Script" uid="uid://7kpuy847plmj" path="res://gameplay_option.gd" id="1_k05pp"]
+[ext_resource type="Script" uid="uid://7kpuy847plmj" path="res://gameplay_option.gd" id="1_e1mnp"]
 
 [sub_resource type="Theme" id="Theme_g4v7s"]
 
 [node name="GemeOption" type="Node2D" unique_id=1925915016]
-script = ExtResource("1_k05pp")
+script = ExtResource("1_e1mnp")
 
 [node name="Control" type="Control" parent="." unique_id=1245619535]
 layout_mode = 3
@@ -104,4 +104,7 @@ offset_right = 636.0
 offset_bottom = 476.0
 text = "zatwierdź"
 
+[connection signal="tab_selected" from="Control/MenuBar/gun" to="." method="_on_gun_tab_selected"]
+[connection signal="tab_selected" from="Control/MenuBar/clon" to="." method="_on_clon_tab_selected"]
+[connection signal="item_selected" from="Control/MenuBar/map" to="." method="_on_map_item_selected"]
 [connection signal="pressed" from="Control/MenuBar/Button" to="." method="_on_button_pressed"]
