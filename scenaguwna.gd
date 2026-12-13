@@ -68,6 +68,10 @@ func reset_round():
 			Db.p1_score = 0
 			Db.p2_score = 0
 			Db.is_outro = false
+			Db.DoAllGhosts = false
+			Db.AllGhosts_limit = 6
+			Db.lives = 10;
+			Db.map = 0
 			get_tree().change_scene_to_file("res://outro.tscn")
 
 func _on_reset_round_timer_timeout() -> void:

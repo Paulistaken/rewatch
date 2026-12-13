@@ -20,10 +20,6 @@ func run(p1score: int, p2score: int):
 	Db.p1_score += p1score
 	Db.p2_score += p2score
 	
-	print(Db.p1_score)
-	print(Db.p2_score)
-	print(Db.lives)
-	
 	if Db.lives==Db.p1_score:
 		Db.winner_blue_or_red=1
 		Db.is_outro=true
