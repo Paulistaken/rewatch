@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://d76u0rq5rv08"]
+
+[ext_resource type="Script" uid="uid://7kpuy847plmj" path="res://gameplay_option.gd" id="1_k05pp"]
+
+[sub_resource type="Theme" id="Theme_g4v7s"]
+
+[node name="GemeOption" type="Node2D" unique_id=1925915016]
+script = ExtResource("1_k05pp")
+
+[node name="Control" type="Control" parent="." unique_id=1245619535]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MenuBar" type="MenuBar" parent="Control" unique_id=772885338]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 15.0
+offset_right = 1100.0
+offset_bottom = 580.0
+theme = SubResource("Theme_g4v7s")
+
+[node name="gun" type="TabBar" parent="Control/MenuBar" unique_id=413576116]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 293.0
+offset_top = 152.0
+offset_right = 357.0
+offset_bottom = 192.0
+current_tab = 0
+tab_count = 4
+tab_0/title = "1"
+tab_1/title = "2"
+tab_2/title = "3"
+tab_3/title = "4"
+
+[node name="clon" type="TabBar" parent="Control/MenuBar" unique_id=1223534154]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 460.0
+offset_top = 149.0
+offset_right = 524.0
+offset_bottom = 189.0
+current_tab = 0
+tab_count = 5
+tab_0/title = "5"
+tab_1/title = "6"
+tab_2/title = "7"
+tab_3/title = "8"
+tab_4/title = "9"
+
+[node name="map" type="OptionButton" parent="Control/MenuBar" unique_id=1385687078]
+layout_mode = 0
+offset_left = 617.0
+offset_top = 162.0
+offset_right = 715.0
+offset_bottom = 193.0
+keep_pressed_outside = true
+item_count = 3
+popup/item_0/text = "mapa 1"
+popup/item_0/id = 0
+popup/item_1/text = "mapa 2"
+popup/item_1/id = 1
+popup/item_2/text = "mapa 3"
+popup/item_2/id = 2
+
+[node name="Label" type="Label" parent="Control/MenuBar" unique_id=1023242976]
+layout_mode = 0
+offset_left = 283.0
+offset_top = 107.0
+offset_right = 373.0
+offset_bottom = 130.0
+text = "liczba broni"
+
+[node name="Label" type="Label" parent="Control/MenuBar/Label" unique_id=682152875]
+layout_mode = 0
+offset_left = 142.0
+offset_right = 232.0
+offset_bottom = 23.0
+text = "liczba konów"
+
+[node name="Label" type="Label" parent="Control/MenuBar/Label/Label" unique_id=2067639945]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 5.0
+offset_right = 298.0
+offset_bottom = 28.0
+text = "mapa"
+
+[node name="Label2" type="Label" parent="Control/MenuBar" unique_id=376808311]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 45.0
+offset_right = 609.0
+offset_bottom = 68.0
+text = "wybierz opcje rozgrywki"
+
+[node name="Button" type="Button" parent="Control/MenuBar" unique_id=1335491168]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 346.0
+offset_right = 636.0
+offset_bottom = 476.0
+text = "zatwierdź"
+
+[connection signal="pressed" from="Control/MenuBar/Button" to="." method="_on_button_pressed"]

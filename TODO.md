@@ -7,6 +7,14 @@
 - [k] make mr.K
 
 
+opcje
+intro
+muzyka
+bronie
+platform trap
+debu animacji 
+particle
+
 - moving platforms
 - killing blocks
 
