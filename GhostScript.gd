@@ -46,6 +46,7 @@ func _do_reset() -> void:
 	Charscr.MOVE_LEFT = false
 	Charscr.MOVE_RIGHT = false
 	Charscr.CLIMBING = false
+	Charscr.velocity = Vector2(0,0)
 	ShroudSignal.emit()
 	Charscr.global_position = self.start_pos
 	self.ticks_zero = Time.get_ticks_msec()
