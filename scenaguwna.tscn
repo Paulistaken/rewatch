@@ -932,7 +932,7 @@ position = Vector2(-817, 185)
 position = Vector2(869, 159)
 
 [node name="SpawnPoint9" type="Node2D" parent="PlayerSpawnPoints" unique_id=879755640 groups=["spawnpoints"]]
-position = Vector2(150, -10)
+position = Vector2(150, -74)
 
 [node name="SpawnPoint8" type="Node2D" parent="PlayerSpawnPoints/SpawnPoint9" unique_id=1262585042 groups=["spawnpoints"]]
 position = Vector2(-283, 2)
