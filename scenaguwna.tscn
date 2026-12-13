@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://clljpsh5bid4g" path="res://assets/tilesets/2026-12-12-224351-Rysunek_14_.png" id="11_v5nfl"]
 [ext_resource type="Texture2D" uid="uid://brk3q1q8y4pca" path="res://assets/tilesets/2026-12-12-221540-Rysunek_13_.png" id="12_cg5cs"]
 [ext_resource type="PackedScene" uid="uid://btnvwx4jv1i2w" path="res://guns/Revolva.tscn" id="15_7lekm"]
+[ext_resource type="Texture2D" uid="uid://m31447ci38ug" path="res://assets/tilesets/2026-12-13-021651-Rysunek_20_.png" id="16_a62t6"]
 [ext_resource type="PackedScene" uid="uid://dqm8rgs2kpt87" path="res://guns/Shootgun.tscn" id="16_uvji7"]
 [ext_resource type="Script" uid="uid://i81sje2t6f06" path="res://weapon_pickup_spawner.gd" id="17_7lekm"]
 [ext_resource type="PackedScene" uid="uid://8pagjeiyeh1o" path="res://guns/ShaiseGun.tscn" id="17_uvji7"]
@@ -1103,7 +1104,7 @@ tile_set = SubResource("TileSet_enyxd")
 
 [node name="column" type="TileMapLayer" parent="backgroundlayer/bariers" unique_id=495406649]
 modulate = Color(1.9429119, 1.9429119, 1.9429119, 1)
-self_modulate = Color(0.5370987, 0.5370987, 0.5370987, 1)
+self_modulate = Color(0.6777401, 0.6777401, 0.6777401, 1)
 tile_map_data = PackedByteArray("AAD9/wEABwAAAAIAAAD9/wAABwAAAAEAAAD9////BwAAAAAAAAD+////BwABAAAAAAD/////BwABAAAAAAAAAP//BwABAAAAAAABAP//BwABAAAAAAACAP//BwABAAAAAAADAP//BwABAAAAAAAEAP//BwABAAAAAAD+/wEABwABAAIAAAD//wEABwABAAIAAAAAAAEABwABAAIAAAABAAEABwABAAIAAAACAAEABwABAAIAAAADAAEABwABAAIAAAAEAAEABwABAAIAAAD//wAABwABAAEAAAACAAAABwABAAEAAAADAAAABwABAAEAAAAAAAAABwAAAAMAAAD+/wAABwAAAAMAAAABAAAABwAAAAMAAAAEAAAABwAAAAMAAAAFAAAABwACAAEAAAAFAAEABwACAAIAAAAFAP//BwACAAAAAAAGAAEABQADAAMAAAAGAAAABQADAAIAAAAGAP//BQADAAIAAAAGAP7/BQAEAAIAAAAGAP3/BQAEAAIAAAAGAPz/BQAEAAIAAAAGAPv/BQAEAAIAAAAGAPr/BQAEAAIAAAAGAPn/BQADAAIAAAAGAPj/BQADAAIAAAAGAPf/BQAEAAIAAAAGAPb/BQAEAAIAAAAGAPX/BQAEAAIAAAAGAPT/BQADAAIAAAAGAPP/BQAEAAIAAAAGAPL/BQAEAAIAAAD8/wEABQADAAMAAAD8/wAABQADAAIAAAD8////BQADAAIAAAD8//7/BQADAAIAAAD8//3/BQADAAIAAAD8//z/BQADAAIAAAD8//v/BQADAAIAAAD8//r/BQADAAIAAAD8//n/BQADAAIAAAD8//j/BQADAAIAAAD8//f/BQADAAIAAAD8//b/BQADAAIAAAD8//X/BQADAAIAAAD8//T/BQADAAIAAAD8//P/BQADAAIAAAAHAAAABQAFAAIAAAAIAAAABQAGAAIAAAAJAAAABQAHAAIAAAAKAAAABQADAAAAAAALAAAABQAFAAEAAAAMAAAABQAGAAEAAAARAAAABQAHAAEAAAAQAAAABQAGAAEAAAAPAAAABQAFAAEAAAAOAAAABQAGAAAAAAANAAAABQAHAAEAAAD7/wAABQAHAAEAAAD6/wAABQAGAAEAAAD5/wAABQAFAAEAAAD4/wAABQAEAAAAAAD3/wAABQAHAAIAAAD1/wAABQAFAAIAAAD2/wAABQAGAAIAAAD0/wAABQAGAAAAAADz/wAABQAEAAAAAADy/wAABQAFAAAAAADx/wAABQAEAAAAAADu/wAABQAFAAEAAADv/wAABQAGAAEAAADw/wAABQAHAAEAAAA=")
 tile_set = ExtResource("1_03uko")
 collision_enabled = false
@@ -1140,7 +1141,7 @@ position = Vector2(0, 116)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="backgroundlayer/wall_column" unique_id=439732616]
 modulate = Color(1.942335, 1.942335, 1.942335, 1)
-self_modulate = Color(0.43845588, 0.43845588, 0.43845588, 1)
+self_modulate = Color(0.5946777, 0.5946777, 0.5946777, 1)
 z_index = -70
 z_as_relative = false
 tile_map_data = PackedByteArray("AADz//z/BQAEAAIAAADz//v/BQADAAIAAADz//r/BQAEAAIAAADz//n/BQAEAAIAAADz//j/BQADAAIAAADz//f/BQAEAAIAAADz//b/BQADAAIAAADz//X/BQAEAAIAAADz//T/BQADAAIAAAAMAPX/BQAEAAIAAAAMAPb/BQADAAIAAAAMAPf/BQAEAAIAAAAMAPj/BQADAAIAAAAMAPn/BQAEAAIAAAAMAPr/BQADAAIAAAAMAPv/BQADAAIAAAAMAPz/BQADAAIAAAAMAP3/BQADAAIAAAAQAPX/BQAEAAIAAAAQAPb/BQADAAIAAAAQAPf/BQADAAIAAAAQAPj/BQADAAIAAAAQAPn/BQADAAIAAAAQAPr/BQADAAIAAAAQAPv/BQADAAIAAAAQAPz/BQADAAIAAAAQAP3/BQAEAAIAAADv//j/BQAEAAIAAADv//f/BQADAAIAAADv//b/BQADAAIAAADv//X/BQADAAIAAADv//T/BQADAAIAAADv//n/BQAEAAIAAADv//r/BQAEAAIAAADv//v/BQAEAAIAAAD4//v/BQADAAIAAAD4//r/BQADAAIAAAD4//n/BQAEAAIAAAD4//j/BQAEAAIAAAD4//f/BQADAAIAAAD4//b/BQAEAAIAAAD4//X/BQAEAAIAAAD4//T/BQAEAAIAAADv//z/BQADAAIAAAD4//z/BQADAAIAAAA=")
@@ -1157,20 +1158,28 @@ scale = Vector2(0.08728026, 0.07812501)
 texture = ExtResource("11_v5nfl")
 
 [node name="20261212205629Rysunek10" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=250008798]
+self_modulate = Color(1.6608336, 1.6608336, 1.6608336, 1)
 position = Vector2(-721, 239.00006)
 scale = Vector2(0.14697266, 0.12939455)
 texture = ExtResource("11_cg5cs")
 
 [node name="20261212221540Rysunek13" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=609985080]
+self_modulate = Color(1.2904384, 1.2904384, 1.2904384, 1)
 position = Vector2(-677, -569)
 scale = Vector2(0.14880373, 0.07250973)
 texture = ExtResource("12_cg5cs")
 
 [node name="20261212204322Rysunek9" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=841147069]
-self_modulate = Color(1.2073246, 1.2073246, 1.2073246, 1)
+self_modulate = Color(1.6095817, 1.6095817, 1.6095817, 1)
 position = Vector2(766, 271.00003)
 scale = Vector2(0.19946289, 0.14746092)
 texture = ExtResource("11_c68mc")
+
+[node name="20261213021651Rysunek20" type="Sprite2D" parent="backgroundlayer/wall_column" unique_id=1049089556]
+self_modulate = Color(1.7136636, 1.7136636, 1.7136636, 1)
+position = Vector2(71.00001, -517.99994)
+scale = Vector2(0.121643074, 0.09167479)
+texture = ExtResource("16_a62t6")
 
 [node name="WeaponPickupSpawner" type="Node2D" parent="." unique_id=1244485994]
 script = ExtResource("17_7lekm")
