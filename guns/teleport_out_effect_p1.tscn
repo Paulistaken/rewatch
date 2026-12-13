@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://ckc4h6up6dnaf"]
+
+[ext_resource type="Script" uid="uid://cynl6grvcr2ie" path="res://pickup_effect.gd" id="1_i7psg"]
+[ext_resource type="Shader" uid="uid://b2dxnpcu1elpo" path="res://guns/teleport_out_effect.gdshader" id="2_ls8e1"]
+[ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="3_sgbf3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kmvq3"]
+shader = ExtResource("2_ls8e1")
+
+[sub_resource type="Animation" id="Animation_o11vm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_q5mtg"]
+resource_name = "start"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.16666667, 0.20000002, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(5, 5), Vector2(2.778, 6), Vector2(2.222, 6.1), Vector2(1.667, 6), Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o7r7i"]
+_data = {
+&"RESET": SubResource("Animation_o11vm"),
+&"start": SubResource("Animation_q5mtg")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sbtfw"]
+animation = &"start"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rapc4"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_enyxd"]
+states/start/node = SubResource("AnimationNodeAnimation_sbtfw")
+states/start/position = Vector2(314, 85)
+transitions = ["Start", "start", SubResource("AnimationNodeStateMachineTransition_rapc4")]
+
+[node name="pickup_effect" type="Node2D" unique_id=313092131]
+z_index = 20
+script = ExtResource("1_i7psg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1479637018]
+self_modulate = Color(0, 0.54931784, 0.922464, 1)
+z_index = 20
+material = SubResource("ShaderMaterial_kmvq3")
+scale = Vector2(5, 5)
+texture = ExtResource("3_sgbf3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=289084035]
+libraries/ = SubResource("AnimationLibrary_o7r7i")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=68515147]
+tree_root = SubResource("AnimationNodeStateMachine_enyxd")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="RemoveT" type="Timer" parent="." unique_id=671865287]
+wait_time = 0.3
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="RemoveT" to="." method="_on_remove_t_timeout"]

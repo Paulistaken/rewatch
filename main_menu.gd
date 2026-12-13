@@ -32,3 +32,7 @@ func _on_exit_pressed() -> void:
 func _on_back_pressed() -> void:
 	game_menu.visible = false
 	start_menu.visible = true
+
+
+func _on_spin_box_value_changed(value: float) -> void:
+	Db.lives=int(value)

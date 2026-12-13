@@ -16,6 +16,7 @@ var current_collisions = 0
 @onready var DeathTimer : Timer = $DeathTimer
 
 @onready var ParentId : int
+@onready var PlayerNumber : int
 
 func _ready() -> void:
 	DeathTimer.wait_time = DeathTime
@@ -62,7 +63,7 @@ func damadge():
 		if other.is_in_group("Damagable"):
 			var othernode : CharacterScript = other
 			if not othernode.Id == ParentId:
-				other.damage()
+				other.damage(self.PlayerNumber)
 				queue_free()
 func destroy():
 	for i in get_slide_collision_count():
@@ -71,7 +72,7 @@ func destroy():
 		if other.is_in_group("Damagable"):
 			var othernode : CharacterScript = other
 			if not othernode.Id == ParentId:
-				other.damage()
+				other.damage(self.PlayerNumber)
 				queue_free()
 		else:
 			queue_free()
@@ -85,7 +86,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Damagable"):
 		var othernode : CharacterScript = body
 		if not othernode.Id == ParentId:
-			othernode.damage()
+			othernode.damage(self.PlayerNumber)
 			queue_free()
 	else:
 		queue_free()

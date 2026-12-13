@@ -47,6 +47,10 @@ func _process(delta: float) -> void:
 
 func reset_round():
 	if not reset_running:
+		
+		if Db.is_outro:
+			get_tree().change_scene_to_file("res://outro.tscn")
+		
 		reset_running = true
 		scoremenu.run(p2.damageTaken,p1.damageTaken)
 		p1.damageTaken = 0
