@@ -167,4 +167,5 @@ func reset_round() -> void:
 func _on_character_damage_signal() -> void:
 	damageTaken += 1
 	damaged = true
-	get_tree().call_group("shaisss","reset_round")
+	if get_tree() != null:
+		get_tree().call_group("shaisss","reset_round")
