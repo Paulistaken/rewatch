@@ -11,7 +11,7 @@
 [node name="stupidsniper" type="Node2D" unique_id=93429384]
 script = ExtResource("1_87y3x")
 BulletToShott = ExtResource("2_87y3x")
-FireRate = 2.0
+FireRate = 1.5
 FireSound = ExtResource("3_a8njj")
 RecoilStrengh = 80.0
 RecoilStrenghMove = 2500.0

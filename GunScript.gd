@@ -23,6 +23,9 @@ var recoil_current : float = 0
 func _ready() -> void:
 	FireRateTimer.wait_time = FireRate
 	fire_sound.stream = FireSound
+	var parent : CharacterScript = get_parent().get_parent()
+	if parent.PlayerNumber >= 2:
+		fire_sound.volume_linear = 0.4
 
 func _process(delta: float) -> void:
 	if abs(sprite.position.x + recoil_current) < 0.1:
