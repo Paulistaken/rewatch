@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://bocxqp1bdd5sj" path="res://deathnode.tscn" id="6_ngyv4"]
 [ext_resource type="AudioStream" uid="uid://b4j4ee2krsao3" path="res://assets/sounds/jump.wav" id="7_qw2ju"]
 [ext_resource type="AudioStream" uid="uid://cnb1s5vwrw0nm" path="res://assets/sounds/teleport.wav" id="8_x4np6"]
+[ext_resource type="Script" uid="uid://crb67k0jggu54" path="res://funnyhat.gd" id="9_5s2f7"]
+[ext_resource type="Texture2D" uid="uid://bywqy3cqujr4s" path="res://assets/tilesets/hat.png" id="9_x4np6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76r6v"]
 size = Vector2(27.5, 52)
@@ -522,14 +524,15 @@ animations = [{
 script = ExtResource("1_pcfqm")
 
 [node name="ghost_timer" type="Timer" parent="." unique_id=1558481558]
-wait_time = 0.5
+wait_time = 2.0
 one_shot = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493928525]
 shape = SubResource("RectangleShape2D_76r6v")
 
 [node name="coyote_timer" type="Timer" parent="." unique_id=533980800]
-wait_time = 0.2
+wait_time = 0.3
+one_shot = true
 
 [node name="Stupidahhcube" type="Sprite2D" parent="." unique_id=1654650687]
 visible = false
@@ -576,6 +579,17 @@ stream = ExtResource("7_qw2ju")
 
 [node name="shroudPlayer" type="AudioStreamPlayer2D" parent="." unique_id=962126987]
 stream = ExtResource("8_x4np6")
+
+[node name="funnyhat" type="Node2D" parent="." unique_id=69583726]
+position = Vector2(0, -29)
+scale = Vector2(0.665, 0.665)
+script = ExtResource("9_5s2f7")
+
+[node name="Sprite2D" type="Sprite2D" parent="funnyhat" unique_id=479041466]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("9_x4np6")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 512)
 
 [connection signal="ShroudSignal" from="." to="deathnode" method="_on_death"]
 [connection signal="timeout" from="ghost_timer" to="." method="_on_celling_timer_timeout"]

@@ -17,6 +17,7 @@ Speed = 600.0
 DeathTime = 5.0
 AffectedByGravity = true
 MaxCollision = 10
+collisionBounce = 10.0
 
 [node name="Stupidahhcube2" type="Sprite2D" parent="." unique_id=700170614]
 visible = false

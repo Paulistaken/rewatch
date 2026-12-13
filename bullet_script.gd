@@ -8,6 +8,7 @@ extends CharacterBody2D
 @export var AffectedByGravity : bool = false
 
 @export var MaxCollision : int = 0
+@export var collisionBounce : float = 1
 var current_collisions = 0
 
 
@@ -51,7 +52,7 @@ func _physics_process(delta: float) -> void:
 		current_collisions += 1
 		var collision = get_slide_collision(0)
 		var col_angle = collision.get_angle()
-		self.Direction = self.Direction.rotated(col_angle)
+		self.Direction = self.Direction.rotated(col_angle) * collisionBounce
 		damadge()
 
 func damadge():
