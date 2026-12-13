@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dt2wvj1tju1s2" path="res://main_menu.gd" id="1_i26rj"]
 [ext_resource type="Material" uid="uid://bx8ifmqe1favr" path="res://blurmaterial.tres" id="2_31qfy"]
+[ext_resource type="PackedScene" uid="uid://d76u0rq5rv08" path="res://game_option.tscn" id="2_qie43"]
 [ext_resource type="Script" uid="uid://bictq7yeypow3" path="res://crowdlayer.gd" id="3_qie43"]
 [ext_resource type="Texture2D" uid="uid://cqcjuaeo6gcs8" path="res://assets/tilesets/tailmap_4_2.png" id="4_61cf8"]
 [ext_resource type="TileSet" uid="uid://cofv35n3c467w" path="res://assets/tilesets/testset.tres" id="5_rnncn"]
@@ -886,6 +887,13 @@ size_flags_vertical = 3
 theme_override_constants/h_separation = 20
 theme_override_font_sizes/font_size = 30
 text = "Exit"
+
+[node name="GemeOption" parent="Control" unique_id=1257078299 instance=ExtResource("2_qie43")]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 64.0
+offset_right = 928.0
+offset_bottom = 624.0
 
 [node name="backgroundlayer" type="Node2D" parent="." unique_id=839208536]
 modulate = Color(0.76405597, 0.76405597, 0.76405597, 1)
