@@ -191,7 +191,8 @@ func _on_shoot_gun() -> void:
 	
 func _on_set_player_1() -> void:
 	PlayerNumber = 0
-	print("ollo")
+	SPRITE.material.set_shader_parameter("RED",0);
+	SPRITE.material.set_shader_parameter("BLUE",1);
 	SPRITE.modulate = Color(0.47,1,0.85, 1.0)
 	set_collision_layer_value(1,false)
 	set_collision_layer_value(2,true)
@@ -205,7 +206,8 @@ func _on_set_player_1() -> void:
 	
 func _on_set_player_2() -> void:
 	PlayerNumber = 1
-	print("ollo")
+	SPRITE.material.set_shader_parameter("RED",1);
+	SPRITE.material.set_shader_parameter("BLUE",0);
 	SPRITE.modulate = Color(0.8,0.2,0.1, 1.0)
 	set_collision_layer_value(1,false)
 	set_collision_layer_value(2,false)
@@ -219,6 +221,7 @@ func _on_set_player_2() -> void:
 
 	
 func _on_set_ghost() -> void:
+	SPRITE.material.set_shader_parameter("GHOST",true);
 	jump_sound.volume_linear = 0.05
 	shroud_sound.volume_linear = 0.3
 	PlayerNumber = 2

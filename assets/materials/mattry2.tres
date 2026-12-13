@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dwmgdx40icwb5"]
+
+[ext_resource type="Shader" uid="uid://b244vdp6861mv" path="res://assets/materials/mattry2.gdshader" id="1_aeios"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_aeios")
+shader_parameter/RED = 0.0
+shader_parameter/GREEN = 0.0
+shader_parameter/BLUE = 0.0
+shader_parameter/GHOST = false
