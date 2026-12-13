@@ -181,4 +181,5 @@ text = "START"
 [connection signal="tab_selected" from="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/gun" to="." method="_on_gun_tab_selected"]
 [connection signal="tab_selected" from="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/clon" to="." method="_on_clon_tab_selected"]
 [connection signal="item_selected" from="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3/map" to="." method="_on_map_item_selected"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/Container/CheckBox" to="." method="_on_check_box_toggled"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/start" to="." method="_on_button_pressed"]

@@ -14,10 +14,8 @@ radius = 15.15
 [node name="Bullet" type="CharacterBody2D" unique_id=531086151 groups=["Bullet"]]
 script = ExtResource("1_p7xsw")
 Speed = 600.0
-DeathTime = 5.0
 AffectedByGravity = true
-MaxCollision = 10
-collisionBounce = 10.0
+MaxCollision = 5
 
 [node name="Stupidahhcube2" type="Sprite2D" parent="." unique_id=700170614]
 visible = false

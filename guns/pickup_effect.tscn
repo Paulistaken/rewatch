@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cynl6grvcr2ie" path="res://pickup_effect.gd" id="1_d5wpb"]
 [ext_resource type="Texture2D" uid="uid://cwekktpnree77" path="res://assets/stupidahhcube.png" id="2_7rpk4"]
 [ext_resource type="Shader" uid="uid://b2dxnpcu1elpo" path="res://guns/teleport_out_effect.gdshader" id="2_hnqe1"]
+[ext_resource type="AudioStream" uid="uid://gri676upes7i" path="res://assets/sounds/PowerUp8.wav" id="4_hnqe1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_to8es"]
 shader = ExtResource("2_hnqe1")
@@ -61,7 +62,7 @@ script = ExtResource("1_d5wpb")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1479637018]
 z_index = 20
 material = SubResource("ShaderMaterial_to8es")
-scale = Vector2(4.35, 200)
+scale = Vector2(5.83, 200)
 texture = ExtResource("2_7rpk4")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=289084035]
@@ -75,5 +76,9 @@ anim_player = NodePath("../AnimationPlayer")
 wait_time = 0.3
 one_shot = true
 autostart = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=937744839]
+stream = ExtResource("4_hnqe1")
+autoplay = true
 
 [connection signal="timeout" from="RemoveT" to="." method="_on_remove_t_timeout"]
