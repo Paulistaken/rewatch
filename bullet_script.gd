@@ -21,7 +21,6 @@ var current_collisions = 0
 func _ready() -> void:
 	DeathTimer.wait_time = DeathTime
 	DeathTimer.start()
-	print(DeathTimer.is_stopped())
 	velocity = Direction * Speed
 
 func _do_init(PlayerNumber) -> void:
@@ -41,7 +40,7 @@ func _do_init(PlayerNumber) -> void:
 		set_collision_mask_value(3,true)
 		set_collision_mask_value(4,true)
 	velocity = Direction * Speed
-	
+
 
 func _physics_process(delta: float) -> void:
 	self.rotation = self.Direction.angle()

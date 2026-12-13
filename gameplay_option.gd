@@ -25,7 +25,6 @@ func _on_gun_tab_selected(tab_g: int) -> void:
 func _on_clon_tab_selected(tab_c: int) -> void:
 	var tabs : Array = [6,8,10,15,20]
 	Db.AllGhosts_limit=tabs[tab_c]
-	print(Db.AllGhosts_limit)
 
 
 func _on_map_item_selected(index: int) -> void:

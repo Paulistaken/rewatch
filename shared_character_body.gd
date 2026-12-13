@@ -52,9 +52,9 @@ func _ready():
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
-	
+
 	update_guns()
-	
+
 @onready var ShittyAssGun : PackedScene = load("res://guns/ShaiseGun.tscn")
 
 @export var MaxGuns : int = 1
@@ -63,7 +63,7 @@ func add_gun(gun : PackedScene) -> void:
 		guns.queue_free()
 	GunsNode.add_child(gun.instantiate())
 	update_guns()
-	
+
 func reset_guns() -> void:
 	for gun in GunsNode.get_children():
 		gun.queue_free()
@@ -76,40 +76,40 @@ func update_guns() -> void:
 			shoot_gun.connect(gun_node._on_shoot)
 
 func _physics_process(delta: float) -> void:
-	
+
 	HatSprites.sprite.flip_h = SPRITE.flip_h
-	
+
 	SPRITE.flip_h = DIRECTION.x < 0.01
 	if is_on_wall_only():
 		SPRITE.flip_h = !SPRITE.flip_h
-		
+
 	AnimMach["parameters/conditions/cell"] = IS_CLIMBING_CELLING
 	AnimMach["parameters/conditions/ncell"] = !IS_CLIMBING_CELLING
-	
+
 	AnimMach["parameters/conditions/jump"] = DO_JUMP
 	AnimMach["parameters/conditions/wall"] = is_on_wall()
 	AnimMach["parameters/conditions/notwall"] = !is_on_wall()
 	AnimMach["parameters/conditions/ground"] = is_on_floor()
 	AnimMach["parameters/conditions/notground"] = !is_on_floor()
-	
+
 	if abs(velocity.x) > 0.01 and is_on_floor():
 		AnimMach["parameters/conditions/run"] = true
 		AnimMach["parameters/conditions/notrun"] = false
 	else:
 		AnimMach["parameters/conditions/run"] = false
 		AnimMach["parameters/conditions/notrun"] = true
-	
+
 	if is_on_floor():
 		COYOTE_TIMER.stop();
 		FLOORED = true
 	elif FLOORED and COYOTE_TIMER.is_stopped():
 		COYOTE_TIMER.start()
-	
+
 	if is_on_ceiling_only() and CAN_CLIMB_CELLING and CLIMBING:
 		IS_CLIMBING_CELLING = true
 	else:
 		IS_CLIMBING_CELLING = false
-	
+
 	if is_on_floor():
 		CAN_DJUMP = true
 		CAN_CLIMB_CELLING = true
@@ -123,10 +123,10 @@ func _physics_process(delta: float) -> void:
 			velocity += get_gravity() * delta
 			if is_on_wall():
 				velocity.y = min(velocity.y, WALLSLIDESPEED)
-		
+
 	if is_on_wall() and CLIMBING:
 		velocity.y = CLIMBSPEED
-	
+
 	velocity.x = move_toward(velocity.x, 0, DECELERATION)
 	if MOVE_RIGHT:
 		DIRECTION.x = 1
@@ -134,11 +134,11 @@ func _physics_process(delta: float) -> void:
 	if MOVE_LEFT:
 		DIRECTION.x = -1
 		velocity.x = move_toward(velocity.x, min(velocity.y, -SPEED), ACCELERATION)
-	
+
 	if DO_JUMP:
 		if FLOORED or is_on_wall() or CAN_DJUMP:
 			jump_sound.play()
-			velocity.y = JUMP_VELOCITY	
+			velocity.y = JUMP_VELOCITY
 			if FLOORED:
 				FLOORED = false
 			else:
@@ -146,8 +146,8 @@ func _physics_process(delta: float) -> void:
 		if is_on_wall():
 			velocity -= JUMP_VELOCITY * get_wall_normal();
 		DO_JUMP = false
-		
-	
+
+
 
 	move_and_slide()
 
@@ -188,7 +188,7 @@ func _on_celling_timer_timeout() -> void:
 
 func _on_shoot_gun() -> void:
 	shoot_gun.emit()
-	
+
 func _on_set_player_1() -> void:
 	PlayerNumber = 0
 	SPRITE.material.set_shader_parameter("RED",0);
@@ -198,12 +198,12 @@ func _on_set_player_1() -> void:
 	set_collision_layer_value(2,true)
 	set_collision_layer_value(3,false)
 	set_collision_layer_value(4,false)
-	
+
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
 	set_collision_mask_value(4,false)
-	
+
 func _on_set_player_2() -> void:
 	PlayerNumber = 1
 	SPRITE.material.set_shader_parameter("RED",1);
@@ -213,25 +213,24 @@ func _on_set_player_2() -> void:
 	set_collision_layer_value(2,false)
 	set_collision_layer_value(3,true)
 	set_collision_layer_value(4,false)
-	
+
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
 	set_collision_mask_value(4,false)
 
-	
+
 func _on_set_ghost() -> void:
 	SPRITE.material.set_shader_parameter("GHOST",true);
 	jump_sound.volume_linear = 0.05
 	shroud_sound.volume_linear = 0.3
 	PlayerNumber = 2
-	print("scawwy")
 	SPRITE.modulate = SPRITE.modulate.lightened(0.2)
 	set_collision_layer_value(1,false)
 	set_collision_layer_value(2,false)
 	set_collision_layer_value(3,false)
 	set_collision_layer_value(4,true)
-	
+
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(2,false)
 	set_collision_mask_value(3,false)
@@ -271,4 +270,4 @@ func damage(ByPlayerNumber : int) -> void:
 		get_parent().add_sibling(damag)
 	DamagedByPlayer = ByPlayerNumber
 	DamageSignal.emit()
-	
+
