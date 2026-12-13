@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dt2wvj1tju1s2" path="res://main_menu.gd" id="1_i26rj"]
 [ext_resource type="Material" uid="uid://bx8ifmqe1favr" path="res://blurmaterial.tres" id="2_31qfy"]
-[ext_resource type="PackedScene" uid="uid://d76u0rq5rv08" path="res://game_option.tscn" id="2_qie43"]
+[ext_resource type="Script" uid="uid://7kpuy847plmj" path="res://gameplay_option.gd" id="2_qie43"]
 [ext_resource type="Script" uid="uid://bictq7yeypow3" path="res://crowdlayer.gd" id="3_qie43"]
 [ext_resource type="Texture2D" uid="uid://cqcjuaeo6gcs8" path="res://assets/tilesets/tailmap_4_2.png" id="4_61cf8"]
 [ext_resource type="TileSet" uid="uid://cofv35n3c467w" path="res://assets/tilesets/testset.tres" id="5_rnncn"]
@@ -888,12 +888,184 @@ theme_override_constants/h_separation = 20
 theme_override_font_sizes/font_size = 30
 text = "Exit"
 
-[node name="GemeOption" parent="Control" unique_id=1257078299 instance=ExtResource("2_qie43")]
+[node name="GemeOption" type="MarginContainer" parent="Control" unique_id=1257078299]
 layout_mode = 0
 offset_left = 184.0
 offset_top = 64.0
 offset_right = 928.0
 offset_bottom = 624.0
+script = ExtResource("2_qie43")
+
+[node name="ColorRect" type="ColorRect" parent="Control/GemeOption" unique_id=677687051]
+layout_mode = 2
+color = Color(0.3254902, 0.3137255, 0.3137255, 0.40392157)
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/GemeOption" unique_id=467323592]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/GemeOption/MarginContainer" unique_id=1004816495]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="header" type="Label" parent="Control/GemeOption/MarginContainer/VBoxContainer" unique_id=376808311]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "gameplay options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer" unique_id=1089008211]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1554730691]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1023242976]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+text = "weapons limit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="gun" type="TabBar" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=413576116]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+current_tab = 0
+tab_alignment = 1
+tab_count = 4
+tab_0/title = "1"
+tab_1/title = "2"
+tab_2/title = "3"
+tab_3/title = "4"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1084414651]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=682152875]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+text = "clones limit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="clon" type="TabBar" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1223534154]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+current_tab = 0
+tab_alignment = 1
+tab_count = 5
+tab_0/title = "5"
+tab_1/title = "6"
+tab_2/title = "7"
+tab_3/title = "8"
+tab_4/title = "9"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1995650342]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=2067639945]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+text = "map"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="map" type="OptionButton" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1385687078]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+keep_pressed_outside = true
+alignment = 1
+icon_alignment = 1
+selected = 0
+item_count = 3
+popup/item_0/text = "Arena"
+popup/item_0/id = 0
+popup/item_1/text = "Wavy Arena"
+popup/item_1/id = 1
+popup/item_2/text = "Labirynth"
+popup/item_2/id = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer" unique_id=123579962]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=689881503]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1083712106]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "All clones"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Container" type="CenterContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=11436209]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/Container" unique_id=739877329]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+icon_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1236308720]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=406562664]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Lives"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpinBox" type="SpinBox" parent="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=2118641205]
+layout_mode = 2
+value = 10.0
+rounded = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer" unique_id=1607934288]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/GemeOption/MarginContainer/VBoxContainer/MarginContainer" unique_id=1835198657]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="back" type="Button" parent="Control/GemeOption/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1394438709]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "BACK"
+icon_alignment = 1
+
+[node name="start" type="Button" parent="Control/GemeOption/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1335491168]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "START"
 
 [node name="backgroundlayer" type="Node2D" parent="." unique_id=839208536]
 modulate = Color(0.76405597, 0.76405597, 0.76405597, 1)
@@ -1092,3 +1264,8 @@ texture = ExtResource("12_y4010")
 [connection signal="pressed" from="Control/VBoxContainer/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/exit" to="." method="_on_exit_pressed"]
+[connection signal="tab_selected" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/gun" to="Control/GemeOption" method="_on_gun_tab_selected"]
+[connection signal="tab_selected" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/clon" to="Control/GemeOption" method="_on_clon_tab_selected"]
+[connection signal="item_selected" from="Control/GemeOption/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3/map" to="Control/GemeOption" method="_on_map_item_selected"]
+[connection signal="pressed" from="Control/GemeOption/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Control/GemeOption/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/start" to="Control/GemeOption" method="_on_button_pressed"]
